@@ -1,0 +1,74 @@
+[project]
+name = "echonix-ai"
+version = "0.1.0"
+description = "ECHONIX AI meeting intelligence with transcription, RAG, correction, and summarization"
+requires-python = ">=3.11"
+dependencies = [
+    "faster-whisper>=1.0.0",
+    # faster-whisper 1.2.x still passes metadata_errors to av.open(); PyAV 19
+    # removed that argument, so keep the compatible decoder series.
+    "av<19",
+    "litellm>=1.40.0",
+    "sqlalchemy>=2.0.0",
+    "greenlet==3.5.6",
+    "aiosqlite>=0.19.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "python-dotenv>=1.0.0",
+    "jinja2>=3.1.0",
+    "celery>=5.3.0",
+    "redis>=5.0.0",
+    "click>=8.1.0",
+    "typer>=0.12.0",
+    "rich>=13.0.0",
+    "fastapi>=0.111.0",
+    "uvicorn[standard]>=0.30.0",
+    "python-multipart>=0.0.9",
+    "chromadb==1.5.9",
+    "sentence-transformers==5.7.0",
+    "langchain-text-splitters==1.1.3",
+    "rank-bm25==0.2.2",
+    "pypdf==6.19.0",
+    "python-docx==1.2.0",
+    "psutil==7.2.2",
+    "yt-dlp[default]>=2025.1.0",
+]
+
+[project.optional-dependencies]
+cli = [
+    "httpx>=0.27.0",
+    "litellm>=1.40.0",
+    "typer>=0.12.0",
+    "rich>=13.0.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "python-dotenv>=1.0.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=5.0.0",
+    "pytest-mock>=3.14.0",
+    "httpx>=0.27.0",
+    "anyio>=4.0.0",
+    "flake8>=7.1.1",
+]
+
+[project.scripts]
+echonix-ai = "cli.main:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["core"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+[tool.coverage.run]
+source = ["core"]
+omit = ["tests/*"]

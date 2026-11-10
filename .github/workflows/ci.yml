@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      # The upstream repository has legacy lint debt; enforce the new integration.
+      - run: flake8 core/rag services/gateway/routers/rag.py evaluation tests/test_rag.py tests/test_api_rag.py
+      - run: pytest --cov=core --cov-report=term-missing --cov-report=xml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage.xml
+      - run: docker compose config
+      - run: docker build -f docker/gateway.Dockerfile -t meetwise-gateway:test .

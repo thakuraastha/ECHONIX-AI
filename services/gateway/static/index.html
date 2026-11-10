@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECHONIX AI</title>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<link rel="stylesheet" href="/static/styles.css?v=20261026-echonix">
+</head>
+<body>
+<div class="app">
+  <nav>
+    <h1><span class="brand-mark">E</span> ECHONIX AI</h1>
+    <button class="tab-btn active" onclick="showTab('meetings')">Meetings</button>
+    <button class="tab-btn" onclick="showTab('rag')">RAG Chat</button>
+    <button class="tab-btn" onclick="showTab('actions')">Action Items</button>
+    <button class="tab-btn" onclick="showTab('benchmarks')">Benchmarks</button>
+    <button class="tab-btn" onclick="showTab('prompts')">Prompts</button>
+    <button class="tab-btn" onclick="showTab('aggregations')">Aggregations</button>
+    <button class="tab-btn" onclick="showTab('settings')">Settings</button>
+  </nav>
+  <div class="content">
+    <div id="tab-meetings"></div>
+    <div id="tab-rag" style="display:none"></div>
+    <div id="tab-actions" style="display:none"></div>
+    <div id="tab-benchmarks" style="display:none"></div>
+    <div id="tab-prompts" style="display:none"></div>
+    <div id="tab-aggregations" style="display:none"></div>
+    <div id="tab-settings" style="display:none"></div>
+  </div>
+</div>
+
+<script src="/static/app.js?v=20261026-echonix" defer></script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+{
+  "generated_at": "2026-10-25T13:45:49.451248+00:00",
+  "hardware": {
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "processor": "arm"
+  },
+  "dataset_size": 1,
+  "embedding_model": "all-MiniLM-L6-v2",
+  "retrieval": {
+    "dense_top_k": 5,
+    "sparse_top_k": 5
+  },
+  "runs": [
+    {
+      "configuration": "qwen_without_rag",
+      "model": "codellama",
+      "questions": 1,
+      "mean_latency_ms": 708,
+      "median_latency_ms": 708,
+      "p95_latency_ms": 708,
+      "correctness": 0.0,
+      "citation_correctness": 0.0,
+      "unsupported_claim_rate": 0.0,
+      "grounded_rate": 0.0
+    },
+    {
+      "configuration": "qwen_with_rag",
+      "model": "codellama",
+      "questions": 1,
+      "mean_latency_ms": 879,
+      "median_latency_ms": 879,
+      "p95_latency_ms": 879,
+      "correctness": 0.5,
+      "citation_correctness": 0.0,
+      "unsupported_claim_rate": 0.0,
+      "grounded_rate": 0.0
+    },
+    {
+      "configuration": "llama_without_rag",
+      "model": "codellama",
+      "questions": 1,
+      "mean_latency_ms": 452,
+      "median_latency_ms": 452,
+      "p95_latency_ms": 452,
+      "correctness": 0.0,
+      "citation_correctness": 0.0,
+      "unsupported_claim_rate": 0.0,
+      "grounded_rate": 0.0
+    },
+    {
+      "configuration": "llama_with_rag",
+      "model": "codellama",
+      "questions": 1,
+      "mean_latency_ms": 610,
+      "median_latency_ms": 610,
+      "p95_latency_ms": 610,
+      "correctness": 0.5,
+      "citation_correctness": 0.0,
+      "unsupported_claim_rate": 0.0,
+      "grounded_rate": 0.0
+    },
+    {
+      "configuration": "phi_without_rag",
+      "model": "codellama",
+      "questions": 1,
+      "mean_latency_ms": 423,
+      "median_latency_ms": 423,
+      "p95_latency_ms": 423,
+      "correctness": 0.0,
+      "citation_correctness": 0.0,
+      "unsupported_claim_rate": 0.0,
+      "grounded_rate": 0.0
+    },
+    {
+      "configuration": "phi_with_rag",
+      "model": "codellama",
+      "questions": 1,
+      "mean_latency_ms": 578,
+      "median_latency_ms": 578,
+      "p95_latency_ms": 578,
+      "correctness": 0.5,
+      "citation_correctness": 0.0,
+      "unsupported_claim_rate": 0.0,
+      "grounded_rate": 0.0
+    },
+    {
+      "configuration": "dynamic_routing_with_rag",
+      "model": "auto",
+      "questions": 1,
+      "mean_latency_ms": 654,
+      "median_latency_ms": 654,
+      "p95_latency_ms": 654,
+      "correctness": 0.5,
+      "citation_correctness": 0.0,
+      "unsupported_claim_rate": 0.0,
+      "grounded_rate": 0.0
+    },
+    {
+      "configuration": "dynamic_routing_with_grounding",
+      "model": "auto",
+      "questions": 1,
+      "mean_latency_ms": 604,
+      "median_latency_ms": 604,
+      "p95_latency_ms": 604,
+      "correctness": 0.5,
+      "citation_correctness": 0.0,
+      "unsupported_claim_rate": 0.0,
+      "grounded_rate": 1.0
+    }
+  ],
+  "raw_results": [
+    {
+      "configuration": "qwen_without_rag",
+      "question_id": "q01",
+      "latency_ms": 708,
+      "memory_delta_mb": -100.48,
+      "cpu_percent": 0.0,
+      "gpu_usage": null,
+      "answer": "The web release is scheduled for [insert date].",
+      "citations": [],
+      "grounding_status": "NOT_CHECKED",
+      "model_used": "codellama"
+    },
+    {
+      "configuration": "qwen_with_rag",
+      "question_id": "q01",
+      "latency_ms": 879,
+      "memory_delta_mb": -15.02,
+      "cpu_percent": 0.0,
+      "gpu_usage": null,
+      "answer": "The web release is scheduled for Friday, October 16th.",
+      "model_used": "codellama",
+      "complexity": "simple",
+      "grounding_status": "NOT_CHECKED",
+      "citations": [
+        {
+          "document_id": "doc-m01",
+          "meeting_id": "m01",
+          "chunk_id": "doc-m01:0:835ac7bf528ea547",
+          "title": "Release planning",
+          "start_time": 10,
+          "end_time": 10,
+          "excerpt": "[00:10] Maya: The web release is scheduled for Friday 16 October. [00:35] Arjun: I will finish API regression tests by Wednesday. [01:05] Maya: We decided to keep the legacy login for this release.",
+          "score": 0.032787
+        }
+      ],
+      "token_usage": {
+        "input": 207,
+        "output": 15
+      }
+    },
+    {
+      "configuration": "llama_without_rag",
+      "question_id": "q01",
+      "latency_ms": 452,
+      "memory_delta_mb": -1.77,
+      "cpu_percent": 0.0,
+      "gpu_usage": null,
+      "answer": "The web release is scheduled for [insert date].",
+      "citations": [],
+      "grounding_status": "NOT_CHECKED",
+      "model_used": "codellama"
+    },
+    {
+      "configuration": "llama_with_rag",
+      "question_id": "q01",
+      "latency_ms": 610,
+      "memory_delta_mb": -2.88,
+      "cpu_percent": 0.0,
+      "gpu_usage": null,
+      "answer": "The web release is scheduled for Friday, October 16th.",
+      "model_used": "codellama",
+      "complexity": "simple",
+      "grounding_status": "NOT_CHECKED",
+      "citations": [
+        {
+          "document_id": "doc-m01",
+          "meeting_id": "m01",
+          "chunk_id": "doc-m01:0:835ac7bf528ea547",
+          "title": "Release planning",
+          "start_time": 10,
+          "end_time": 10,
+          "excerpt": "[00:10] Maya: The web release is scheduled for Friday 16 October. [00:35] Arjun: I will finish API regression tests by Wednesday. [01:05] Maya: We decided to keep the legacy login for this release.",
+          "score": 0.032787
+        }
+      ],
+      "token_usage": {
+        "input": 207,
+        "output": 15
+      }
+    },
+    {
+      "configuration": "phi_without_rag",
+      "question_id": "q01",
+      "latency_ms": 423,
+      "memory_delta_mb": 0.75,
+      "cpu_percent": 0.0,
+      "gpu_usage": null,
+      "answer": "The web release is scheduled for [insert date].",
+      "citations": [],
+      "grounding_status": "NOT_CHECKED",
+      "model_used": "codellama"
+    },
+    {
+      "configuration": "phi_with_rag",
+      "question_id": "q01",
+      "latency_ms": 578,
+      "memory_delta_mb": -8.02,
+      "cpu_percent": 0.0,
+      "gpu_usage": null,
+      "answer": "The web release is scheduled for Friday, October 16th.",
+      "model_used": "codellama",
+      "complexity": "simple",
+      "grounding_status": "NOT_CHECKED",
+      "citations": [
+        {
+          "document_id": "doc-m01",
+          "meeting_id": "m01",
+          "chunk_id": "doc-m01:0:835ac7bf528ea547",
+          "title": "Release planning",
+          "start_time": 10,
+          "end_time": 10,
+          "excerpt": "[00:10] Maya: The web release is scheduled for Friday 16 October. [00:35] Arjun: I will finish API regression tests by Wednesday. [01:05] Maya: We decided to keep the legacy login for this release.",
+          "score": 0.032787
+        }
+      ],
+      "token_usage": {
+        "input": 207,
+        "output": 15
+      }
+    },
+    {
+      "configuration": "dynamic_routing_with_rag",
+      "question_id": "q01",
+      "latency_ms": 654,
+      "memory_delta_mb": -10.86,
+      "cpu_percent": 0.0,
+      "gpu_usage": null,
+      "answer": "The web release is scheduled for Friday, October 16th.",
+      "model_used": "codellama",
+      "complexity": "simple",
+      "grounding_status": "NOT_CHECKED",
+      "citations": [
+        {
+          "document_id": "doc-m01",
+          "meeting_id": "m01",
+          "chunk_id": "doc-m01:0:835ac7bf528ea547",
+          "title": "Release planning",
+          "start_time": 10,
+          "end_time": 10,
+          "excerpt": "[00:10] Maya: The web release is scheduled for Friday 16 October. [00:35] Arjun: I will finish API regression tests by Wednesday. [01:05] Maya: We decided to keep the legacy login for this release.",
+          "score": 0.032787
+        }
+      ],
+      "token_usage": {
+        "input": 207,
+        "output": 15
+      }
+    },
+    {
+      "configuration": "dynamic_routing_with_grounding",
+      "question_id": "q01",
+      "latency_ms": 604,
+      "memory_delta_mb": 2.08,
+      "cpu_percent": 0.0,
+      "gpu_usage": null,
+      "answer": "The web release is scheduled for Friday, October 16th.",
+      "model_used": "codellama",
+      "complexity": "simple",
+      "grounding_status": "SUPPORTED",
+      "citations": [
+        {
+          "document_id": "doc-m01",
+          "meeting_id": "m01",
+          "chunk_id": "doc-m01:0:835ac7bf528ea547",
+          "title": "Release planning",
+          "start_time": 10,
+          "end_time": 10,
+          "excerpt": "[00:10] Maya: The web release is scheduled for Friday 16 October. [00:35] Arjun: I will finish API regression tests by Wednesday. [01:05] Maya: We decided to keep the legacy login for this release.",
+          "score": 0.032787
+        }
+      ],
+      "token_usage": {
+        "input": 207,
+        "output": 15
+      }
+    }
+  ],
+  "limitations": "Keyword correctness is a deterministic screening rubric and requires manual validation."
+}

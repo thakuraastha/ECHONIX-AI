@@ -1,0 +1,220 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+      - /etc/localtime:/etc/localtime:ro
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── faster-whisper backend (default) ──────────────────────────────────
+  # Activate with:  docker compose --profile faster-whisper up -d
+  # Or set COMPOSE_PROFILES=faster-whisper in .env
+  stt_service:
+    profiles: ["faster-whisper"]
+    build:
+      context: .
+      dockerfile: docker/stt_service.Dockerfile
+    ports:
+      - "8080:8080"
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+    env_file: .env
+    environment:
+      STT_BACKEND: faster_whisper
+      STT_MODEL: ${STT_MODEL:-large-v3}
+      STT_DEVICE: ${STT_DEVICE:-cuda}
+      STT_COMPUTE_TYPE: ${STT_COMPUTE_TYPE:-float16}
+      STT_WORKERS: ${STT_WORKERS:-1}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "python3.11", "-c", "import httpx; httpx.get('http://localhost:8080/health').raise_for_status()"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+  # ── WhisperX backend (container-per-task orchestrator) ────────────────
+  # Activate with:  docker compose --profile whisperx up -d
+  #
+  # This service is a thin FastAPI orchestrator: each /transcribe call spawns a
+  # fresh `whisperx-cli:local` container via the host Docker daemon (HTTP API
+  # over the mounted /var/run/docker.sock), waits for it to exit, then tears
+  # it down. The whisperx-cli image must be built first:
+  #
+  #     docker compose --profile whisperx-build build whisperx_cli
+  #
+  stt_service_whisperx:
+    profiles: ["whisperx"]
+    container_name: stt_service
+    hostname: stt_service
+    build:
+      context: .
+      dockerfile: docker/stt_service.whisperx.Dockerfile
+    ports:
+      - "8080:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock     # talk to host docker daemon
+      - stt_workdir:/workdir                          # shared with spawned task containers
+      - /etc/localtime:/etc/localtime:ro
+    env_file: .env
+    environment:
+      STT_BACKEND: whisperx
+      STT_MODEL: ${STT_MODEL:-small}
+      STT_DEVICE: ${STT_DEVICE:-cpu}
+      STT_COMPUTE_TYPE: ${STT_COMPUTE_TYPE:-int8}
+      STT_WORKERS: ${STT_WORKERS:-1}
+      STT_INITIAL_PROMPT: ${STT_INITIAL_PROMPT:-}
+      STT_HOTWORDS: ${STT_HOTWORDS:-}
+      # Per-task container config (read by core.stt.whisperx_cli)
+      WHISPERX_IMAGE: ${WHISPERX_IMAGE:-whisperx-cli:local}
+      WHISPERX_WORKDIR_LOCAL: /workdir
+      WHISPERX_WORKDIR_VOLUME: stt_workdir
+      WHISPERX_WORKDIR_REMOTE: /work
+      # Host path of the HF cache to bind into each spawned task container.
+      # Default: ${HOME}/.cache/huggingface on the host that runs `docker compose`.
+      HF_CACHE_HOST_PATH: ${HF_CACHE_HOST_PATH:-${HOME}/.cache/huggingface}
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import httpx; httpx.get('http://localhost:8080/health').raise_for_status()\""]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+  # Build-only definition for the per-task whisperx CLI image.
+  # Not started by any `up` — exists purely so `docker compose --profile whisperx-build
+  # build whisperx_cli` can build it. The image is then invoked by stt_service_whisperx
+  # via the Docker Engine API.
+  whisperx_cli:
+    profiles: ["whisperx-build"]
+    image: ${WHISPERX_IMAGE:-whisperx-cli:local}
+    build:
+      context: .
+      dockerfile: docker/whisperx_cli.Dockerfile
+      args:
+        WHISPERX_REF: ${WHISPERX_REF:-7faff5f40f76b57edc151f509024502e9c44a84f}
+        # For GPU: BASE_IMAGE=nvidia/cuda:12.2.2-cudnn8-runtime-ubuntu22.04
+        #          TORCH_INDEX_URL=https://download.pytorch.org/whl/cu121
+        #          STRIP_TRITON=0
+    command: ["--help"]   # never actually run by compose; entrypoint is invoked per task
+
+  gateway:
+    build:
+      context: .
+      dockerfile: docker/gateway.Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - /etc/localtime:/etc/localtime:ro
+    env_file: .env
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      DATABASE_URL: sqlite:////app/data/echonix_ai.db
+      LOCAL_STORAGE_PATH: /app/data/storage
+      STT_SERVICE_URL: ${STT_SERVICE_URL:-http://stt_service:8080}
+      STT_BACKEND: ${STT_BACKEND:-faster_whisper}
+      STT_INITIAL_PROMPT: ${STT_INITIAL_PROMPT:-}
+      STT_HOTWORDS: ${STT_HOTWORDS:-}
+      CHROMA_PATH: ${CHROMA_PATH:-/app/data/chromadb}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-all-MiniLM-L6-v2}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      MODEL_SIMPLE: ${MODEL_SIMPLE:-qwen2.5:1.5b}
+      MODEL_MEDIUM: ${MODEL_MEDIUM:-llama3.2:3b}
+      MODEL_COMPLEX: ${MODEL_COMPLEX:-phi3:mini}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      redis:
+        condition: service_healthy
+      stt_service:
+        condition: service_healthy
+        required: false
+      stt_service_whisperx:
+        condition: service_healthy
+        required: false
+
+  task_worker_stt:
+    build:
+      context: .
+      dockerfile: docker/task_worker.Dockerfile
+    volumes:
+      - ./data:/app/data
+      - /etc/localtime:/etc/localtime:ro
+    env_file: .env
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      DATABASE_URL: sqlite:////app/data/echonix_ai.db
+      LOCAL_STORAGE_PATH: /app/data/storage
+      STT_SERVICE_URL: ${STT_SERVICE_URL:-http://stt_service:8080}
+      STT_BACKEND: ${STT_BACKEND:-faster_whisper}
+      STT_INITIAL_PROMPT: ${STT_INITIAL_PROMPT:-}
+      STT_HOTWORDS: ${STT_HOTWORDS:-}
+      CELERY_QUEUES: stt
+      CELERY_CONCURRENCY: ${STT_CONCURRENCY:-2}
+      CHROMA_PATH: ${CHROMA_PATH:-/app/data/chromadb}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-all-MiniLM-L6-v2}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      redis:
+        condition: service_healthy
+      stt_service:
+        condition: service_healthy
+        required: false
+      stt_service_whisperx:
+        condition: service_healthy
+        required: false
+
+  task_worker_llm:
+    build:
+      context: .
+      dockerfile: docker/task_worker.Dockerfile
+    volumes:
+      - ./data:/app/data
+      - /etc/localtime:/etc/localtime:ro
+    env_file: .env
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      DATABASE_URL: sqlite:////app/data/echonix_ai.db
+      LOCAL_STORAGE_PATH: /app/data/storage
+      STT_SERVICE_URL: ${STT_SERVICE_URL:-http://stt_service:8080}
+      CELERY_QUEUES: llm
+      CELERY_CONCURRENCY: ${LLM_CONCURRENCY:-4}
+      CHROMA_PATH: ${CHROMA_PATH:-/app/data/chromadb}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-all-MiniLM-L6-v2}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      MODEL_SIMPLE: ${MODEL_SIMPLE:-qwen2.5:1.5b}
+      MODEL_MEDIUM: ${MODEL_MEDIUM:-llama3.2:3b}
+      MODEL_COMPLEX: ${MODEL_COMPLEX:-phi3:mini}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      redis:
+        condition: service_healthy
+      stt_service:
+        condition: service_healthy
+        required: false
+      stt_service_whisperx:
+        condition: service_healthy
+        required: false
+
+volumes:
+  redis_data:
+  data:
+  stt_workdir:
+    # Fix the name to skip the compose-project prefix — the orchestrator passes this
+    # name to the host Docker daemon when spawning per-task containers, so it must
+    # match exactly what the daemon sees.
+    name: stt_workdir
