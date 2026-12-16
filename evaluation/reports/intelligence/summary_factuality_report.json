@@ -1,0 +1,2232 @@
+{
+ "generated_at": "2026-12-16T17:32:02+0530",
+ "asr_config": "dictionary",
+ "model": "qwen2.5-coder:7b",
+ "runs": {
+  "reference/baseline_prompt": {
+   "summary": {
+    "facts": 41,
+    "preserved": 0.6098,
+    "partial": 0.2195,
+    "omitted": 0.1707,
+    "contradicted": 0.0,
+    "unsupported_tokens_vs_input": 0,
+    "unsupported_tokens_vs_reference": 0,
+    "mean_words": 99.4,
+    "mean_seconds": 7.49,
+    "by_type": {
+     "decision": {
+      "preserved": 2,
+      "partial": 1,
+      "omitted": 1,
+      "contradicted": 0
+     },
+     "number": {
+      "preserved": 10,
+      "partial": 0,
+      "omitted": 3,
+      "contradicted": 0
+     },
+     "action": {
+      "preserved": 4,
+      "partial": 2,
+      "omitted": 0,
+      "contradicted": 0
+     },
+     "deadline": {
+      "preserved": 5,
+      "partial": 0,
+      "omitted": 1,
+      "contradicted": 0
+     },
+     "disagreement": {
+      "preserved": 0,
+      "partial": 4,
+      "omitted": 0,
+      "contradicted": 0
+     },
+     "uncertainty": {
+      "preserved": 0,
+      "partial": 2,
+      "omitted": 0,
+      "contradicted": 0
+     },
+     "correction": {
+      "preserved": 3,
+      "partial": 0,
+      "omitted": 1,
+      "contradicted": 0
+     },
+     "attribution": {
+      "preserved": 1,
+      "partial": 0,
+      "omitted": 1,
+      "contradicted": 0
+     }
+    }
+   },
+   "recordings": [
+    {
+     "recording_id": "ev01",
+     "summary": "## Meeting Summary\nThe Atlas project kickoff meeting was held on March 2, 2026, to discuss the launch of the customer portal on March 14. The team reviewed the approved budget of 42,000 dollars, including the Northwind licence, and decided to keep Northwind for the launch while considering Helix Labs in the third quarter. Grace Okonkwo was tasked with migrating the PostgreSQL schema by March 6, and Arjun Mehta offered to set up the Grafana dashboards before the launch. The team also discussed running a load test with 5,000 concurrent users, which would be scheduled for the following week.",
+     "seconds": 6.28,
+     "facts": [
+      {
+       "fact_id": "F01",
+       "type": "decision",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F02",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F03",
+       "type": "action",
+       "outcome": "preserved",
+       "matched_groups": 2,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F04",
+       "type": "deadline",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F05",
+       "type": "disagreement",
+       "outcome": "partial",
+       "matched_groups": 2,
+       "groups": 3,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F06",
+       "type": "uncertainty",
+       "outcome": "partial",
+       "matched_groups": 1,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F07",
+       "type": "correction",
+       "outcome": "omitted",
+       "matched_groups": 0,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "medium"
+      },
+      {
+       "fact_id": "F08",
+       "type": "deadline",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F09",
+       "type": "attribution",
+       "outcome": "preserved",
+       "matched_groups": 2,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      }
+     ],
+     "preservation_rate": 0.6667,
+     "omission_rate": 0.1111,
+     "contradiction_rate": 0.0,
+     "unsupported_vs_input": {
+      "numbers": [],
+      "dates": [],
+      "names": [],
+      "count": 0
+     },
+     "unsupported_vs_reference": {
+      "numbers": [],
+      "dates": [],
+      "names": [],
+      "count": 0
+     },
+     "words": 99
+    },
+    {
+     "recording_id": "ev02",
+     "summary": "## Meeting Summary\nThe meeting addressed the status of various projects, including the completion of the Atlas schema migration, the delay in the Northwind launch date, budget cuts, and the cancellation of Grafana dashboards. Tomasz Nowak was tasked with running a load test with 5,000 users by March 20.\n\n## Discussion Highlights\n- **Atlas Schema Migration:** Completed one day early with no data loss.\n- **Northwind Launch Delay:** Moved from March 14 to March 28 due to the SOC 2 report delay.\n- **Budget Cut:** Reduced to 38,500 dollars.\n- **Load Test:** Tomasz Nowak to run a load test with 5,000 users by March 20.\n- **Grafana Dashboards:** Cancelled in favor of existing PagerDuty alerts.\n\n## Decisions\n- Move Northwind launch date to March 28.\n- Reduce budget to 38,500 dollars.\n- Cancel Grafana dashboards.\n- Run load test with 5,000 users by March 20.\n\n## Action Items\n- [ ] Tomasz Nowak: Run load test with 5,000 users by March 20.\n\n## Open Questions\nNo open questions were raised during the meeting.",
+     "seconds": 14.3,
+     "facts": [
+      {
+       "fact_id": "F10",
+       "type": "correction",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F11",
+       "type": "decision",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F12",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F13",
+       "type": "action",
+       "outcome": "preserved",
+       "matched_groups": 2,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F14",
+       "type": "deadline",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F15",
+       "type": "decision",
+       "outcome": "partial",
+       "matched_groups": 1,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F16",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      }
+     ],
+     "preservation_rate": 0.8571,
+     "omission_rate": 0.0,
+     "contradiction_rate": 0.0,
+     "unsupported_vs_input": {
+      "numbers": [],
+      "dates": [],
+      "names": [],
+      "count": 0
+     },
+     "unsupported_vs_reference": {
+      "numbers": [],
+      "dates": [],
+      "names": [],
+      "count": 0
+     },
+     "words": 173
+    },
+    {
+     "recording_id": "ev03",
+     "summary": "## Meeting Summary\nThe meeting discussed the increase in intake volume to 1,250 patients last month, with a triage queue averaging 42 minutes. The primary focus was on addressing the delay caused by paper consent forms, with a plan to pilot moving the consent forms into Epic on the second floor starting April 27, after training by Ravi Iyer. The target for triage time is under 25 minutes.",
+     "seconds": 6.2,
+     "facts": [
+      {
+       "fact_id": "F17",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F18",
+       "type": "number",
+       "outcome": "omitted",
+       "matched_groups": 0,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F19",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F20",
+       "type": "correction",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F21",
+       "type": "action",
+       "outcome": "partial",
+       "matched_groups": 1,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F22",
+       "type": "action",
+       "outcome": "preserved",
+       "matched_groups": 2,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F23",
+       "type": "deadline",
+       "outcome": "omitted",
+       "matched_groups": 0,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F24",
+       "type": "disagreement",
+       "outcome": "partial",
+       "matched_groups": 1,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F25",
+       "type": "decision",
+       "outcome": "omitted",
+       "matched_groups": 0,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F26",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      }
+     ],
+     "preservation_rate": 0.5,
+     "omission_rate": 0.3,
+     "contradiction_rate": 0.0,
+     "unsupported_vs_input": {
+      "numbers": [],
+      "dates": [],
+      "names": [],
+      "count": 0
+     },
+     "unsupported_vs_reference": {
+      "numbers": [],
+      "dates": [],
+      "names": [],
+      "count": 0
+     },
+     "words": 68
+    },
+    {
+     "recording_id": "ev04",
+     "summary": "## Meeting Summary\nThe third quarter revenue was 2.4 million dollars, slightly above plan, with a churn rate of 3.2 percent. Cloud spend on Snowflake grew to 86,000 dollars, prompting a discussion on capping the spend at 70,000 dollars for the next quarter, which Arjun Mehta argued would break nightly jobs. The meeting concluded with Arjun agreeing to send a usage breakdown by October 16 and noting that the Stripe fee renegotiation saved 12,000 dollars this year.",
+     "seconds": 6.01,
+     "facts": [
+      {
+       "fact_id": "F27",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F28",
+       "type": "correction",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F29",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F30",
+       "type": "disagreement",
+       "outcome": "partial",
+       "matched_groups": 1,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F31",
+       "type": "action",
+       "outcome": "preserved",
+       "matched_groups": 2,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F32",
+       "type": "deadline",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F33",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F34",
+       "type": "attribution",
+       "outcome": "omitted",
+       "matched_groups": 0,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "medium"
+      }
+     ],
+     "preservation_rate": 0.75,
+     "omission_rate": 0.125,
+     "contradiction_rate": 0.0,
+     "unsupported_vs_input": {
+      "numbers": [],
+      "dates": [],
+      "names": [],
+      "count": 0
+     },
+     "unsupported_vs_reference": {
+      "numbers": [],
+      "dates": [],
+      "names": [],
+      "count": 0
+     },
+     "words": 77
+    },
+    {
+     "recording_id": "ev05",
+     "summary": "## Meeting Summary\nThe team discussed an incident where the checkout system experienced a 47-minute outage on November 12, triggered by a Redis memory issue. The root cause was debated, with some believing it was Redis running out of memory, while others argued it was a symptom of a retry storm from the payment service. The team agreed to implement a Redis memory alert in Grafana by Friday and to consider adding backoff to payment retries for the following week.",
+     "seconds": 4.67,
+     "facts": [
+      {
+       "fact_id": "F35",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F36",
+       "type": "number",
+       "outcome": "omitted",
+       "matched_groups": 0,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F37",
+       "type": "disagreement",
+       "outcome": "partial",
+       "matched_groups": 2,
+       "groups": 3,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F38",
+       "type": "action",
+       "outcome": "partial",
+       "matched_groups": 1,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F39",
+       "type": "deadline",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F40",
+       "type": "uncertainty",
+       "outcome": "partial",
+       "matched_groups": 1,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F41",
+       "type": "number",
+       "outcome": "omitted",
+       "matched_groups": 0,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      }
+     ],
+     "preservation_rate": 0.2857,
+     "omission_rate": 0.2857,
+     "contradiction_rate": 0.0,
+     "unsupported_vs_input": {
+      "numbers": [],
+      "dates": [],
+      "names": [],
+      "count": 0
+     },
+     "unsupported_vs_reference": {
+      "numbers": [],
+      "dates": [],
+      "names": [],
+      "count": 0
+     },
+     "words": 80
+    }
+   ]
+  },
+  "reference/factual_rules": {
+   "summary": {
+    "facts": 41,
+    "preserved": 0.8293,
+    "partial": 0.0732,
+    "omitted": 0.0976,
+    "contradicted": 0.0,
+    "unsupported_tokens_vs_input": 0,
+    "unsupported_tokens_vs_reference": 0,
+    "mean_words": 156.2,
+    "mean_seconds": 17.8,
+    "by_type": {
+     "decision": {
+      "preserved": 2,
+      "partial": 0,
+      "omitted": 2,
+      "contradicted": 0
+     },
+     "number": {
+      "preserved": 12,
+      "partial": 0,
+      "omitted": 1,
+      "contradicted": 0
+     },
+     "action": {
+      "preserved": 5,
+      "partial": 1,
+      "omitted": 0,
+      "contradicted": 0
+     },
+     "deadline": {
+      "preserved": 6,
+      "partial": 0,
+      "omitted": 0,
+      "contradicted": 0
+     },
+     "disagreement": {
+      "preserved": 2,
+      "partial": 2,
+      "omitted": 0,
+      "contradicted": 0
+     },
+     "uncertainty": {
+      "preserved": 2,
+      "partial": 0,
+      "omitted": 0,
+      "contradicted": 0
+     },
+     "correction": {
+      "preserved": 3,
+      "partial": 0,
+      "omitted": 1,
+      "contradicted": 0
+     },
+     "attribution": {
+      "preserved": 2,
+      "partial": 0,
+      "omitted": 0,
+      "contradicted": 0
+     }
+    }
+   },
+   "recordings": [
+    {
+     "recording_id": "ev01",
+     "summary": "## Meeting Summary\nThe Atlas project kickoff meeting was held on March 2, 2026, to discuss the launch of the customer portal on March 14. The approved budget was revised to 42,000 dollars, and the team agreed to keep Northwind for the launch while revisiting Helix Labs in the third quarter.\n\n## Discussion Highlights\n- The team decided to keep Northwind for the launch and revisit Helix Labs in the third quarter.\n- Grace Okonkwo was tasked with migrating the PostgreSQL schema by March 6.\n- Tomasz Nowak suggested running a load test with 5,000 concurrent users, which was deferred to the next week.\n- Arjun Mehta offered to set up the Grafana dashboards before the launch.\n\n## Decisions\n- Keep Northwind for the launch and revisit Helix Labs in the third quarter.\n- Grace Okonkwo will migrate the PostgreSQL schema by March 6.\n- Run a load test with 5,000 concurrent users next week.\n- Arjun Mehta will set up the Grafana dashboards before the launch.\n\n## Action Items\n- [ ] Grace Okonkwo: Migrate the PostgreSQL schema by March 6.\n- [ ] Arjun Mehta: Set up the Grafana dashboards before the launch.\n- [ ] Owner not stated: Run a load test with 5,000 concurrent users next week.\n\n## Open Questions\n- None identified.",
+     "seconds": 18.0,
+     "facts": [
+      {
+       "fact_id": "F01",
+       "type": "decision",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F02",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F03",
+       "type": "action",
+       "outcome": "preserved",
+       "matched_groups": 2,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F04",
+       "type": "deadline",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F05",
+       "type": "disagreement",
+       "outcome": "partial",
+       "matched_groups": 2,
+       "groups": 3,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F06",
+       "type": "uncertainty",
+       "outcome": "preserved",
+       "matched_groups": 2,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F07",
+       "type": "correction",
+       "outcome": "omitted",
+       "matched_groups": 0,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "medium"
+      },
+      {
+       "fact_id": "F08",
+       "type": "deadline",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F09",
+       "type": "attribution",
+       "outcome": "preserved",
+       "matched_groups": 2,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      }
+     ],
+     "preservation_rate": 0.7778,
+     "omission_rate": 0.1111,
+     "contradiction_rate": 0.0,
+     "unsupported_vs_input": {
+      "numbers": [],
+      "dates": [],
+      "names": [],
+      "count": 0
+     },
+     "unsupported_vs_reference": {
+      "numbers": [],
+      "dates": [],
+      "names": [],
+      "count": 0
+     },
+     "words": 217
+    },
+    {
+     "recording_id": "ev02",
+     "summary": "## Meeting Summary\nThe meeting discussed the status of the Atlas project, including a successful schema migration and a delayed security review for Northwind. The launch date was moved from March 14 to March 28, and the budget was reduced to $38,500. Tomasz Nowak was assigned to run a load test with 5,000 users by March 20, and Grace Okonkwo informed the team that the Grafana dashboards are being cancelled in favor of existing PagerDuty alerts. No other risks were identified.",
+     "seconds": 7.27,
+     "facts": [
+      {
+       "fact_id": "F10",
+       "type": "correction",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F11",
+       "type": "decision",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F12",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F13",
+       "type": "action",
+       "outcome": "preserved",
+       "matched_groups": 2,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F14",
+       "type": "deadline",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F15",
+       "type": "decision",
+       "outcome": "omitted",
+       "matched_groups": 0,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F16",
+       "type": "number",
+       "outcome": "omitted",
+       "matched_groups": 0,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      }
+     ],
+     "preservation_rate": 0.7143,
+     "omission_rate": 0.2857,
+     "contradiction_rate": 0.0,
+     "unsupported_vs_input": {
+      "numbers": [],
+      "dates": [],
+      "names": [],
+      "count": 0
+     },
+     "unsupported_vs_reference": {
+      "numbers": [],
+      "dates": [],
+      "names": [],
+      "count": 0
+     },
+     "words": 81
+    },
+    {
+     "recording_id": "ev03",
+     "summary": "## Meeting Summary\nSiobhan Kelly reported an increase in intake volume to 1,250 patients last month, up 15 percent. The triage queue averaged 42 minutes, which was discussed as too long. Dana Brooks suggested moving the paper consent form into Epic as a potential solution, which was piloted on the second floor starting April 27. Ravi Iyer provided training slides by April 22, and the target for triage time was set under 25 minutes. No new nurses were hired this quarter.",
+     "seconds": 7.06,
+     "facts": [
+      {
+       "fact_id": "F17",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F18",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F19",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F20",
+       "type": "correction",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F21",
+       "type": "action",
+       "outcome": "partial",
+       "matched_groups": 1,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F22",
+       "type": "action",
+       "outcome": "preserved",
+       "matched_groups": 2,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F23",
+       "type": "deadline",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F24",
+       "type": "disagreement",
+       "outcome": "partial",
+       "matched_groups": 1,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F25",
+       "type": "decision",
+       "outcome": "omitted",
+       "matched_groups": 0,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F26",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      }
+     ],
+     "preservation_rate": 0.7,
+     "omission_rate": 0.1,
+     "contradiction_rate": 0.0,
+     "unsupported_vs_input": {
+      "numbers": [],
+      "dates": [],
+      "names": [],
+      "count": 0
+     },
+     "unsupported_vs_reference": {
+      "numbers": [],
+      "dates": [],
+      "names": [],
+      "count": 0
+     },
+     "words": 81
+    },
+    {
+     "recording_id": "ev04",
+     "summary": "## Meeting Summary\nThe meeting discussed third quarter financials, including revenue and churn rates, and reviewed cloud spend and Stripe fee renegotiations. The group decided to keep the Snowflake cloud spend cap open and asked for a usage breakdown by October 16.\n\n## Discussion Highlights\n- Third quarter revenue was 2.4 million dollars, slightly above plan.\n- Churn rate was 3.2 percent.\n- Cloud spend on Snowflake grew to 86,000 dollars.\n- There was disagreement on capping Snowflake at 70,000 dollars; a compromise of 78,000 dollars was suggested but not decided.\n- The Stripe fee renegotiation saved 12,000 dollars this year.\n- Arjun Mehta was asked to send a usage breakdown of Snowflake by October 16.\n\n## Decisions\n- Keep the Snowflake cloud spend cap open.\n- Request Arjun Mehta to send a usage breakdown of Snowflake by October 16.\n\n## Action Items\n- [ ] Arjun Mehta: Send a usage breakdown of Snowflake by October 16.\n\n## Open Questions\n- No open questions were raised during the meeting.",
+     "seconds": 26.73,
+     "facts": [
+      {
+       "fact_id": "F27",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F28",
+       "type": "correction",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F29",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F30",
+       "type": "disagreement",
+       "outcome": "preserved",
+       "matched_groups": 2,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F31",
+       "type": "action",
+       "outcome": "preserved",
+       "matched_groups": 2,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F32",
+       "type": "deadline",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F33",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F34",
+       "type": "attribution",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "medium"
+      }
+     ],
+     "preservation_rate": 1.0,
+     "omission_rate": 0.0,
+     "contradiction_rate": 0.0,
+     "unsupported_vs_input": {
+      "numbers": [],
+      "dates": [],
+      "names": [],
+      "count": 0
+     },
+     "unsupported_vs_reference": {
+      "numbers": [],
+      "dates": [],
+      "names": [],
+      "count": 0
+     },
+     "words": 169
+    },
+    {
+     "recording_id": "ev05",
+     "summary": "## Meeting Summary\nThe team discussed an incident where the checkout system was down for 47 minutes due to a combination of Redis running out of memory and a retry storm from the payment service. The group recorded both Ravi Iyer's and Dana Brooks' perspectives on the root cause and decided to implement a Redis memory alert in Grafana by Friday. They also agreed to consider adding backoff to the payment retries for the following week.\n\n## Discussion Highlights\n- The incident lasted from 14:05 to 14:52 on November 12.\n- Mei Lin noted that PagerDuty paged the on-call engineer after eleven minutes, which was deemed too slow.\n- Ravi Iyer and Dana Brooks had differing opinions on the root cause, with Ravi attributing it to Redis memory issues and Dana to a retry storm from the payment service.\n- Approximately 3,100 orders failed during the outage.\n- Dana suggested adding backoff to payment retries, which was noted for the following week's agenda.\n\n## Decisions\n- Ravi Iyer will add a Redis memory alert in Grafana by Friday.\n- Consider adding backoff to payment retries for the following week.\n\n## Action Items\n- [ ] Ravi Iyer: Add Redis memory alert in Grafana by Friday\n- [ ] Owner not stated: Consider adding backoff to payment retries for the following week\n\n## Open Questions\n- No open questions were raised during the meeting.",
+     "seconds": 29.92,
+     "facts": [
+      {
+       "fact_id": "F35",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F36",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F37",
+       "type": "disagreement",
+       "outcome": "preserved",
+       "matched_groups": 3,
+       "groups": 3,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F38",
+       "type": "action",
+       "outcome": "preserved",
+       "matched_groups": 2,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F39",
+       "type": "deadline",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F40",
+       "type": "uncertainty",
+       "outcome": "preserved",
+       "matched_groups": 2,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F41",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      }
+     ],
+     "preservation_rate": 1.0,
+     "omission_rate": 0.0,
+     "contradiction_rate": 0.0,
+     "unsupported_vs_input": {
+      "numbers": [],
+      "dates": [],
+      "names": [],
+      "count": 0
+     },
+     "unsupported_vs_reference": {
+      "numbers": [],
+      "dates": [],
+      "names": [],
+      "count": 0
+     },
+     "words": 233
+    }
+   ]
+  },
+  "asr/baseline_prompt": {
+   "summary": {
+    "facts": 41,
+    "preserved": 0.5854,
+    "partial": 0.0976,
+    "omitted": 0.3171,
+    "contradicted": 0.0,
+    "unsupported_tokens_vs_input": 0,
+    "unsupported_tokens_vs_reference": 8,
+    "mean_words": 76,
+    "mean_seconds": 21.53,
+    "by_type": {
+     "decision": {
+      "preserved": 2,
+      "partial": 0,
+      "omitted": 2,
+      "contradicted": 0
+     },
+     "number": {
+      "preserved": 9,
+      "partial": 0,
+      "omitted": 4,
+      "contradicted": 0
+     },
+     "action": {
+      "preserved": 4,
+      "partial": 1,
+      "omitted": 1,
+      "contradicted": 0
+     },
+     "deadline": {
+      "preserved": 5,
+      "partial": 0,
+      "omitted": 1,
+      "contradicted": 0
+     },
+     "disagreement": {
+      "preserved": 1,
+      "partial": 1,
+      "omitted": 2,
+      "contradicted": 0
+     },
+     "uncertainty": {
+      "preserved": 1,
+      "partial": 1,
+      "omitted": 0,
+      "contradicted": 0
+     },
+     "correction": {
+      "preserved": 2,
+      "partial": 0,
+      "omitted": 2,
+      "contradicted": 0
+     },
+     "attribution": {
+      "preserved": 0,
+      "partial": 1,
+      "omitted": 1,
+      "contradicted": 0
+     }
+    }
+   },
+   "recordings": [
+    {
+     "recording_id": "ev01",
+     "summary": "## Meeting Summary\nThe Atlas Kickoff meeting was held on March 2, 2026, to discuss the launch of the customer portal on March 14. The approved budget was $42,000, including the North Wind license, which was chosen for its compatibility with the Cuban Needs cluster. Grace was tasked with migrating the post-GerSQL schema by March 6, and the team agreed to run a load test with 5,000 concurrent users, which would be discussed next week. Additionally, I will set up the Grafana dashboards before the launch.",
+     "seconds": 24.92,
+     "facts": [
+      {
+       "fact_id": "F01",
+       "type": "decision",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F02",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F03",
+       "type": "action",
+       "outcome": "preserved",
+       "matched_groups": 2,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F04",
+       "type": "deadline",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F05",
+       "type": "disagreement",
+       "outcome": "omitted",
+       "matched_groups": 0,
+       "groups": 3,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F06",
+       "type": "uncertainty",
+       "outcome": "preserved",
+       "matched_groups": 2,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F07",
+       "type": "correction",
+       "outcome": "omitted",
+       "matched_groups": 0,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "medium"
+      },
+      {
+       "fact_id": "F08",
+       "type": "deadline",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F09",
+       "type": "attribution",
+       "outcome": "partial",
+       "matched_groups": 1,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      }
+     ],
+     "preservation_rate": 0.6667,
+     "omission_rate": 0.2222,
+     "contradiction_rate": 0.0,
+     "unsupported_vs_input": {
+      "numbers": [],
+      "dates": [],
+      "names": [],
+      "count": 0
+     },
+     "unsupported_vs_reference": {
+      "numbers": [],
+      "dates": [],
+      "names": [
+       "Cuban",
+       "Needs",
+       "North",
+       "Wind"
+      ],
+      "count": 4
+     },
+     "words": 86
+    },
+    {
+     "recording_id": "ev02",
+     "summary": "## Meeting Summary\nThe meeting discussed the status of the Atlas and Grace projects, including a successful schema migration and a delayed security review. The launch date was moved from March 14 to March 28, and the budget was reduced to $38,500. Tomasz was tasked with running a load test with 5,000 users by March 20, and the Grafana dashboards were cancelled in favor of using the existing duty alerts page. No other significant risks were identified.",
+     "seconds": 19.91,
+     "facts": [
+      {
+       "fact_id": "F10",
+       "type": "correction",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F11",
+       "type": "decision",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F12",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F13",
+       "type": "action",
+       "outcome": "preserved",
+       "matched_groups": 2,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F14",
+       "type": "deadline",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F15",
+       "type": "decision",
+       "outcome": "omitted",
+       "matched_groups": 0,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F16",
+       "type": "number",
+       "outcome": "omitted",
+       "matched_groups": 0,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      }
+     ],
+     "preservation_rate": 0.7143,
+     "omission_rate": 0.2857,
+     "contradiction_rate": 0.0,
+     "unsupported_vs_input": {
+      "numbers": [],
+      "dates": [],
+      "names": [],
+      "count": 0
+     },
+     "unsupported_vs_reference": {
+      "numbers": [],
+      "dates": [],
+      "names": [],
+      "count": 0
+     },
+     "words": 77
+    },
+    {
+     "recording_id": "ev03",
+     "summary": "## Meeting Summary\nThe meeting addressed the increase in intake volume to 1,250 patients last month, a 15% rise. The triage queue time was discussed, with an average of 42 minutes, which is deemed too long. A pilot program was proposed for the second floor, starting on April 27th, with training taking 10 days. Dana owns this initiative and will have it completed by April 22nd. The decision regarding hiring extra nurses for the quarter was reaffirmed as negative.",
+     "seconds": 14.17,
+     "facts": [
+      {
+       "fact_id": "F17",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F18",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F19",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F20",
+       "type": "correction",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F21",
+       "type": "action",
+       "outcome": "preserved",
+       "matched_groups": 2,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F22",
+       "type": "action",
+       "outcome": "partial",
+       "matched_groups": 1,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F23",
+       "type": "deadline",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F24",
+       "type": "disagreement",
+       "outcome": "partial",
+       "matched_groups": 1,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F25",
+       "type": "decision",
+       "outcome": "omitted",
+       "matched_groups": 0,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F26",
+       "type": "number",
+       "outcome": "omitted",
+       "matched_groups": 0,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      }
+     ],
+     "preservation_rate": 0.6,
+     "omission_rate": 0.2,
+     "contradiction_rate": 0.0,
+     "unsupported_vs_input": {
+      "numbers": [],
+      "dates": [],
+      "names": [],
+      "count": 0
+     },
+     "unsupported_vs_reference": {
+      "numbers": [],
+      "dates": [],
+      "names": [],
+      "count": 0
+     },
+     "words": 79
+    },
+    {
+     "recording_id": "ev04",
+     "summary": "## Meeting Summary\nThe meeting discussed the current financial performance, focusing on cloud spend and a recent cost-saving initiative. The cloud spend on Snowflake increased to $86,000, with a debate about setting a cap of $70,000, which was ultimately decided to remain open. Additionally, the Strypherine Egociation was noted to have saved $12,000 this year.",
+     "seconds": 19.59,
+     "facts": [
+      {
+       "fact_id": "F27",
+       "type": "number",
+       "outcome": "omitted",
+       "matched_groups": 0,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F28",
+       "type": "correction",
+       "outcome": "omitted",
+       "matched_groups": 0,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F29",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F30",
+       "type": "disagreement",
+       "outcome": "preserved",
+       "matched_groups": 2,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F31",
+       "type": "action",
+       "outcome": "omitted",
+       "matched_groups": 0,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F32",
+       "type": "deadline",
+       "outcome": "omitted",
+       "matched_groups": 0,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F33",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F34",
+       "type": "attribution",
+       "outcome": "omitted",
+       "matched_groups": 0,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "medium"
+      }
+     ],
+     "preservation_rate": 0.375,
+     "omission_rate": 0.625,
+     "contradiction_rate": 0.0,
+     "unsupported_vs_input": {
+      "numbers": [],
+      "dates": [],
+      "names": [],
+      "count": 0
+     },
+     "unsupported_vs_reference": {
+      "numbers": [],
+      "dates": [],
+      "names": [
+       "Egociation",
+       "Strypherine"
+      ],
+      "count": 2
+     },
+     "words": 55
+    },
+    {
+     "recording_id": "ev05",
+     "summary": "## Meeting Summary\nThe team discussed an outage that occurred on November 12, where the check-out process was down for 47 minutes, affecting roughly 3,100 orders. The root cause of the issue is still under investigation, with two potential causes identified: running off memory and a symptom related to the pain service. Ravi has been assigned to monitor a reduced memory alert in Grafana by Friday, and the team agreed to add a back-off feature to the TV drive for the following week.",
+     "seconds": 29.07,
+     "facts": [
+      {
+       "fact_id": "F35",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F36",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F37",
+       "type": "disagreement",
+       "outcome": "omitted",
+       "matched_groups": 0,
+       "groups": 3,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F38",
+       "type": "action",
+       "outcome": "preserved",
+       "matched_groups": 2,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F39",
+       "type": "deadline",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F40",
+       "type": "uncertainty",
+       "outcome": "partial",
+       "matched_groups": 1,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F41",
+       "type": "number",
+       "outcome": "omitted",
+       "matched_groups": 0,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      }
+     ],
+     "preservation_rate": 0.5714,
+     "omission_rate": 0.2857,
+     "contradiction_rate": 0.0,
+     "unsupported_vs_input": {
+      "numbers": [],
+      "dates": [],
+      "names": [],
+      "count": 0
+     },
+     "unsupported_vs_reference": {
+      "numbers": [
+       "2"
+      ],
+      "dates": [],
+      "names": [
+       "TV"
+      ],
+      "count": 2
+     },
+     "words": 83
+    }
+   ]
+  },
+  "asr/factual_rules": {
+   "summary": {
+    "facts": 41,
+    "preserved": 0.7073,
+    "partial": 0.0976,
+    "omitted": 0.1951,
+    "contradicted": 0.0,
+    "unsupported_tokens_vs_input": 0,
+    "unsupported_tokens_vs_reference": 10,
+    "mean_words": 87.4,
+    "mean_seconds": 18.67,
+    "by_type": {
+     "decision": {
+      "preserved": 2,
+      "partial": 0,
+      "omitted": 2,
+      "contradicted": 0
+     },
+     "number": {
+      "preserved": 9,
+      "partial": 0,
+      "omitted": 4,
+      "contradicted": 0
+     },
+     "action": {
+      "preserved": 4,
+      "partial": 2,
+      "omitted": 0,
+      "contradicted": 0
+     },
+     "deadline": {
+      "preserved": 6,
+      "partial": 0,
+      "omitted": 0,
+      "contradicted": 0
+     },
+     "disagreement": {
+      "preserved": 1,
+      "partial": 1,
+      "omitted": 2,
+      "contradicted": 0
+     },
+     "uncertainty": {
+      "preserved": 2,
+      "partial": 0,
+      "omitted": 0,
+      "contradicted": 0
+     },
+     "correction": {
+      "preserved": 4,
+      "partial": 0,
+      "omitted": 0,
+      "contradicted": 0
+     },
+     "attribution": {
+      "preserved": 1,
+      "partial": 1,
+      "omitted": 0,
+      "contradicted": 0
+     }
+    }
+   },
+   "recordings": [
+    {
+     "recording_id": "ev01",
+     "summary": "## Meeting Summary\nThe Atlas Kickoff meeting was held on March 2, 2026, to discuss the launch of the customer portal on March 14. The approved budget was $42,000, including the North Wind license, with a correction noted that the budget is $42,000 and not $44,000 as previously stated. Grace was tasked with migrating the post-GerSQL schema by March 6, and Grace will also set up the Grafana dashboards before the launch. The team decided to keep North Wind for the launch and revisit Helix Labs in the third quarter. A load test with 5,000 concurrent users was discussed for the following week, with no one owning the task yet.",
+     "seconds": 26.64,
+     "facts": [
+      {
+       "fact_id": "F01",
+       "type": "decision",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F02",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F03",
+       "type": "action",
+       "outcome": "preserved",
+       "matched_groups": 2,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F04",
+       "type": "deadline",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F05",
+       "type": "disagreement",
+       "outcome": "partial",
+       "matched_groups": 1,
+       "groups": 3,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F06",
+       "type": "uncertainty",
+       "outcome": "preserved",
+       "matched_groups": 2,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F07",
+       "type": "correction",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "medium"
+      },
+      {
+       "fact_id": "F08",
+       "type": "deadline",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F09",
+       "type": "attribution",
+       "outcome": "partial",
+       "matched_groups": 1,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      }
+     ],
+     "preservation_rate": 0.7778,
+     "omission_rate": 0.0,
+     "contradiction_rate": 0.0,
+     "unsupported_vs_input": {
+      "numbers": [],
+      "dates": [],
+      "names": [],
+      "count": 0
+     },
+     "unsupported_vs_reference": {
+      "numbers": [],
+      "dates": [],
+      "names": [
+       "North",
+       "Wind"
+      ],
+      "count": 2
+     },
+     "words": 110
+    },
+    {
+     "recording_id": "ev02",
+     "summary": "## Meeting Summary\nThe meeting discussed the status of the Atlas schema migration, which was completed early. The security review for North Wind was delayed by two weeks, pushing the launch date from March 14 to March 28. The budget was reduced to $38,500. Tomasz was assigned to run a load test with 5,000 users by March 20. The Grafana dashboards were cancelled, and the existing duty alerts page would be used instead. No other risks were identified.",
+     "seconds": 18.97,
+     "facts": [
+      {
+       "fact_id": "F10",
+       "type": "correction",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F11",
+       "type": "decision",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F12",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F13",
+       "type": "action",
+       "outcome": "preserved",
+       "matched_groups": 2,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F14",
+       "type": "deadline",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F15",
+       "type": "decision",
+       "outcome": "omitted",
+       "matched_groups": 0,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F16",
+       "type": "number",
+       "outcome": "omitted",
+       "matched_groups": 0,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      }
+     ],
+     "preservation_rate": 0.7143,
+     "omission_rate": 0.2857,
+     "contradiction_rate": 0.0,
+     "unsupported_vs_input": {
+      "numbers": [],
+      "dates": [],
+      "names": [],
+      "count": 0
+     },
+     "unsupported_vs_reference": {
+      "numbers": [],
+      "dates": [],
+      "names": [
+       "North",
+       "Wind"
+      ],
+      "count": 2
+     },
+     "words": 78
+    },
+    {
+     "recording_id": "ev03",
+     "summary": "## Meeting Summary\n\nThe intake volume for the previous month increased to 1,250 patients, a 15% rise from the previous period. The triage queue average time was 42 minutes, which is deemed too long. A pilot program for triage training is scheduled to begin on April 27th on the second floor, following a 10-day training period. Dana is responsible for this initiative, and it is expected to be completed by April 22nd. No new nurses will be hired this quarter, as per the previous decision.",
+     "seconds": 32.04,
+     "facts": [
+      {
+       "fact_id": "F17",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F18",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F19",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F20",
+       "type": "correction",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F21",
+       "type": "action",
+       "outcome": "preserved",
+       "matched_groups": 2,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F22",
+       "type": "action",
+       "outcome": "partial",
+       "matched_groups": 1,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F23",
+       "type": "deadline",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F24",
+       "type": "disagreement",
+       "outcome": "omitted",
+       "matched_groups": 0,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F25",
+       "type": "decision",
+       "outcome": "omitted",
+       "matched_groups": 0,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F26",
+       "type": "number",
+       "outcome": "omitted",
+       "matched_groups": 0,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      }
+     ],
+     "preservation_rate": 0.6,
+     "omission_rate": 0.3,
+     "contradiction_rate": 0.0,
+     "unsupported_vs_input": {
+      "numbers": [],
+      "dates": [],
+      "names": [],
+      "count": 0
+     },
+     "unsupported_vs_reference": {
+      "numbers": [],
+      "dates": [],
+      "names": [],
+      "count": 0
+     },
+     "words": 85
+    },
+    {
+     "recording_id": "ev04",
+     "summary": "## Meeting Summary\nThe meeting discussed the company's financial performance, including a 3.2% turn rate and a $86,000 increase in cloud spend on Snowflake, mostly due to new reports. There was disagreement about a spending cap, with one speaker arguing for $70,000 and another suggesting $78,000. The cap was ultimately left open. Additionally, Origin requested a usage rate report by October 16, and the Strypherine Egociation saved $12,000 this year.",
+     "seconds": 8.04,
+     "facts": [
+      {
+       "fact_id": "F27",
+       "type": "number",
+       "outcome": "omitted",
+       "matched_groups": 0,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F28",
+       "type": "correction",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F29",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F30",
+       "type": "disagreement",
+       "outcome": "preserved",
+       "matched_groups": 2,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F31",
+       "type": "action",
+       "outcome": "partial",
+       "matched_groups": 1,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F32",
+       "type": "deadline",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F33",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F34",
+       "type": "attribution",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "medium"
+      }
+     ],
+     "preservation_rate": 0.75,
+     "omission_rate": 0.125,
+     "contradiction_rate": 0.0,
+     "unsupported_vs_input": {
+      "numbers": [],
+      "dates": [],
+      "names": [],
+      "count": 0
+     },
+     "unsupported_vs_reference": {
+      "numbers": [
+       "1"
+      ],
+      "dates": [],
+      "names": [
+       "Egociation",
+       "Origin",
+       "Strypherine"
+      ],
+      "count": 4
+     },
+     "words": 70
+    },
+    {
+     "recording_id": "ev05",
+     "summary": "## Meeting Summary\nThe meeting discussed an outage that occurred on November 12th, which lasted 47 minutes. The root cause of the outage is still under debate, with one view suggesting it was due to running off memory and another view blaming the fly storm from the pain service. Roughly 3,100 orders failed during the outage. Ravi was informed that he would be at a reduced memory alert in Grafana by Friday. The team also considered adding back off to the TV drive as a potential solution, which was noted for next week's agenda.",
+     "seconds": 7.68,
+     "facts": [
+      {
+       "fact_id": "F35",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F36",
+       "type": "number",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F37",
+       "type": "disagreement",
+       "outcome": "omitted",
+       "matched_groups": 0,
+       "groups": 3,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F38",
+       "type": "action",
+       "outcome": "preserved",
+       "matched_groups": 2,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F39",
+       "type": "deadline",
+       "outcome": "preserved",
+       "matched_groups": 1,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F40",
+       "type": "uncertainty",
+       "outcome": "preserved",
+       "matched_groups": 2,
+       "groups": 2,
+       "forbidden_hit": [],
+       "importance": "high"
+      },
+      {
+       "fact_id": "F41",
+       "type": "number",
+       "outcome": "omitted",
+       "matched_groups": 0,
+       "groups": 1,
+       "forbidden_hit": [],
+       "importance": "high"
+      }
+     ],
+     "preservation_rate": 0.7143,
+     "omission_rate": 0.2857,
+     "contradiction_rate": 0.0,
+     "unsupported_vs_input": {
+      "numbers": [],
+      "dates": [],
+      "names": [],
+      "count": 0
+     },
+     "unsupported_vs_reference": {
+      "numbers": [
+       "1"
+      ],
+      "dates": [],
+      "names": [
+       "TV"
+      ],
+      "count": 2
+     },
+     "words": 94
+    }
+   ]
+  }
+ },
+ "rescored_at": "2026-12-16T17:37:39+0530"
+}

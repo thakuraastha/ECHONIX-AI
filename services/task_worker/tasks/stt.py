@@ -13,6 +13,21 @@ from core.storage import get_storage
 from core.models.meeting import Meeting
 from core.rag.indexing import index_transcript_safely
 from core.youtube import download_youtube_audio
+from core.transcript.schema import STAGE_RAW, TranscriptVersion, segments_from_stt
+from core.transcript.store import TranscriptStore
+
+
+def _persist_structured(storage, meeting_id: str, transcript_id: str, result) -> str:
+    """Store the immutable v1 raw version and a timestamped text view; return the text key."""
+    version = TranscriptVersion(str(meeting_id), 1, STAGE_RAW, segments_from_stt(result.segments, str(meeting_id)),
+                                language=result.language, duration_seconds=result.duration_seconds,
+                                producer={"stt": "stt_service"})
+    store = TranscriptStore(storage)
+    if store.load(str(meeting_id), str(transcript_id), stage=STAGE_RAW) is None:
+        store.save(str(meeting_id), str(transcript_id), version)
+    key = f"{TranscriptStore.prefix(str(meeting_id), str(transcript_id))}/raw.txt"
+    storage.upload(key, version.render_timestamped().encode("utf-8"), "text/plain")
+    return key
 from services.task_worker.celery_app import celery_app
 
 
@@ -70,8 +85,7 @@ def run_stt(
         # Extract meeting_id from audio_key: meetings/{uuid}/audio/filename
         parts = audio_key.split("/")
         meeting_id = parts[1] if len(parts) > 1 else "unknown"
-        raw_key = f"meetings/{meeting_id}/transcripts/raw.txt"
-        storage.upload(raw_key, result.text.encode("utf-8"), "text/plain")
+        raw_key = _persist_structured(storage, meeting_id, transcript_id, result)
 
         with get_session() as session:
             transcript = session.get(Transcript, _transcript_id)
@@ -149,8 +163,7 @@ def run_youtube_stt(
                 initial_prompt=initial_prompt,
             )
 
-        raw_key = f"meetings/{meeting_id}/transcripts/raw.txt"
-        storage.upload(raw_key, result.text.encode("utf-8"), "text/plain")
+        raw_key = _persist_structured(storage, meeting_id, transcript_id, result)
 
         with get_session() as session:
             transcript = session.get(Transcript, _transcript_id)

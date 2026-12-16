@@ -1,0 +1,99 @@
+{
+ "audio_seconds": 724.9,
+ "steps": [
+  {
+   "step": "kill during STT",
+   "killed_after_s": 4.6,
+   "exit_code": -9,
+   "job_status": "running",
+   "stage_states": {
+    "actions": "pending",
+    "dictionary": "pending",
+    "index": "pending",
+    "ingest": "done",
+    "llm_correction": "pending",
+    "stt": "running",
+    "summary": "pending"
+   },
+   "transcript_versions_written": 0
+  },
+  {
+   "step": "restart after crash",
+   "exit_code": 0,
+   "seconds": 30.2,
+   "job_status": "succeeded",
+   "recoveries": 1,
+   "stage_states": {
+    "actions": "done",
+    "dictionary": "done",
+    "index": "done",
+    "ingest": "done",
+    "llm_correction": "skipped",
+    "stt": "done",
+    "summary": "skipped"
+   },
+   "stt_attempts": 2,
+   "stt_interrupted": 1,
+   "stage_outputs": {
+    "actions": {
+     "extraction_errors": [],
+     "items": 25,
+     "version": "v2_dictionary"
+    },
+    "dictionary": {
+     "edits": 12,
+     "version": "v2_dictionary"
+    },
+    "index": {
+     "chunks_indexed": 28,
+     "version": "v2_dictionary"
+    },
+    "ingest": {
+     "audio_ref": "meetings/c2c88e80-69fe-5285-888a-3a3486396989/audio/391fd6002551b8af.wav",
+     "bytes": 23197238,
+     "sha256": "391fd6002551b8afaea75a7ba7dc8345f33a7f9100a33e7843bbe8bf652b2b15"
+    },
+    "stt": {
+     "duration_seconds": 724.9123125,
+     "key": "meetings/c2c88e80-69fe-5285-888a-3a3486396989/transcripts/f32d8648-b2f9-4b24-955f-241c60bd593f/v1_raw.json",
+     "segments": 168,
+     "version": "v1_raw"
+    }
+   }
+  },
+  {
+   "step": "duplicate submission",
+   "exit_code": 0,
+   "seconds": 2.3,
+   "jobs_in_db": 1,
+   "submissions": 3,
+   "transcript_versions_before": [
+    "v1_raw.json",
+    "v2_dictionary.json"
+   ],
+   "transcript_versions_after": [
+    "v1_raw.json",
+    "v2_dictionary.json"
+   ],
+   "action_items_before": 25,
+   "action_items_after": 25,
+   "transcript_rows_before": 1,
+   "transcript_rows_after": 1,
+   "said_existing_job": true
+  }
+ ],
+ "scratch_dir_checked": "/var/folders/0f/787nf3mn4m100t3jzbdcqq680000gn/T/echonix-jobs/caeab983-2cc7-47ea-aaf3-b86a2610670b",
+ "scratch_files_left": 0,
+ "scratch_dir_exists": false,
+ "checks": {
+  "job_not_reported_done_after_kill": true,
+  "recovered_and_succeeded": true,
+  "ingest_not_rerun": true,
+  "no_duplicate_job": true,
+  "no_duplicate_versions": true,
+  "no_duplicate_action_items": true,
+  "no_duplicate_transcript_rows": true,
+  "scratch_cleaned": true
+ },
+ "stt_segments": 168
+}

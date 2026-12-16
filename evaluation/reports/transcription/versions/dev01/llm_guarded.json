@@ -1,0 +1,120 @@
+{
+ "recording_id": "dev01",
+ "version": 3,
+ "version_id": "v3_llm",
+ "stage": "llm",
+ "parent_version": 2,
+ "language": "en",
+ "duration_seconds": 43.4054375,
+ "created_at": "2026-12-15T18:16:57.967628+00:00",
+ "producer": {
+  "model": "qwen2.5-coder:7b",
+  "guard": true,
+  "batch_size": 12,
+  "failed_batches": []
+ },
+ "partial": false,
+ "content_hash": "5cf515cb492031ef55c38cfdad49e4cf5907c160a42170d007fe5634f466cc7f",
+ "segments": [
+  {
+   "id": "s0000",
+   "start": 0.11,
+   "end": 4.95,
+   "text": "Thanks for joining, today we narrowed the Atlas Vendor list down to 2.",
+   "speaker": "SPEAKER_00",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.24887499319655554,
+   "flags": []
+  },
+  {
+   "id": "s0001",
+   "start": 4.95,
+   "end": 11.51,
+   "text": "Northwind quoted $31,000 a year and Helix Labs quoted 27,500.",
+   "speaker": "SPEAKER_01",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.24887499319655554,
+   "flags": []
+  },
+  {
+   "id": "s0002",
+   "start": 11.51,
+   "end": 19.55,
+   "text": "Helix Labs only supports PostgreSQL-14, and we run PostgreSQL-16 on Kubernetes.",
+   "speaker": "SPEAKER_02",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.24887499319655554,
+   "flags": []
+  },
+  {
+   "id": "s0003",
+   "start": 19.55,
+   "end": 23.63,
+   "text": "Northwind ships terraform modules, which saves us about two weeks.",
+   "speaker": "SPEAKER_03",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.24887499319655554,
+   "flags": []
+  },
+  {
+   "id": "s0004",
+   "start": 23.63,
+   "end": 28.67,
+   "text": "Grace, can you ask Helix Labs whether PostgreSQL-16 is on their roadmap?",
+   "speaker": "SPEAKER_04",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.24887499319655554,
+   "flags": []
+  },
+  {
+   "id": "s0005",
+   "start": 28.83,
+   "end": 31.63,
+   "text": "Sure, I will email them by Thursday.",
+   "speaker": "SPEAKER_02",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.3006669559649059,
+   "flags": []
+  },
+  {
+   "id": "s0006",
+   "start": 31.63,
+   "end": 35.47,
+   "text": "Tomasz, please draft the security questionnaire for Northwind.",
+   "speaker": "SPEAKER_04",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.3006669559649059,
+   "flags": []
+  },
+  {
+   "id": "s0007",
+   "start": 35.47,
+   "end": 38.11,
+   "text": "Okay, I'll have it ready on Monday.",
+   "speaker": "SPEAKER_01",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.3006669559649059,
+   "flags": []
+  },
+  {
+   "id": "s0008",
+   "start": 38.11,
+   "end": 42.83,
+   "text": "Great, Arjun Mehta joins the next session to review the Kubernetes costs.",
+   "speaker": "SPEAKER_00",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.3006669559649059,
+   "flags": []
+  }
+ ],
+ "edits": []
+}

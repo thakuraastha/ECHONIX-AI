@@ -1,5 +1,5 @@
 import uuid
-from datetime import datetime, date as date_type
+from datetime import datetime, timezone, date as date_type
 from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File
@@ -12,6 +12,8 @@ from core.models.meeting import Meeting
 from core.models.task import Task, TaskType, TaskStatus
 from core.models.transcript import Transcript
 from core.models.summary import Summary
+from core.models.job import ProcessingJob
+from core.models.action_item import ActionItemRecord
 from services.gateway.dependencies import get_db, get_storage
 from services.task_worker.celery_app import celery_app
 from core.rag.indexing import delete_meeting_index_safely, index_transcript_safely
@@ -262,8 +264,18 @@ async def delete_meeting(meeting_id: uuid.UUID, db: AsyncSession = Depends(get_d
             except Exception:
                 pass
 
+    # Remove every derived artefact under the meeting prefix (transcript versions,
+    # correction history, uploads, summaries, legacy text files).
+    if hasattr(storage, "delete_prefix"):
+        try:
+            storage.delete_prefix(f"meetings/{meeting_id}")
+        except Exception:
+            pass
+
     await db.execute(delete(Summary).where(Summary.meeting_id == meeting_id))
     await db.execute(delete(Task).where(Task.meeting_id == meeting_id))
+    await db.execute(delete(ProcessingJob).where(ProcessingJob.meeting_id == meeting_id))
+    await db.execute(delete(ActionItemRecord).where(ActionItemRecord.meeting_id == meeting_id))
     await db.execute(delete(Transcript).where(Transcript.meeting_id == meeting_id))
     await db.delete(meeting)
     await db.commit()
@@ -469,6 +481,11 @@ async def update_transcript(meeting_id: uuid.UUID, payload: TranscriptUpdate, db
         raise HTTPException(status_code=404, detail="No transcript found.")
 
     corrected_ref = f"meetings/{meeting_id}/transcripts/corrected.txt"
+    # Never lose an earlier correction: archive the previous text before replacing it.
+    if transcript.corrected_ref and storage.exists(transcript.corrected_ref):
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%f")
+        storage.upload(f"meetings/{meeting_id}/transcripts/history/corrected_{stamp}.txt",
+                       storage.download(transcript.corrected_ref), "text/plain")
     storage.upload(corrected_ref, payload.corrected.encode("utf-8"), "text/plain")
     transcript.corrected_ref = corrected_ref
     await db.commit()

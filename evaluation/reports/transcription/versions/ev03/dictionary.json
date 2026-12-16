@@ -1,0 +1,95 @@
+{
+ "recording_id": "ev03",
+ "version": 2,
+ "version_id": "v2_dictionary",
+ "stage": "dictionary",
+ "parent_version": 1,
+ "language": "en",
+ "duration_seconds": 40.8811875,
+ "created_at": "2026-12-15T18:19:10.275165+00:00",
+ "producer": {
+  "dictionary_entries": 15
+ },
+ "partial": false,
+ "content_hash": "2c6be03d2081e9274224fba014ced44694d91f7192f03002136f47f07f45163f",
+ "segments": [
+  {
+   "id": "s0000",
+   "start": 0.11,
+   "end": 7.63,
+   "text": "morning, intake volume rose to 1,250 patients last month, up 15%.",
+   "speaker": "SPEAKER_00",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.3359539962950207,
+   "flags": []
+  },
+  {
+   "id": "s0001",
+   "start": 7.63,
+   "end": 16.03,
+   "text": "The triage Q average is 42 minutes which is too long, but we pilot that on the second",
+   "speaker": "SPEAKER_01",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.3359539962950207,
+   "flags": []
+  },
+  {
+   "id": "s0002",
+   "start": 16.03,
+   "end": 25.75,
+   "text": "floor first, the second are about April, training takes at least 10 days, then the pilot",
+   "speaker": "SPEAKER_01",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.3359539962950207,
+   "flags": []
+  },
+  {
+   "id": "s0003",
+   "start": 25.75,
+   "end": 28.75,
+   "text": "starts the 27th of April instead.",
+   "speaker": "SPEAKER_02",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.4349650116853936,
+   "flags": []
+  },
+  {
+   "id": "s0004",
+   "start": 28.75,
+   "end": 29.75,
+   "text": "Dana still owns this.",
+   "speaker": "SPEAKER_03",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.4349650116853936,
+   "flags": []
+  },
+  {
+   "id": "s0005",
+   "start": 29.75,
+   "end": 31.87,
+   "text": "I will that by by April 22.",
+   "speaker": "SPEAKER_04",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.4349650116853936,
+   "flags": []
+  },
+  {
+   "id": "s0006",
+   "start": 31.87,
+   "end": 36.31,
+   "text": "We are not hiring extra nurses this quarter, that decision stands.",
+   "speaker": "SPEAKER_05",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.4349650116853936,
+   "flags": []
+  }
+ ],
+ "edits": []
+}

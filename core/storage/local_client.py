@@ -39,5 +39,32 @@ class LocalStorage(BaseStorage):
         # Gateway mounts local storage at /storage — URL is relative so it works on any host
         return f"/storage/{key}"
 
+    def delete_prefix(self, prefix: str) -> int:
+        """Delete every file under ``prefix``; returns the number of files removed."""
+        import shutil
+        root = self._path(prefix)
+        if root == self.base:
+            raise ValueError("refusing to delete the storage root")
+        if not root.exists():
+            return 0
+        count = sum(1 for p in root.rglob("*") if p.is_file()) if root.is_dir() else 1
+        shutil.rmtree(root) if root.is_dir() else root.unlink()
+        return count
+
+    def append(self, key: str, data: bytes) -> int:
+        """Append bytes (resumable uploads); returns the new size."""
+        p = self._path(key)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        with open(p, "ab") as handle:
+            handle.write(data)
+        return p.stat().st_size
+
+    def size(self, key: str) -> int:
+        p = self._path(key)
+        return p.stat().st_size if p.exists() else 0
+
+    def local_path(self, key: str):
+        return self._path(key)
+
     def exists(self, key: str) -> bool:
         return self._path(key).exists()

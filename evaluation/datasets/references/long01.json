@@ -1,0 +1,478 @@
+{
+ "recording_id": "long01",
+ "title": "All evaluation meetings concatenated",
+ "date": "2026-11-18",
+ "split": "reliability",
+ "audio_path": "data/eval_audio/long01.wav",
+ "audio_sha256": "ea0840af2e2f2933f7d9577eef2e80fe860fe13bd91a5d0d731f029831054782",
+ "duration_seconds": 241.637,
+ "source_recordings": [
+  "ev01",
+  "ev02",
+  "ev03",
+  "ev04",
+  "ev05"
+ ],
+ "utterances": [
+  {
+   "id": "ev01-u01",
+   "speaker": "Priya Raman",
+   "voice": "Samantha (English (US))",
+   "text": "Welcome to the Atlas kickoff. The goal is to launch the customer portal on March 14.",
+   "start": 0.5,
+   "end": 5.454,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev01-u02",
+   "speaker": "Tomasz Nowak",
+   "voice": "Daniel",
+   "text": "The approved budget is 42,000 dollars, including the Northwind licence.",
+   "start": 5.804,
+   "end": 10.599,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev01-u03",
+   "speaker": "Grace Okonkwo",
+   "voice": "Tessa",
+   "text": "We chose Northwind because their Terraform modules work with our Kubernetes cluster.",
+   "start": 10.949,
+   "end": 15.936,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev01-u04",
+   "speaker": "Arjun Mehta",
+   "voice": "Rishi (English (India))",
+   "text": "I still think Helix Labs is cheaper over three years. I disagree with dropping them completely.",
+   "start": 16.286,
+   "end": 22.171,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev01-u05",
+   "speaker": "Priya Raman",
+   "voice": "Samantha (English (US))",
+   "text": "Noted. We keep Northwind for the launch and revisit Helix Labs in the third quarter.",
+   "start": 22.521,
+   "end": 26.867,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev01-u06",
+   "speaker": "Priya Raman",
+   "voice": "Samantha (English (US))",
+   "text": "Grace, can you migrate the PostgreSQL schema by March 6?",
+   "start": 27.217,
+   "end": 31.202,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev01-u07",
+   "speaker": "Grace Okonkwo",
+   "voice": "Tessa",
+   "text": "Yes, I will finish the schema migration by March 6.",
+   "start": 31.552,
+   "end": 35.562,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev01-u08",
+   "speaker": "Tomasz Nowak",
+   "voice": "Daniel",
+   "text": "We should also run a load test with 5,000 concurrent users.",
+   "start": 35.912,
+   "end": 39.633,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev01-u09",
+   "speaker": "Priya Raman",
+   "voice": "Samantha (English (US))",
+   "text": "Let's discuss the load test next week. Nobody owns it yet.",
+   "start": 39.983,
+   "end": 43.585,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev01-u10",
+   "speaker": "Arjun Mehta",
+   "voice": "Rishi (English (India))",
+   "text": "I'll set up the Grafana dashboards before the launch.",
+   "start": 43.935,
+   "end": 46.898,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev01-u11",
+   "speaker": "Tomasz Nowak",
+   "voice": "Daniel",
+   "text": "One correction. The budget is 42,000 dollars, not 44,000 as written in the old plan.",
+   "start": 47.248,
+   "end": 53.634,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev01-u12",
+   "speaker": "Priya Raman",
+   "voice": "Samantha (English (US))",
+   "text": "Thanks everyone. We meet again next Monday.",
+   "start": 53.984,
+   "end": 56.584,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev02-u01",
+   "speaker": "Priya Raman",
+   "voice": "Samantha (English (US))",
+   "text": "Quick status on Atlas. Grace, how did the schema migration go?",
+   "start": 59.934,
+   "end": 64.083,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev02-u02",
+   "speaker": "Grace Okonkwo",
+   "voice": "Tessa",
+   "text": "It finished on March 5, one day early, with no data loss.",
+   "start": 64.433,
+   "end": 69.006,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev02-u03",
+   "speaker": "Tomasz Nowak",
+   "voice": "Daniel",
+   "text": "Bad news on the security review. Northwind needs two more weeks for the SOC 2 report.",
+   "start": 69.356,
+   "end": 74.578,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev02-u04",
+   "speaker": "Priya Raman",
+   "voice": "Samantha (English (US))",
+   "text": "Then we move the launch from March 14 to March 28. That is the new date.",
+   "start": 74.928,
+   "end": 79.295,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev02-u05",
+   "speaker": "Tomasz Nowak",
+   "voice": "Daniel",
+   "text": "Finance also cut the budget to 38,500 dollars.",
+   "start": 79.645,
+   "end": 83.459,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev02-u06",
+   "speaker": "Priya Raman",
+   "voice": "Samantha (English (US))",
+   "text": "Tomasz, you own the load test now. Please run it with 5,000 users by March 20.",
+   "start": 83.809,
+   "end": 89.148,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev02-u07",
+   "speaker": "Tomasz Nowak",
+   "voice": "Daniel",
+   "text": "Agreed, I'll run it by March 20.",
+   "start": 89.498,
+   "end": 92.276,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev02-u08",
+   "speaker": "Grace Okonkwo",
+   "voice": "Tessa",
+   "text": "Arjun asked me to say the Grafana dashboards are cancelled. We will use the existing PagerDuty alerts instead.",
+   "start": 92.626,
+   "end": 99.688,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev02-u09",
+   "speaker": "Priya Raman",
+   "voice": "Samantha (English (US))",
+   "text": "Fine, cancel the dashboards. Any other risks?",
+   "start": 100.038,
+   "end": 103.214,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev02-u10",
+   "speaker": "Grace Okonkwo",
+   "voice": "Tessa",
+   "text": "Not that I know of.",
+   "start": 103.564,
+   "end": 104.698,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev03-u01",
+   "speaker": "Siobhan Kelly",
+   "voice": "Moira",
+   "text": "Morning. Intake volume rose to 1,250 patients last month, up 15 percent.",
+   "start": 108.048,
+   "end": 114.759,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev03-u02",
+   "speaker": "Ravi Iyer",
+   "voice": "Aman",
+   "text": "The triage queue averages 42 minutes, which is too long.",
+   "start": 115.109,
+   "end": 118.035,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev03-u03",
+   "speaker": "Dana Brooks",
+   "voice": "Kathy",
+   "text": "Most of the delay is the paper consent form. We could move it into Epic.",
+   "start": 118.385,
+   "end": 122.276,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev03-u04",
+   "speaker": "Siobhan Kelly",
+   "voice": "Moira",
+   "text": "Could we pilot that on the second floor first?",
+   "start": 122.026,
+   "end": 124.493,
+   "overlap_s": 0.6
+  },
+  {
+   "id": "ev03-u05",
+   "speaker": "Dana Brooks",
+   "voice": "Kathy",
+   "text": "Yes. I can run the pilot for two weeks starting April 20.",
+   "start": 124.843,
+   "end": 128.516,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev03-u06",
+   "speaker": "Ravi Iyer",
+   "voice": "Aman",
+   "text": "I'm not sure about April. Training takes at least ten days.",
+   "start": 128.866,
+   "end": 132.245,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev03-u07",
+   "speaker": "Siobhan Kelly",
+   "voice": "Moira",
+   "text": "Then the pilot starts April 27 instead. Dana still owns it.",
+   "start": 132.595,
+   "end": 137.342,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev03-u08",
+   "speaker": "Ravi Iyer",
+   "voice": "Aman",
+   "text": "I will prepare the training slides by April 22.",
+   "start": 137.292,
+   "end": 139.047,
+   "overlap_s": 0.4
+  },
+  {
+   "id": "ev03-u09",
+   "speaker": "Siobhan Kelly",
+   "voice": "Moira",
+   "text": "We are not hiring extra nurses this quarter. That decision stands.",
+   "start": 139.397,
+   "end": 143.652,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev03-u10",
+   "speaker": "Dana Brooks",
+   "voice": "Kathy",
+   "text": "Understood. The target is under 25 minutes in triage.",
+   "start": 144.002,
+   "end": 147.579,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev04-u01",
+   "speaker": "Liam Carter",
+   "voice": "Fred",
+   "text": "Third quarter revenue came in at 2.4 million dollars, slightly above plan.",
+   "start": 150.929,
+   "end": 155.345,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev04-u02",
+   "speaker": "Mei Lin",
+   "voice": "Karen",
+   "text": "Churn was 3.7 percent. Sorry, let me correct that. Churn was 3.2 percent; 3.7 was last quarter.",
+   "start": 155.695,
+   "end": 163.816,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev04-u03",
+   "speaker": "Arjun Mehta",
+   "voice": "Rishi (English (India))",
+   "text": "Cloud spend on Snowflake grew to 86,000 dollars, mostly from the new reports.",
+   "start": 164.166,
+   "end": 169.537,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev04-u04",
+   "speaker": "Liam Carter",
+   "voice": "Fred",
+   "text": "I propose we cap Snowflake at 70,000 dollars next quarter.",
+   "start": 169.888,
+   "end": 173.546,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev04-u05",
+   "speaker": "Arjun Mehta",
+   "voice": "Rishi (English (India))",
+   "text": "That cap would break the nightly jobs. I don't agree with 70,000.",
+   "start": 173.896,
+   "end": 178.255,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev04-u06",
+   "speaker": "Mei Lin",
+   "voice": "Karen",
+   "text": "Maybe 78,000 is a compromise, but we have not decided.",
+   "start": 178.605,
+   "end": 182.428,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev04-u07",
+   "speaker": "Liam Carter",
+   "voice": "Fred",
+   "text": "Okay, the cap stays open. Arjun, can you send a usage breakdown by October 16?",
+   "start": 182.778,
+   "end": 188.189,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev04-u08",
+   "speaker": "Arjun Mehta",
+   "voice": "Rishi (English (India))",
+   "text": "Sure, I'll send it by October 16.",
+   "start": 188.539,
+   "end": 191.236,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev04-u09",
+   "speaker": "Mei Lin",
+   "voice": "Karen",
+   "text": "Separately, the Stripe fee renegotiation saved 12,000 dollars this year.",
+   "start": 191.586,
+   "end": 195.993,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev05-u01",
+   "speaker": "Tomasz Nowak",
+   "voice": "Daniel",
+   "text": "On November 12, checkout was down for 47 minutes, from 14:05 to 14:52.",
+   "start": 199.342,
+   "end": 206.292,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev05-u02",
+   "speaker": "Mei Lin",
+   "voice": "Karen",
+   "text": "PagerDuty paged the on-call engineer after eleven minutes, which is too slow.",
+   "start": 206.642,
+   "end": 211.327,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev05-u03",
+   "speaker": "Ravi Iyer",
+   "voice": "Aman",
+   "text": "I believe the root cause was Redis running out of memory.",
+   "start": 211.677,
+   "end": 212.969,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev05-u04",
+   "speaker": "Dana Brooks",
+   "voice": "Kathy",
+   "text": "I disagree. Redis was a symptom. The real cause was the retry storm from the payment service.",
+   "start": 212.819,
+   "end": 218.264,
+   "overlap_s": 0.5
+  },
+  {
+   "id": "ev05-u05",
+   "speaker": "Tomasz Nowak",
+   "voice": "Daniel",
+   "text": "We don't have consensus on the root cause, so we record both views.",
+   "start": 218.614,
+   "end": 222.933,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev05-u06",
+   "speaker": "Mei Lin",
+   "voice": "Karen",
+   "text": "Roughly 3,100 orders failed during the outage.",
+   "start": 223.283,
+   "end": 226.701,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev05-u07",
+   "speaker": "Tomasz Nowak",
+   "voice": "Daniel",
+   "text": "Ravi, please add a Redis memory alert in Grafana by Friday.",
+   "start": 227.051,
+   "end": 230.964,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev05-u08",
+   "speaker": "Ravi Iyer",
+   "voice": "Aman",
+   "text": "Will do. I'll have the alert live by Friday.",
+   "start": 231.314,
+   "end": 231.381,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev05-u09",
+   "speaker": "Dana Brooks",
+   "voice": "Kathy",
+   "text": "Someone should add backoff to the payment retries.",
+   "start": 231.731,
+   "end": 234.082,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "ev05-u10",
+   "speaker": "Tomasz Nowak",
+   "voice": "Daniel",
+   "text": "Good idea, but we haven't assigned it. It goes on next week's agenda.",
+   "start": 234.432,
+   "end": 238.787,
+   "overlap_s": 0.0
+  }
+ ],
+ "verification": "derived from the eval references by time offset"
+}

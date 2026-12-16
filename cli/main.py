@@ -211,5 +211,139 @@ def list_prompts():
     console.print("\n[dim]Use --scene <scene> or --prompt-file <path> in the summarize command[/dim]")
 
 
+# ── process (recoverable local pipeline) ───────────────────────────────────
+
+@app.command()
+def process(
+    audio: Path = typer.Argument(..., exists=True, readable=True, help="Recording to process"),
+    title: str = typer.Option(..., help="Meeting title"),
+    date: str = typer.Option(..., help="Meeting date YYYY-MM-DD"),
+    stt_model: str = typer.Option("tiny", help="Local faster-whisper model size"),
+    diarize: bool = typer.Option(True, help="Run local speaker diarization"),
+    llm_correction: bool = typer.Option(False, help="Guarded LLM correction (uses LLM_* settings)"),
+    summary: bool = typer.Option(False, help="Generate a summary (uses LLM_* settings)"),
+    index: bool = typer.Option(True, help="Index into the RAG store"),
+    terms: list[str] = typer.Option([], "--term", help="Glossary fix 'wrong=correct' (repeatable)"),
+):
+    """Run the persistent, resumable pipeline in-process (no Docker/Celery needed).
+
+    Uses DATABASE_URL / LOCAL_STORAGE_PATH / CHROMA_PATH from the environment.
+    Re-running with the same file and options resumes or returns the existing job.
+    """
+    import hashlib
+    import uuid
+    from datetime import datetime
+    from core.config import settings
+    from core.database import SessionLocal, init_db, run_migrations
+    from core.jobs.runner import JobRunner
+    from core.jobs.stages import PipelineServices, build_stages
+    from core.models.meeting import Meeting
+    from core.storage import get_storage
+    from core.stt.faster_whisper_client import FasterWhisperSTT
+
+    init_db()
+    run_migrations()
+    data = audio.read_bytes()
+    digest = hashlib.sha256(data).hexdigest()
+    meeting_id = uuid.uuid5(uuid.NAMESPACE_URL, f"cli:{title}:{date}")
+    storage = get_storage()
+    with SessionLocal() as session:
+        if not session.get(Meeting, meeting_id):
+            session.add(Meeting(id=meeting_id, title=title, date=datetime.strptime(date, "%Y-%m-%d")))
+            session.commit()
+    audio_ref = f"meetings/{meeting_id}/audio/{digest[:16]}{audio.suffix.lower()}"
+    if not storage.exists(audio_ref):
+        storage.upload(audio_ref, data)
+
+    def diarizer(path, spans):
+        from core.stt.diarization import diarize_segments, load_audio
+        return diarize_segments(load_audio(path), spans, threshold=settings.diarization_threshold).labels
+
+    def rag():
+        from core.rag.rag_pipeline import RAGPipeline
+        return RAGPipeline()
+
+    from core.llm.litellm_client import LiteLLMClient
+    services = PipelineServices(SessionLocal, storage, lambda: FasterWhisperSTT(stt_model, settings.stt_device, "int8"),
+                                llm_factory=LiteLLMClient.from_settings, rag_factory=rag if index else None,
+                                diarize=diarizer)
+    runner = JobRunner(SessionLocal, build_stages(services), lease_seconds=settings.job_lease_seconds)
+    runner.recover_stale()
+    config = {"diarize": diarize, "llm_correction": llm_correction, "summary": summary, "index": index,
+              "terms": dict(t.split("=", 1) for t in terms if "=" in t), "language": "en"}
+    job, created = runner.submit(str(meeting_id), audio_ref, digest, config)
+    console.print(f"{'Created' if created else 'Existing'} job [cyan]{job['id']}[/cyan] for meeting {meeting_id}")
+    result = runner.run(job["id"])
+    for name in [spec.name for spec in runner.stages]:
+        stage = result["stages"].get(name, {})
+        colour = {"done": "green", "skipped": "dim", "failed": "red"}.get(stage.get("status"), "yellow")
+        console.print(f"  [{colour}]{stage.get('status'):8s}[/{colour}] {name} {stage.get('error') or ''}")
+    console.print(f"Job status: [bold]{result['status']}[/bold]")
+    if result["status"] in ("failed", "partial"):
+        raise typer.Exit(code=1 if result["status"] == "failed" else 0)
+
+
+# ── purge (retention) ──────────────────────────────────────────────────────
+
+@app.command()
+def purge(
+    older_than_days: int = typer.Option(None, help="Delete meetings created more than N days ago "
+                                                   "(defaults to RETENTION_DAYS)"),
+    dry_run: bool = typer.Option(True, "--dry-run/--execute", help="List what would be deleted (default)"),
+):
+    """Apply the retention policy: delete old meetings and everything derived from them.
+
+    Removes audio, every transcript version, correction history, summaries, jobs,
+    action items and vector-index entries, plus upload sessions abandoned for 24 hours.
+    """
+    import json as _json
+    from datetime import datetime, timedelta, timezone
+    from sqlalchemy import delete
+    from core.config import settings
+    from core.database import SessionLocal, init_db
+    from core.models import ActionItemRecord, Meeting, ProcessingJob, Summary, Task, Transcript
+    from core.storage import get_storage
+
+    days = older_than_days if older_than_days is not None else settings.retention_days
+    if not days or days <= 0:
+        console.print("[yellow]No retention period configured (RETENTION_DAYS=0); nothing to do.[/yellow]")
+        raise typer.Exit(0)
+    init_db()
+    cutoff = datetime.now(timezone.utc).replace(tzinfo=None) - timedelta(days=days)
+    storage = get_storage()
+    with SessionLocal() as session:
+        old = session.query(Meeting).filter(Meeting.created_at < cutoff).all()
+        console.print(f"{len(old)} meeting(s) created before {cutoff:%Y-%m-%d} "
+                      f"{'would be' if dry_run else 'will be'} deleted")
+        for meeting in old:
+            console.print(f"  {meeting.id}  {meeting.created_at:%Y-%m-%d}")   # ids only, never titles/content
+            if dry_run:
+                continue
+            mid = meeting.id
+            if hasattr(storage, "delete_prefix"):
+                storage.delete_prefix(f"meetings/{mid}")
+            for model in (Summary, Task, Transcript, ProcessingJob, ActionItemRecord):
+                session.execute(delete(model).where(model.meeting_id == mid))
+            session.delete(meeting)
+            try:
+                from core.rag.indexing import delete_meeting_index_safely
+                delete_meeting_index_safely(str(mid))
+            except Exception:
+                pass
+        if not dry_run:
+            session.commit()
+    uploads = getattr(storage, "base", None)
+    if uploads is not None and (uploads / "uploads").exists():
+        stale = [d for d in (uploads / "uploads").iterdir()
+                 if d.is_dir() and datetime.now(timezone.utc).timestamp() - d.stat().st_mtime > 86400
+                 and not _json.loads((d / "meta.json").read_text()).get("complete", False)]
+        console.print(f"{len(stale)} abandoned upload session(s)")
+        if not dry_run:
+            for d in stale:
+                storage.delete_prefix(f"uploads/{d.name}")
+    if dry_run:
+        console.print("[dim]Dry run. Re-run with --execute to delete.[/dim]")
+
+
 if __name__ == "__main__":
     app()

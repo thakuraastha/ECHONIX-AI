@@ -1,0 +1,110 @@
+{
+ "recording_id": "ev02",
+ "title": "Atlas follow-up",
+ "date": "2026-03-09",
+ "split": "eval",
+ "audio_path": "data/eval_audio/ev02.wav",
+ "audio_sha256": "95330585331320d3e33da2faa75bab624bf31c62050dce361e72073c57be0edd",
+ "duration_seconds": 46.114,
+ "noise": null,
+ "speech_rate_wpm": 175,
+ "generator": {
+  "tool": "macOS say",
+  "os": "27.2.1",
+  "sample_rate": 16000,
+  "gap_s": 0.35
+ },
+ "verification": "script-derived: text is the TTS input script; timings measured from rendered audio; not yet human-listened",
+ "utterances": [
+  {
+   "id": "u01",
+   "speaker": "Priya Raman",
+   "voice": "Samantha (English (US))",
+   "text": "Quick status on Atlas. Grace, how did the schema migration go?",
+   "start": 0.5,
+   "end": 4.649,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u02",
+   "speaker": "Grace Okonkwo",
+   "voice": "Tessa",
+   "text": "It finished on March 5, one day early, with no data loss.",
+   "start": 4.999,
+   "end": 9.572,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u03",
+   "speaker": "Tomasz Nowak",
+   "voice": "Daniel",
+   "text": "Bad news on the security review. Northwind needs two more weeks for the SOC 2 report.",
+   "start": 9.922,
+   "end": 15.144,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u04",
+   "speaker": "Priya Raman",
+   "voice": "Samantha (English (US))",
+   "text": "Then we move the launch from March 14 to March 28. That is the new date.",
+   "start": 15.494,
+   "end": 19.861,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u05",
+   "speaker": "Tomasz Nowak",
+   "voice": "Daniel",
+   "text": "Finance also cut the budget to 38,500 dollars.",
+   "start": 20.211,
+   "end": 24.025,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u06",
+   "speaker": "Priya Raman",
+   "voice": "Samantha (English (US))",
+   "text": "Tomasz, you own the load test now. Please run it with 5,000 users by March 20.",
+   "start": 24.375,
+   "end": 29.714,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u07",
+   "speaker": "Tomasz Nowak",
+   "voice": "Daniel",
+   "text": "Agreed, I'll run it by March 20.",
+   "start": 30.064,
+   "end": 32.842,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u08",
+   "speaker": "Grace Okonkwo",
+   "voice": "Tessa",
+   "text": "Arjun asked me to say the Grafana dashboards are cancelled. We will use the existing PagerDuty alerts instead.",
+   "start": 33.192,
+   "end": 40.254,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u09",
+   "speaker": "Priya Raman",
+   "voice": "Samantha (English (US))",
+   "text": "Fine, cancel the dashboards. Any other risks?",
+   "start": 40.604,
+   "end": 43.78,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u10",
+   "speaker": "Grace Okonkwo",
+   "voice": "Tessa",
+   "text": "Not that I know of.",
+   "start": 44.13,
+   "end": 45.264,
+   "overlap_s": 0.0
+  }
+ ]
+}

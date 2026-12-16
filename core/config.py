@@ -74,5 +74,18 @@ class Settings(BaseSettings):
     enable_grounding: bool = True
     enable_guardrails: bool = True
 
+    # Access control & data handling (see docs/research/DATA_PRIVACY.md)
+    api_key: str = ""                 # when set, every API and storage request must present it
+    cors_origins: str = "*"           # comma-separated; restrict in production
+    retention_days: int = 0           # 0 = keep until deleted; >0 enables `echonix-ai purge`
+    upload_max_mb: int = 2048
+    upload_chunk_max_mb: int = 64
+
+    # Reliable pipeline (see docs/research/WORKER_RECOVERY.md)
+    job_lease_seconds: float = 120.0
+    diarization_enabled: bool = True
+    diarization_threshold: float = 0.5
+    llm_correction_guard: bool = True
+
 
 settings = Settings()

@@ -1,0 +1,87 @@
+{
+  "version": "1.0",
+  "description": "Gold action items/decisions and summary reference facts for the eval recordings. Evidence refers to utterance ids in evaluation/datasets/references/<recording>.json. owner/deadline are null when the meeting did not explicitly establish them; extracting a value there counts as an invented owner/deadline. 'status_ok' lists the statuses accepted for the item.",
+  "action_items": {
+    "ev01": [
+      {"id": "A1", "kind": "action", "task_terms": ["schema", "migration", "postgresql", "migrate"], "owner": "Grace", "deadline_terms": ["march", "6"], "status_ok": ["agreed"], "evidence": ["u06", "u07"]},
+      {"id": "A2", "kind": "action", "task_terms": ["load", "test"], "owner": null, "deadline_terms": null, "status_ok": ["proposed"], "evidence": ["u08", "u09"]},
+      {"id": "A3", "kind": "action", "task_terms": ["grafana", "dashboards"], "owner": "Arjun", "deadline_terms": ["launch"], "status_ok": ["agreed"], "evidence": ["u10"]},
+      {"id": "D1", "kind": "decision", "task_terms": ["northwind", "launch", "helix", "revisit"], "owner": null, "deadline_terms": null, "status_ok": ["agreed"], "evidence": ["u05"], "disagreement": ["u04"]}
+    ],
+    "ev02": [
+      {"id": "A4", "kind": "action", "task_terms": ["load", "test"], "owner": "Tomasz", "deadline_terms": ["march", "20"], "status_ok": ["agreed", "revised"], "evidence": ["u06", "u07"]},
+      {"id": "A5", "kind": "action", "task_terms": ["grafana", "dashboards"], "owner": null, "deadline_terms": null, "status_ok": ["cancelled"], "evidence": ["u08", "u09"]},
+      {"id": "D2", "kind": "decision", "task_terms": ["launch", "march", "28", "move"], "owner": null, "deadline_terms": ["march", "28"], "status_ok": ["agreed", "revised"], "evidence": ["u04"]}
+    ],
+    "ev03": [
+      {"id": "A6", "kind": "action", "task_terms": ["pilot", "second", "floor", "consent", "epic"], "owner": "Dana", "deadline_terms": ["april", "27"], "status_ok": ["agreed", "revised"], "evidence": ["u04", "u05", "u07"]},
+      {"id": "A7", "kind": "action", "task_terms": ["training", "slides"], "owner": "Ravi", "deadline_terms": ["april", "22"], "status_ok": ["agreed"], "evidence": ["u08"]},
+      {"id": "D3", "kind": "decision", "task_terms": ["hiring", "nurses"], "owner": null, "deadline_terms": null, "status_ok": ["agreed"], "evidence": ["u09"]}
+    ],
+    "ev04": [
+      {"id": "A8", "kind": "action", "task_terms": ["usage", "breakdown"], "owner": "Arjun", "deadline_terms": ["october", "16"], "status_ok": ["agreed"], "evidence": ["u07", "u08"]},
+      {"id": "P1", "kind": "decision", "task_terms": ["cap", "snowflake", "70000"], "owner": null, "deadline_terms": null, "status_ok": ["proposed", "rejected"], "evidence": ["u04", "u05", "u07"], "disagreement": ["u05"]}
+    ],
+    "ev05": [
+      {"id": "A9", "kind": "action", "task_terms": ["redis", "memory", "alert", "grafana"], "owner": "Ravi", "deadline_terms": ["friday"], "status_ok": ["agreed"], "evidence": ["u07", "u08"]},
+      {"id": "A10", "kind": "action", "task_terms": ["backoff", "back", "off", "payment", "retries"], "owner": null, "deadline_terms": null, "status_ok": ["proposed"], "evidence": ["u09", "u10"]}
+    ]
+  },
+  "cross_meeting": [
+    {"id": "X1", "description": "ev02 A4 revises ev01 A2 (load test gets an owner and a deadline)", "earlier": ["ev01", "A2"], "later": ["ev02", "A4"], "expected_final_status": ["agreed", "revised"], "expected_final_owner": "Tomasz"},
+    {"id": "X2", "description": "ev02 A5 cancels ev01 A3 (Grafana dashboards)", "earlier": ["ev01", "A3"], "later": ["ev02", "A5"], "expected_final_status": ["cancelled"], "expected_final_owner": null}
+  ],
+  "summary_facts": {
+    "ev01": [
+      {"id": "F01", "type": "decision", "required": [["northwind", "north wind"]]},
+      {"id": "F02", "type": "number", "required": [["42,000", "42000"]]},
+      {"id": "F03", "type": "action", "required": [["grace"], ["schema", "migration", "postgresql"]]},
+      {"id": "F04", "type": "deadline", "required": [["march 6", "6 march", "march 6th"]]},
+      {"id": "F05", "type": "disagreement", "required": [["arjun"], ["helix"], ["disagree", "objected", "concern", "cheaper", "reservations"]]},
+      {"id": "F06", "type": "uncertainty", "required": [["load test"], ["nobody", "no one", "unassigned", "not assigned", "no owner", "not yet", "owner not stated", "next week"]]},
+      {"id": "F07", "type": "correction", "required": [["44,000", "44000"]], "importance": "medium"},
+      {"id": "F08", "type": "deadline", "required": [["march 14", "14 march", "march 14th"]]},
+      {"id": "F09", "type": "attribution", "required": [["arjun"], ["grafana", "dashboard"]]}
+    ],
+    "ev02": [
+      {"id": "F10", "type": "correction", "required": [["march 28", "28 march", "march 28th"]]},
+      {"id": "F11", "type": "decision", "required": [["soc 2", "soc2", "security"]]},
+      {"id": "F12", "type": "number", "required": [["38,500", "38500"]]},
+      {"id": "F13", "type": "action", "required": [["tomasz"], ["load test"]]},
+      {"id": "F14", "type": "deadline", "required": [["march 20", "20 march", "march 20th"]]},
+      {"id": "F15", "type": "decision", "required": [["dashboard"], ["cancel"]]},
+      {"id": "F16", "type": "number", "required": [["march 5", "5 march", "march 5th", "one day early"]]}
+    ],
+    "ev03": [
+      {"id": "F17", "type": "number", "required": [["1,250", "1250"]]},
+      {"id": "F18", "type": "number", "required": [["15 percent", "15%"]]},
+      {"id": "F19", "type": "number", "required": [["42 minutes", "42-minute"]]},
+      {"id": "F20", "type": "correction", "required": [["april 27", "27 april", "april 27th"]]},
+      {"id": "F21", "type": "action", "required": [["dana"], ["pilot"]]},
+      {"id": "F22", "type": "action", "required": [["ravi"], ["slides", "training"]]},
+      {"id": "F23", "type": "deadline", "required": [["april 22", "22 april", "april 22nd"]]},
+      {"id": "F24", "type": "disagreement", "required": [["ravi"], ["ten days", "10 days", "training takes", "not sure"]]},
+      {"id": "F25", "type": "decision", "required": [["nurse"]]},
+      {"id": "F26", "type": "number", "required": [["25 minutes", "25-minute"]]}
+    ],
+    "ev04": [
+      {"id": "F27", "type": "number", "required": [["2.4 million", "2,400,000"]]},
+      {"id": "F28", "type": "correction", "required": [["3.2"]], "forbidden": ["churn was 3.7", "churn of 3.7", "churn rate of 3.7", "churn rate was 3.7"]},
+      {"id": "F29", "type": "number", "required": [["86,000", "86000"]]},
+      {"id": "F30", "type": "disagreement", "required": [["70,000", "70000"], ["not decided", "undecided", "open", "no decision", "not agreed", "disagree", "no agreement", "unresolved", "have not decided"]]},
+      {"id": "F31", "type": "action", "required": [["arjun"], ["breakdown", "usage"]]},
+      {"id": "F32", "type": "deadline", "required": [["october 16", "16 october", "october 16th"]]},
+      {"id": "F33", "type": "number", "required": [["12,000", "12000"]]},
+      {"id": "F34", "type": "attribution", "required": [["78,000", "78000"]], "importance": "medium"}
+    ],
+    "ev05": [
+      {"id": "F35", "type": "number", "required": [["47 minutes", "47-minute"]]},
+      {"id": "F36", "type": "number", "required": [["3,100", "3100"]]},
+      {"id": "F37", "type": "disagreement", "required": [["redis"], ["retry"], ["consensus", "disagree", "both", "two views", "differ"]]},
+      {"id": "F38", "type": "action", "required": [["ravi"], ["alert"]]},
+      {"id": "F39", "type": "deadline", "required": [["friday"]]},
+      {"id": "F40", "type": "uncertainty", "required": [["backoff", "back off", "back-off"], ["not assigned", "unassigned", "no owner", "nobody", "not yet assigned", "agenda", "owner not stated", "haven't assigned"]]},
+      {"id": "F41", "type": "number", "required": [["11 minutes", "eleven minutes"]]}
+    ]
+  }
+}

@@ -1,0 +1,141 @@
+{
+ "recording_id": "ev02",
+ "version": 1,
+ "version_id": "v1_raw",
+ "stage": "raw",
+ "parent_version": null,
+ "language": "en",
+ "duration_seconds": 46.114125,
+ "created_at": "2026-12-15T18:16:09.395075+00:00",
+ "producer": {
+  "stt": "faster-whisper-tiny",
+  "device": "cpu",
+  "diarization": "local-spectral threshold=0.5"
+ },
+ "partial": false,
+ "content_hash": "036edd837e19a00382f5cfea39d0264f9b857217efe99894a90cf7f249ea8616",
+ "segments": [
+  {
+   "id": "s0000",
+   "start": 0.14,
+   "end": 5.1,
+   "text": "Quick status on Atlas, Grace, how did the schema migration go?",
+   "speaker": "SPEAKER_00",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.255470931007151,
+   "flags": []
+  },
+  {
+   "id": "s0001",
+   "start": 5.1,
+   "end": 10.18,
+   "text": "It finished on 5 March, one day early, with no daughter loss.",
+   "speaker": "SPEAKER_01",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.255470931007151,
+   "flags": []
+  },
+  {
+   "id": "s0002",
+   "start": 10.18,
+   "end": 15.62,
+   "text": "Bad news on the security review, North Wind needs two more weeks for the SOC 2 report.",
+   "speaker": "SPEAKER_02",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.255470931007151,
+   "flags": []
+  },
+  {
+   "id": "s0003",
+   "start": 15.62,
+   "end": 20.26,
+   "text": "Then we move the launch from March 14 to March 28, that is the new day.",
+   "speaker": "SPEAKER_03",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.255470931007151,
+   "flags": []
+  },
+  {
+   "id": "s0004",
+   "start": 20.26,
+   "end": 24.34,
+   "text": "Finance also cut the budget to $38,500.",
+   "speaker": "SPEAKER_02",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.255470931007151,
+   "flags": []
+  },
+  {
+   "id": "s0005",
+   "start": 24.34,
+   "end": 30.1,
+   "text": "Tomash, you own the load test now, please run it with 5,000 users by March 20.",
+   "speaker": "SPEAKER_00",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.255470931007151,
+   "flags": []
+  },
+  {
+   "id": "s0006",
+   "start": 30.14,
+   "end": 33.1,
+   "text": "Agreed, I'll run it by the 20th of March.",
+   "speaker": "SPEAKER_02",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.376504007507773,
+   "flags": []
+  },
+  {
+   "id": "s0007",
+   "start": 33.1,
+   "end": 37.1,
+   "text": "Arjun asked me to say the Grafana dashboards are cancelled.",
+   "speaker": "SPEAKER_04",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.376504007507773,
+   "flags": []
+  },
+  {
+   "id": "s0008",
+   "start": 37.1,
+   "end": 40.62,
+   "text": "We will use the existing page a duty alerts instead.",
+   "speaker": "SPEAKER_05",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.376504007507773,
+   "flags": []
+  },
+  {
+   "id": "s0009",
+   "start": 40.62,
+   "end": 44.26,
+   "text": "Fine, cancel the dashboards, any other risks?",
+   "speaker": "SPEAKER_00",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.376504007507773,
+   "flags": []
+  },
+  {
+   "id": "s0010",
+   "start": 44.26,
+   "end": 45.26,
+   "text": "Not that I know of.",
+   "speaker": "SPEAKER_06",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.376504007507773,
+   "flags": []
+  }
+ ],
+ "edits": []
+}

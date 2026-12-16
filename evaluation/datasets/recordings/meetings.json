@@ -1,0 +1,133 @@
+{
+  "dataset": "echonix-synthetic-meetings",
+  "version": "1.0",
+  "provenance": "Dialogue written for this project (no third-party text). Audio is synthesised locally with macOS system text-to-speech voices by evaluation/datasets/build_audio.py; audio files are not committed and are regenerated deterministically. People, companies and figures are fictional.",
+  "licence": "Scripts and annotations: same licence as this repository. Generated audio: produced with Apple system voices on the evaluator's machine for internal evaluation only; do not redistribute the audio.",
+  "consent": "No real person is recorded. All speakers are synthetic voices reading fictional scripts.",
+  "transcription_conventions": "docs/research/TRANSCRIPTION_EVALUATION.md#conventions",
+  "speakers": {
+    "Priya Raman": "Samantha (English (US))",
+    "Tomasz Nowak": "Daniel",
+    "Grace Okonkwo": "Tessa",
+    "Arjun Mehta": "Rishi (English (India))",
+    "Siobhan Kelly": "Moira",
+    "Liam Carter": "Fred",
+    "Mei Lin": "Karen",
+    "Ravi Iyer": "Aman",
+    "Dana Brooks": "Kathy"
+  },
+  "glossary": ["Atlas", "Northwind", "Helix Labs", "Kubernetes", "PostgreSQL", "Terraform", "Grafana", "PagerDuty",
+               "Redis", "Snowflake", "Priya", "Raman", "Tomasz", "Nowak", "Grace", "Okonkwo", "Arjun", "Mehta",
+               "Siobhan", "Liam", "Mei Lin", "Ravi", "Iyer", "Dana", "Epic", "Stripe", "SOC 2"],
+  "recordings": [
+    {
+      "id": "dev01", "split": "dev", "title": "Atlas vendor shortlist", "date": "2026-02-23",
+      "noise": null, "rate": 175,
+      "utterances": [
+        {"id": "u01", "speaker": "Priya Raman", "text": "Thanks for joining. Today we narrow the Atlas vendor list down to two."},
+        {"id": "u02", "speaker": "Tomasz Nowak", "text": "Northwind quoted 31,000 dollars a year and Helix Labs quoted 27,500."},
+        {"id": "u03", "speaker": "Grace Okonkwo", "text": "Helix Labs only supports PostgreSQL 14, and we run PostgreSQL 16 on Kubernetes."},
+        {"id": "u04", "speaker": "Tomasz Nowak", "text": "Northwind ships Terraform modules, which saves us about two weeks."},
+        {"id": "u05", "speaker": "Priya Raman", "text": "Grace, can you ask Helix Labs whether PostgreSQL 16 is on their roadmap?"},
+        {"id": "u06", "speaker": "Grace Okonkwo", "text": "Sure, I will email them by Thursday."},
+        {"id": "u07", "speaker": "Priya Raman", "text": "Tomasz, please draft the security questionnaire for Northwind."},
+        {"id": "u08", "speaker": "Tomasz Nowak", "text": "Okay. I'll have it ready on Monday."},
+        {"id": "u09", "speaker": "Priya Raman", "text": "Great. Arjun Mehta joins the next session to review the Kubernetes costs."}
+      ]
+    },
+    {
+      "id": "dev02", "split": "dev", "title": "Platform hiring sync", "date": "2026-03-04",
+      "noise": {"type": "pink", "snr_db": 18}, "rate": 180,
+      "utterances": [
+        {"id": "u01", "speaker": "Arjun Mehta", "text": "We have two open platform roles and nine candidates in the pipeline."},
+        {"id": "u02", "speaker": "Mei Lin", "text": "The strongest candidate has deep Grafana and PagerDuty experience."},
+        {"id": "u03", "speaker": "Liam Carter", "text": "The salary band tops out at 145,000, so we need to move quickly."},
+        {"id": "u04", "speaker": "Arjun Mehta", "text": "Mei Lin, could you schedule the Redis design interview for Wednesday?"},
+        {"id": "u05", "speaker": "Mei Lin", "text": "Yes, I'll book it and send the Snowflake take-home as well."},
+        {"id": "u06", "speaker": "Liam Carter", "text": "I don't think we should skip the reference checks."},
+        {"id": "u07", "speaker": "Arjun Mehta", "text": "Agreed. Liam will run the reference checks by Friday."}
+      ]
+    },
+    {
+      "id": "ev01", "split": "eval", "title": "Atlas kickoff", "date": "2026-03-02",
+      "noise": null, "rate": 175,
+      "utterances": [
+        {"id": "u01", "speaker": "Priya Raman", "text": "Welcome to the Atlas kickoff. The goal is to launch the customer portal on March 14."},
+        {"id": "u02", "speaker": "Tomasz Nowak", "text": "The approved budget is 42,000 dollars, including the Northwind licence."},
+        {"id": "u03", "speaker": "Grace Okonkwo", "text": "We chose Northwind because their Terraform modules work with our Kubernetes cluster."},
+        {"id": "u04", "speaker": "Arjun Mehta", "text": "I still think Helix Labs is cheaper over three years. I disagree with dropping them completely."},
+        {"id": "u05", "speaker": "Priya Raman", "text": "Noted. We keep Northwind for the launch and revisit Helix Labs in the third quarter."},
+        {"id": "u06", "speaker": "Priya Raman", "text": "Grace, can you migrate the PostgreSQL schema by March 6?"},
+        {"id": "u07", "speaker": "Grace Okonkwo", "text": "Yes, I will finish the schema migration by March 6."},
+        {"id": "u08", "speaker": "Tomasz Nowak", "text": "We should also run a load test with 5,000 concurrent users."},
+        {"id": "u09", "speaker": "Priya Raman", "text": "Let's discuss the load test next week. Nobody owns it yet."},
+        {"id": "u10", "speaker": "Arjun Mehta", "text": "I'll set up the Grafana dashboards before the launch."},
+        {"id": "u11", "speaker": "Tomasz Nowak", "text": "One correction. The budget is 42,000 dollars, not 44,000 as written in the old plan."},
+        {"id": "u12", "speaker": "Priya Raman", "text": "Thanks everyone. We meet again next Monday."}
+      ]
+    },
+    {
+      "id": "ev02", "split": "eval", "title": "Atlas follow-up", "date": "2026-03-09",
+      "noise": null, "rate": 175,
+      "utterances": [
+        {"id": "u01", "speaker": "Priya Raman", "text": "Quick status on Atlas. Grace, how did the schema migration go?"},
+        {"id": "u02", "speaker": "Grace Okonkwo", "text": "It finished on March 5, one day early, with no data loss."},
+        {"id": "u03", "speaker": "Tomasz Nowak", "text": "Bad news on the security review. Northwind needs two more weeks for the SOC 2 report."},
+        {"id": "u04", "speaker": "Priya Raman", "text": "Then we move the launch from March 14 to March 28. That is the new date."},
+        {"id": "u05", "speaker": "Tomasz Nowak", "text": "Finance also cut the budget to 38,500 dollars."},
+        {"id": "u06", "speaker": "Priya Raman", "text": "Tomasz, you own the load test now. Please run it with 5,000 users by March 20."},
+        {"id": "u07", "speaker": "Tomasz Nowak", "text": "Agreed, I'll run it by March 20."},
+        {"id": "u08", "speaker": "Grace Okonkwo", "text": "Arjun asked me to say the Grafana dashboards are cancelled. We will use the existing PagerDuty alerts instead."},
+        {"id": "u09", "speaker": "Priya Raman", "text": "Fine, cancel the dashboards. Any other risks?"},
+        {"id": "u10", "speaker": "Grace Okonkwo", "text": "Not that I know of."}
+      ]
+    },
+    {
+      "id": "ev03", "split": "eval", "title": "Clinic intake operations", "date": "2026-04-14",
+      "noise": {"type": "brown", "snr_db": 15}, "rate": 180,
+      "utterances": [
+        {"id": "u01", "speaker": "Siobhan Kelly", "text": "Morning. Intake volume rose to 1,250 patients last month, up 15 percent."},
+        {"id": "u02", "speaker": "Ravi Iyer", "text": "The triage queue averages 42 minutes, which is too long."},
+        {"id": "u03", "speaker": "Dana Brooks", "text": "Most of the delay is the paper consent form. We could move it into Epic."},
+        {"id": "u04", "speaker": "Siobhan Kelly", "text": "Could we pilot that on the second floor first?", "overlap_s": 0.6},
+        {"id": "u05", "speaker": "Dana Brooks", "text": "Yes. I can run the pilot for two weeks starting April 20."},
+        {"id": "u06", "speaker": "Ravi Iyer", "text": "I'm not sure about April. Training takes at least ten days."},
+        {"id": "u07", "speaker": "Siobhan Kelly", "text": "Then the pilot starts April 27 instead. Dana still owns it."},
+        {"id": "u08", "speaker": "Ravi Iyer", "text": "I will prepare the training slides by April 22.", "overlap_s": 0.4},
+        {"id": "u09", "speaker": "Siobhan Kelly", "text": "We are not hiring extra nurses this quarter. That decision stands."},
+        {"id": "u10", "speaker": "Dana Brooks", "text": "Understood. The target is under 25 minutes in triage."}
+      ]
+    },
+    {
+      "id": "ev04", "split": "eval", "title": "Q3 finance review", "date": "2026-10-06",
+      "noise": null, "rate": 185,
+      "utterances": [
+        {"id": "u01", "speaker": "Liam Carter", "text": "Third quarter revenue came in at 2.4 million dollars, slightly above plan."},
+        {"id": "u02", "speaker": "Mei Lin", "text": "Churn was 3.7 percent. Sorry, let me correct that. Churn was 3.2 percent; 3.7 was last quarter."},
+        {"id": "u03", "speaker": "Arjun Mehta", "text": "Cloud spend on Snowflake grew to 86,000 dollars, mostly from the new reports."},
+        {"id": "u04", "speaker": "Liam Carter", "text": "I propose we cap Snowflake at 70,000 dollars next quarter."},
+        {"id": "u05", "speaker": "Arjun Mehta", "text": "That cap would break the nightly jobs. I don't agree with 70,000."},
+        {"id": "u06", "speaker": "Mei Lin", "text": "Maybe 78,000 is a compromise, but we have not decided."},
+        {"id": "u07", "speaker": "Liam Carter", "text": "Okay, the cap stays open. Arjun, can you send a usage breakdown by October 16?"},
+        {"id": "u08", "speaker": "Arjun Mehta", "text": "Sure, I'll send it by October 16."},
+        {"id": "u09", "speaker": "Mei Lin", "text": "Separately, the Stripe fee renegotiation saved 12,000 dollars this year."}
+      ]
+    },
+    {
+      "id": "ev05", "split": "eval", "title": "Checkout outage postmortem", "date": "2026-11-18",
+      "noise": {"type": "white", "snr_db": 12}, "rate": 180,
+      "utterances": [
+        {"id": "u01", "speaker": "Tomasz Nowak", "text": "On November 12, checkout was down for 47 minutes, from 14:05 to 14:52."},
+        {"id": "u02", "speaker": "Mei Lin", "text": "PagerDuty paged the on-call engineer after eleven minutes, which is too slow."},
+        {"id": "u03", "speaker": "Ravi Iyer", "text": "I believe the root cause was Redis running out of memory."},
+        {"id": "u04", "speaker": "Dana Brooks", "text": "I disagree. Redis was a symptom. The real cause was the retry storm from the payment service.", "overlap_s": 0.5},
+        {"id": "u05", "speaker": "Tomasz Nowak", "text": "We don't have consensus on the root cause, so we record both views."},
+        {"id": "u06", "speaker": "Mei Lin", "text": "Roughly 3,100 orders failed during the outage."},
+        {"id": "u07", "speaker": "Tomasz Nowak", "text": "Ravi, please add a Redis memory alert in Grafana by Friday."},
+        {"id": "u08", "speaker": "Ravi Iyer", "text": "Will do. I'll have the alert live by Friday."},
+        {"id": "u09", "speaker": "Dana Brooks", "text": "Someone should add backoff to the payment retries."},
+        {"id": "u10", "speaker": "Tomasz Nowak", "text": "Good idea, but we haven't assigned it. It goes on next week's agenda."}
+      ]
+    }
+  ]
+}

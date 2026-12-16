@@ -1,0 +1,97 @@
+{
+ "recording_id": "dev02",
+ "version": 1,
+ "version_id": "v1_raw",
+ "stage": "raw",
+ "parent_version": null,
+ "language": "en",
+ "duration_seconds": 28.883,
+ "created_at": "2026-12-15T18:16:09.003384+00:00",
+ "producer": {
+  "stt": "faster-whisper-tiny",
+  "device": "cpu",
+  "diarization": "local-spectral threshold=0.5"
+ },
+ "partial": false,
+ "content_hash": "8726954f94ea45487b151c92293d8750fd20232cd634105eb99fced160ccc90f",
+ "segments": [
+  {
+   "id": "s0000",
+   "start": 0.11,
+   "end": 4.87,
+   "text": "We have to open platform roles and 9 candidates in the pipeline.",
+   "speaker": "SPEAKER_00",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.41151907029359236,
+   "flags": []
+  },
+  {
+   "id": "s0001",
+   "start": 4.87,
+   "end": 9.31,
+   "text": "The strongest candidate has deep Grafander and Paige a duty experience.",
+   "speaker": "SPEAKER_01",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.41151907029359236,
+   "flags": []
+  },
+  {
+   "id": "s0002",
+   "start": 9.31,
+   "end": 14.51,
+   "text": "The salary path tops out at 145,000, so we need to move quickly.",
+   "speaker": "SPEAKER_02",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.41151907029359236,
+   "flags": []
+  },
+  {
+   "id": "s0003",
+   "start": 14.51,
+   "end": 18.71,
+   "text": "Madeleine, could you schedule the Redis design interview for Wednesday?",
+   "speaker": "SPEAKER_03",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.41151907029359236,
+   "flags": []
+  },
+  {
+   "id": "s0004",
+   "start": 18.71,
+   "end": 22.51,
+   "text": "Yes, I'll book it and send the Snowflake take home as well.",
+   "speaker": "SPEAKER_01",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.41151907029359236,
+   "flags": []
+  },
+  {
+   "id": "s0005",
+   "start": 22.51,
+   "end": 24.91,
+   "text": "I don't think we should scare the rebels checks.",
+   "speaker": "SPEAKER_02",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.41151907029359236,
+   "flags": []
+  },
+  {
+   "id": "s0006",
+   "start": 24.91,
+   "end": 28.11,
+   "text": "Agreed, Liam will run the reference checks by Friday.",
+   "speaker": "SPEAKER_03",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.41151907029359236,
+   "flags": []
+  }
+ ],
+ "edits": []
+}

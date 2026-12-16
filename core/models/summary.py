@@ -23,6 +23,8 @@ class Summary(Base):
     is_aggregated: Mapped[bool] = mapped_column(default=False)
     _source_meeting_ids: Mapped[Optional[str]] = mapped_column("source_meeting_ids", Text, nullable=True)
     model_name: Mapped[Optional[str]] = mapped_column(String(256), nullable=True)
+    transcript_version: Mapped[Optional[str]] = mapped_column(String(32), nullable=True)
+    _factuality: Mapped[Optional[str]] = mapped_column("factuality", Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
 
     @property
@@ -44,6 +46,14 @@ class Summary(Base):
     @source_meeting_ids.setter
     def source_meeting_ids(self, value: list[str]) -> None:
         self._source_meeting_ids = json.dumps(value)
+
+    @property
+    def factuality(self) -> dict:
+        return json.loads(self._factuality) if self._factuality else {}
+
+    @factuality.setter
+    def factuality(self, value: dict) -> None:
+        self._factuality = json.dumps(value)
 
     def __repr__(self) -> str:
         return f"<Summary id={self.id} meeting_id={self.meeting_id} aggregated={self.is_aggregated}>"

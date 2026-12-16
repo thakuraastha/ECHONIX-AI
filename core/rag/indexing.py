@@ -13,6 +13,16 @@ def index_transcript(
     storage,
     pipeline: RAGPipeline | None = None,
 ) -> int:
+    from core.transcript.store import TranscriptStore
+    try:
+        version = TranscriptStore(storage).latest(str(transcript.meeting_id), str(transcript.id))
+    except Exception:
+        version = None
+    if version is not None:
+        # Structured path: exact segment timestamps, speakers and version id travel with every chunk.
+        return (pipeline or RAGPipeline()).index_transcript_version(
+            version, transcript_id=str(transcript.id), meeting_id=str(transcript.meeting_id),
+            title=meeting.title, meeting_date=meeting.date.strftime("%Y-%m-%d") if meeting.date else None)
     ref = transcript.corrected_ref or transcript.raw_ref
     if not ref:
         return 0

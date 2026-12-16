@@ -1,0 +1,101 @@
+{
+ "recording_id": "dev01",
+ "title": "Atlas vendor shortlist",
+ "date": "2026-02-23",
+ "split": "dev",
+ "audio_path": "data/eval_audio/dev01.wav",
+ "audio_sha256": "10d92be97fefa571882607f68bfb6d1776e55e1de6cf9065cf8ce0d6300377a8",
+ "duration_seconds": 43.405,
+ "noise": null,
+ "speech_rate_wpm": 175,
+ "generator": {
+  "tool": "macOS say",
+  "os": "27.2.1",
+  "sample_rate": 16000,
+  "gap_s": 0.35
+ },
+ "verification": "script-derived: text is the TTS input script; timings measured from rendered audio; not yet human-listened",
+ "utterances": [
+  {
+   "id": "u01",
+   "speaker": "Priya Raman",
+   "voice": "Samantha (English (US))",
+   "text": "Thanks for joining. Today we narrow the Atlas vendor list down to two.",
+   "start": 0.5,
+   "end": 4.394,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u02",
+   "speaker": "Tomasz Nowak",
+   "voice": "Daniel",
+   "text": "Northwind quoted 31,000 dollars a year and Helix Labs quoted 27,500.",
+   "start": 4.744,
+   "end": 10.902,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u03",
+   "speaker": "Grace Okonkwo",
+   "voice": "Tessa",
+   "text": "Helix Labs only supports PostgreSQL 14, and we run PostgreSQL 16 on Kubernetes.",
+   "start": 11.252,
+   "end": 18.875,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u04",
+   "speaker": "Tomasz Nowak",
+   "voice": "Daniel",
+   "text": "Northwind ships Terraform modules, which saves us about two weeks.",
+   "start": 19.225,
+   "end": 23.353,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u05",
+   "speaker": "Priya Raman",
+   "voice": "Samantha (English (US))",
+   "text": "Grace, can you ask Helix Labs whether PostgreSQL 16 is on their roadmap?",
+   "start": 23.703,
+   "end": 28.489,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u06",
+   "speaker": "Grace Okonkwo",
+   "voice": "Tessa",
+   "text": "Sure, I will email them by Thursday.",
+   "start": 28.839,
+   "end": 31.375,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u07",
+   "speaker": "Priya Raman",
+   "voice": "Samantha (English (US))",
+   "text": "Tomasz, please draft the security questionnaire for Northwind.",
+   "start": 31.725,
+   "end": 35.27,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u08",
+   "speaker": "Tomasz Nowak",
+   "voice": "Daniel",
+   "text": "Okay. I'll have it ready on Monday.",
+   "start": 35.62,
+   "end": 37.909,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u09",
+   "speaker": "Priya Raman",
+   "voice": "Samantha (English (US))",
+   "text": "Great. Arjun Mehta joins the next session to review the Kubernetes costs.",
+   "start": 38.259,
+   "end": 42.555,
+   "overlap_s": 0.0
+  }
+ ]
+}
