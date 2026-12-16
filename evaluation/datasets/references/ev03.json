@@ -1,0 +1,113 @@
+{
+ "recording_id": "ev03",
+ "title": "Clinic intake operations",
+ "date": "2026-04-14",
+ "split": "eval",
+ "audio_path": "data/eval_audio/ev03.wav",
+ "audio_sha256": "662f6bcc3aa596a1e2626e3b412411deb165130ddb0509665fe36507d013d9e1",
+ "duration_seconds": 40.881,
+ "noise": {
+  "type": "brown",
+  "snr_db": 15
+ },
+ "speech_rate_wpm": 180,
+ "generator": {
+  "tool": "macOS say",
+  "os": "27.2.1",
+  "sample_rate": 16000,
+  "gap_s": 0.35
+ },
+ "verification": "script-derived: text is the TTS input script; timings measured from rendered audio; not yet human-listened",
+ "utterances": [
+  {
+   "id": "u01",
+   "speaker": "Siobhan Kelly",
+   "voice": "Moira",
+   "text": "Morning. Intake volume rose to 1,250 patients last month, up 15 percent.",
+   "start": 0.5,
+   "end": 7.211,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u02",
+   "speaker": "Ravi Iyer",
+   "voice": "Aman",
+   "text": "The triage queue averages 42 minutes, which is too long.",
+   "start": 7.561,
+   "end": 10.487,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u03",
+   "speaker": "Dana Brooks",
+   "voice": "Kathy",
+   "text": "Most of the delay is the paper consent form. We could move it into Epic.",
+   "start": 10.837,
+   "end": 14.728,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u04",
+   "speaker": "Siobhan Kelly",
+   "voice": "Moira",
+   "text": "Could we pilot that on the second floor first?",
+   "start": 14.478,
+   "end": 16.945,
+   "overlap_s": 0.6
+  },
+  {
+   "id": "u05",
+   "speaker": "Dana Brooks",
+   "voice": "Kathy",
+   "text": "Yes. I can run the pilot for two weeks starting April 20.",
+   "start": 17.295,
+   "end": 20.968,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u06",
+   "speaker": "Ravi Iyer",
+   "voice": "Aman",
+   "text": "I'm not sure about April. Training takes at least ten days.",
+   "start": 21.318,
+   "end": 24.697,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u07",
+   "speaker": "Siobhan Kelly",
+   "voice": "Moira",
+   "text": "Then the pilot starts April 27 instead. Dana still owns it.",
+   "start": 25.047,
+   "end": 29.794,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u08",
+   "speaker": "Ravi Iyer",
+   "voice": "Aman",
+   "text": "I will prepare the training slides by April 22.",
+   "start": 29.744,
+   "end": 31.499,
+   "overlap_s": 0.4
+  },
+  {
+   "id": "u09",
+   "speaker": "Siobhan Kelly",
+   "voice": "Moira",
+   "text": "We are not hiring extra nurses this quarter. That decision stands.",
+   "start": 31.849,
+   "end": 36.104,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u10",
+   "speaker": "Dana Brooks",
+   "voice": "Kathy",
+   "text": "Understood. The target is under 25 minutes in triage.",
+   "start": 36.454,
+   "end": 40.031,
+   "overlap_s": 0.0
+  }
+ ]
+}

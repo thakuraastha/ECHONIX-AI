@@ -24,13 +24,49 @@ class CorrectionDictionary:
         """Remove a correction entry."""
         self._entries.pop(wrong, None)
 
+    @staticmethod
+    def _key_pattern(key: str) -> str:
+        """Match ASCII terms on word boundaries so "Al" never rewrites "Also".
+
+        Non-ASCII (e.g. CJK) terms keep substring matching because those
+        scripts do not separate words with spaces.
+        """
+        escaped = re.escape(key)
+        if key.isascii():
+            left = r"(?<![\w])" if key[:1].isalnum() else ""
+            right = r"(?![\w])" if key[-1:].isalnum() else ""
+            return f"{left}{escaped}{right}"
+        return escaped
+
+    def _compiled(self):
+        sorted_keys = sorted(self._entries, key=len, reverse=True)
+        return re.compile("|".join(self._key_pattern(k) for k in sorted_keys))
+
     def apply(self, text: str) -> str:
         """Apply all dictionary corrections to text (single-pass, longest match first)."""
+        return self.apply_with_trace(text)[0]
+
+    def apply_with_trace(self, text: str) -> tuple[str, list[str]]:
+        """Apply corrections and return the rules that fired (``wrong→correct``)."""
         if not self._entries:
-            return text
-        sorted_keys = sorted(self._entries, key=len, reverse=True)
-        pattern = re.compile("|".join(re.escape(k) for k in sorted_keys))
-        return pattern.sub(lambda m: self._entries[m.group(0)], text)
+            return text, []
+        fired: list[str] = []
+
+        def _sub(match: re.Match) -> str:
+            wrong = match.group(0)
+            correct = self._entries[wrong]
+            if wrong != correct:
+                fired.append(f"{wrong}→{correct}")
+            return correct
+
+        return self._compiled().sub(_sub, text), fired
+
+    def canonical_terms(self) -> set[str]:
+        """Lower-cased words of canonical glossary terms (allowed name changes)."""
+        terms: set[str] = set()
+        for correct in self._entries.values():
+            terms.update(w.lower() for w in re.findall(r"[A-Za-z][A-Za-z'-]*", correct))
+        return terms
 
     def load_csv(self, path: str | Path) -> None:
         """

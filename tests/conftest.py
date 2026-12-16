@@ -45,6 +45,19 @@ class MockStorage(BaseStorage):
     def exists(self, key: str) -> bool:
         return key in self._data
 
+    def delete_prefix(self, prefix: str) -> int:
+        keys = [k for k in self._data if k == prefix or k.startswith(prefix.rstrip("/") + "/")]
+        for k in keys:
+            del self._data[k]
+        return len(keys)
+
+    def append(self, key: str, data: bytes) -> int:
+        self._data[key] = self._data.get(key, b"") + data
+        return len(self._data[key])
+
+    def size(self, key: str) -> int:
+        return len(self._data.get(key, b""))
+
 
 class MockSTT(BaseSTT):
     """Test double for STT."""
@@ -136,7 +149,8 @@ def api_client(mock_storage):
     with patch("services.gateway.main.init_db_async", new_callable=AsyncMock), \
          patch("services.gateway.routers.meetings.celery_app") as mk_meetings, \
          patch("services.gateway.routers.tasks.celery_app") as mk_tasks, \
-         patch("services.gateway.routers.documents.celery_app") as mk_docs:
+         patch("services.gateway.routers.documents.celery_app") as mk_docs, \
+         patch("services.gateway.routers.pipeline.celery_app") as mk_pipeline:
 
         mk_meetings.send_task.return_value = fake_celery_result
         mk_docs.send_task.return_value = fake_celery_result
@@ -145,6 +159,7 @@ def api_client(mock_storage):
             client._celery = mk_meetings   # expose for call assertions
             client._celery_documents = mk_docs
             client._celery_tasks = mk_tasks
+            client._celery_pipeline = mk_pipeline
             client._sessionmaker = Session
             yield client
 

@@ -27,6 +27,8 @@ function getCfg() {
 // ── Utilities ──────────────────────────────────────────────────────────────
 async function api(method, path, body, isForm) {
   const opts = { method, headers: {} }
+  const apiKey = localStorage.getItem('cfg_api_key')
+  if (apiKey) opts.headers['X-API-Key'] = apiKey
   if (body && !isForm) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body) }
   if (body && isForm) opts.body = body
   const r = await fetch(API + path, opts)
@@ -90,6 +92,17 @@ function formatSeconds(value) {
 }
 
 function watchTask(taskId, onUpdate) {
+  if (localStorage.getItem('cfg_api_key')) {
+    // EventSource cannot send the API-key header, so poll instead when auth is on.
+    const timer = setInterval(async () => {
+      try {
+        const task = await api('GET', `/tasks/${taskId}`)
+        onUpdate(task)
+        if (['done','failed','cancelled'].includes(task.status)) clearInterval(timer)
+      } catch (_) { clearInterval(timer) }
+    }, 2000)
+    return { close: () => clearInterval(timer) }
+  }
   const es = new EventSource(`${API}/tasks/${taskId}/stream`)
   es.onmessage = e => {
     const task = JSON.parse(e.data)
@@ -182,13 +195,21 @@ function renderMeetingDetail(m) {
     </div>
     <div class="inner-tabs">
       <button class="inner-tab active" onclick="switchInnerTab('audio',this)">Audio</button>
-      <button class="inner-tab" onclick="switchInnerTab('transcript',this)">Transcript</button>
+      <button class="inner-tab" onclick="switchInnerTab('evidence',this)">Evidence</button>
+      <button class="inner-tab" onclick="switchInnerTab('corrections',this)">Corrections</button>
+      <button class="inner-tab" onclick="switchInnerTab('actions',this)">Actions</button>
       <button class="inner-tab" onclick="switchInnerTab('summary',this)">Summary</button>
+      <button class="inner-tab" onclick="switchInnerTab('pipeline',this)">Pipeline</button>
+      <button class="inner-tab" onclick="switchInnerTab('transcript',this)">Plain text</button>
       <button class="inner-tab" onclick="switchInnerTab('tasks',this)">Tasks</button>
     </div>
     <div id="inner-audio"></div>
-    <div id="inner-transcript" style="display:none"></div>
+    <div id="inner-evidence" style="display:none"></div>
+    <div id="inner-corrections" style="display:none"></div>
+    <div id="inner-actions" style="display:none"></div>
     <div id="inner-summary" style="display:none"></div>
+    <div id="inner-pipeline" style="display:none"></div>
+    <div id="inner-transcript" style="display:none"></div>
     <div id="inner-tasks" style="display:none"></div>
   `
 }
@@ -198,12 +219,16 @@ async function loadMeetingDetail(meetingId) {
 }
 
 function switchInnerTab(name, btn) {
-  ['audio','transcript','summary','tasks'].forEach(t => {
+  ['audio','evidence','corrections','actions','summary','pipeline','transcript','tasks'].forEach(t => {
     document.getElementById(`inner-${t}`).style.display = t === name ? '' : 'none'
   })
   document.querySelectorAll('.inner-tab').forEach(b => b.classList.remove('active'))
   btn.classList.add('active')
   if (name === 'transcript') renderTranscriptTab(selectedMeeting.id)
+  if (name === 'evidence') renderEvidenceTab(selectedMeeting.id)
+  if (name === 'corrections') renderCorrectionsTab(selectedMeeting.id)
+  if (name === 'actions') renderMeetingActionsTab(selectedMeeting.id)
+  if (name === 'pipeline') renderPipelineTab(selectedMeeting.id)
   if (name === 'summary') renderSummaryTab(selectedMeeting.id)
   if (name === 'tasks') renderTasksTab(selectedMeeting.id)
 }
@@ -229,7 +254,8 @@ function renderAudioTab(meetingId) {
           <label>Initial Prompt <small style="color:var(--muted)">(WhisperX context hint)</small></label>
           <input type="text" id="youtube-initial-prompt" placeholder="Example: This is an English technical presentation" value="${escapeHtml(serverInfo?.stt_initial_prompt || '')}">
         </div>` : ''
-  document.getElementById('inner-audio').innerHTML = `
+  document.getElementById('inner-audio').innerHTML = reliableUploadCard(meetingId) + `
+    <h3 class="section-heading">Other inputs</h3>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
       <button class="btn btn-primary btn-sm" id="mode-audio-btn" onclick="switchInputMode('audio','${meetingId}')">Meeting Recording</button>
       <button class="btn btn-outline btn-sm" id="mode-youtube-btn" onclick="switchInputMode('youtube','${meetingId}')">YouTube Video</button>
@@ -962,6 +988,7 @@ async function renderSettings() {
     </div>
   `
   if (cachedModels.length) _refreshModelDatalist(cachedModels)
+  renderPrivacyPanel()
 }
 
 async function probeField(type) {
@@ -1126,18 +1153,6 @@ function ragKeydown(event) {
   if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); askRag() }
 }
 
-function renderRagMessage(message) {
-  if (message.role === 'user') return `<div class="message user">${escapeHtml(message.text)}</div>`
-  const citations = (message.citations || []).map((source, index) => `
-    <button class="citation" onclick='showCitation(${JSON.stringify(source).replace(/'/g, "&#39;")})'>
-      <strong>[${index + 1}] ${escapeHtml(source.title || 'Meeting transcript')}</strong>
-      ${source.start_time !== null ? `<span class="tag">${formatSeconds(source.start_time)}</span>` : ''}
-      <br><small>${escapeHtml(source.excerpt)}</small>
-    </button>`).join('')
-  return `<div class="message assistant"><div class="md-body" style="border:0;padding:0;max-height:none">${safeMarkdown(message.text)}</div>
-    <div class="message-meta"><span>${escapeHtml(message.model_used || 'No model')}</span><span>· ${escapeHtml(message.complexity || '')}</span><span>· ${escapeHtml(message.grounding_status || '')}</span><span>· ${message.latency_ms || 0} ms</span></div>${citations}</div>`
-}
-
 async function askRag() {
   const input = document.getElementById('rag-question')
   const button = document.getElementById('rag-send')
@@ -1182,40 +1197,6 @@ async function uploadRagDocument() {
 }
 
 // ── Action items and benchmarks ───────────────────────────────────────────
-async function renderActionItems() {
-  const root = document.getElementById('tab-actions')
-  const meetings = await api('GET', '/meetings')
-  root.innerHTML = `<div class="card" style="max-width:1000px;margin:auto"><h2>Action-items dashboard</h2><p style="color:var(--muted);margin:6px 0 18px">Extract proposed tasks from verified transcript evidence. Review before treating any assignment as confirmed.</p>
-    <div class="row"><select id="actions-meeting" style="max-width:420px"><option value="">Choose a meeting</option>${meetings.map(m => `<option value="${m.id}">${escapeHtml(m.title)} · ${escapeHtml(m.date)}</option>`).join('')}</select><select id="actions-model" style="width:auto">${renderRagModelOptions()}</select><button class="btn btn-primary" onclick="loadActionItems()">Extract items</button></div>
-    <div id="actions-results" style="margin-top:18px"><div class="empty">Select a meeting to identify tasks, proposed owners, and explicit due dates.</div></div></div>`
-}
-
-async function loadActionItems() {
-  const meeting = document.getElementById('actions-meeting').value
-  const output = document.getElementById('actions-results')
-  if (!meeting) { output.innerHTML = '<div class="empty">Choose a meeting first.</div>'; return }
-  output.innerHTML = '<div class="empty"><span class="spinner" style="display:inline-block"></span><br><br>Extracting grounded action items…</div>'
-  try {
-    const data = await api('POST', '/api/rag/action-items', {question:'Extract action items', meeting_ids:[meeting], model:document.getElementById('actions-model').value, top_k:8})
-    output.innerHTML = data.items.length ? data.items.map((item, i) => `<div class="prompt-card"><div class="row"><span class="tag">Proposed</span><strong>${i + 1}. ${escapeHtml(item.task || item.description || 'Action item')}</strong></div><p style="margin-top:8px">Owner: ${escapeHtml(item.proposed_assignee || item.proposedAssignee || item.assignee || 'Not explicitly stated')} · Due: ${escapeHtml(item.due_date || item.dueDate || 'Not explicitly stated')} · Priority: ${escapeHtml(item.priority || 'Unspecified')}</p><small>${escapeHtml(item.evidence || item.source || item.sourceCitation || '')}</small></div>`).join('') : '<div class="empty">No structured action items were returned. The model may be unavailable or the evidence may not contain explicit tasks.</div>'
-  } catch(error) { output.innerHTML = `<div class="empty" style="color:var(--danger)">${escapeHtml(error.message)}</div>` }
-}
-
-async function renderBenchmarks() {
-  const root = document.getElementById('tab-benchmarks')
-  root.innerHTML = '<div class="empty"><span class="spinner" style="display:inline-block"></span><br><br>Loading benchmark report…</div>'
-  try {
-    const data = await api('GET', '/api/rag/benchmarks')
-    if (!data.runs.length) {
-      root.innerHTML = '<div class="card" style="max-width:1000px;margin:auto"><h2>Model benchmarks</h2><div class="empty">No measured benchmark run exists yet.<br><br><code>python evaluation/benchmark_models.py</code><br><br>Results will appear here after Ollama models are installed and the benchmark is executed.</div></div>'
-      return
-    }
-    const best = data.runs[0]
-    root.innerHTML = `<div style="max-width:1100px;margin:auto"><div class="card"><h2>Model benchmarks</h2><p style="color:var(--muted);margin:6px 0 16px">Measured on identical questions and retrieval settings. No synthetic scores are shown.</p><div class="metric-grid"><div class="metric">Completed runs<strong>${data.runs.length}</strong></div><div class="metric">Latest model<strong style="font-size:16px">${escapeHtml(best.model || best.configuration)}</strong></div><div class="metric">Mean latency<strong>${escapeHtml(best.mean_latency_ms ?? '—')} ms</strong></div><div class="metric">Grounded rate<strong>${escapeHtml(best.grounded_rate ?? '—')}</strong></div></div></div>
-      <div class="card" style="overflow:auto"><table style="width:100%;border-collapse:collapse"><thead><tr><th>Configuration</th><th>Questions</th><th>Mean latency</th><th>P95</th><th>Correctness</th><th>Unsupported claims</th></tr></thead><tbody>${data.runs.map(run => `<tr><td>${escapeHtml(run.configuration || run.model)}</td><td>${escapeHtml(run.questions)}</td><td>${escapeHtml(run.mean_latency_ms)} ms</td><td>${escapeHtml(run.p95_latency_ms)} ms</td><td>${escapeHtml(run.correctness ?? 'N/A')}</td><td>${escapeHtml(run.unsupported_claim_rate ?? 'N/A')}</td></tr>`).join('')}</tbody></table></div></div>`
-  } catch(error) { root.innerHTML = `<div class="card"><strong>Benchmark report unavailable</strong><p style="color:var(--danger);margin-top:8px">${escapeHtml(error.message)}</p></div>` }
-}
-
 // Init
 loadServerInfo()
 renderMeetings()

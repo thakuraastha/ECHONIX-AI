@@ -54,7 +54,7 @@ Use only the supplied meeting context and transcript. Produce a structured summa
 (Decisions made in this meeting, as bullet points)
 
 ## Action Items
-(Format: - [ ] Owner: task)
+(Format: - [ ] Owner (or "owner not stated"): task)
 
 ## Open Questions
 (Items that still require discussion or resolution)"""
@@ -76,7 +76,7 @@ Use only the supplied meeting context and transcript. Produce a structured summa
 (Decisions made in this meeting, as bullet points)
 
 ## Action Items
-(Format: - [ ] Owner: task, due date)
+(Format: - [ ] Owner (or "owner not stated"): task, due date (or "no deadline stated"))
 
 ## Risks and Considerations"""
 
@@ -97,7 +97,7 @@ Use only the supplied meeting context and transcript. Produce a structured summa
 (Important discussion points)
 
 ## Follow-up Actions
-(Format: - [ ] Owner: task)
+(Format: - [ ] Owner (or "owner not stated"): task)
 
 ## Notes"""
 
@@ -113,7 +113,7 @@ Use only the supplied meeting context and transcript. Produce a structured summa
 ## Decisions
 
 ## Action Items
-(Format: - [ ] Owner: task)
+(Format: - [ ] Owner (or "owner not stated"): task)
 
 ## Open Questions"""
 

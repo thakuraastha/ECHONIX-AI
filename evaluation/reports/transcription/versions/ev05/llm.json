@@ -1,0 +1,141 @@
+{
+ "recording_id": "ev05",
+ "version": 3,
+ "version_id": "v3_llm",
+ "stage": "llm",
+ "parent_version": 2,
+ "language": "en",
+ "duration_seconds": 40.7950625,
+ "created_at": "2026-12-15T18:20:34.058304+00:00",
+ "producer": {
+  "model": "qwen2.5-coder:7b",
+  "guard": false,
+  "batch_size": 12,
+  "failed_batches": []
+ },
+ "partial": false,
+ "content_hash": "17529b86d52a3dc559396f00a7f3fd8846f077ac8d765f359ab6f0b7cb532bee",
+ "segments": [
+  {
+   "id": "s0000",
+   "start": 0.11,
+   "end": 7.11,
+   "text": "On the 12th of November, check out was down for 47 minutes, from 14:50 to 14:52.",
+   "speaker": "SPEAKER_00",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.37296976619645167,
+   "flags": []
+  },
+  {
+   "id": "s0001",
+   "start": 7.11,
+   "end": 12.11,
+   "text": "Hey, your duty page be on call engineer after 11 minutes, which is too slow.",
+   "speaker": "SPEAKER_01",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.37296976619645167,
+   "flags": []
+  },
+  {
+   "id": "s0002",
+   "start": 12.11,
+   "end": 14.11,
+   "text": "Believe running off memory.",
+   "speaker": "SPEAKER_02",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.37296976619645167,
+   "flags": []
+  },
+  {
+   "id": "s0003",
+   "start": 14.11,
+   "end": 16.11,
+   "text": "I guess I mean, it was a symptom.",
+   "speaker": "SPEAKER_03",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.37296976619645167,
+   "flags": []
+  },
+  {
+   "id": "s0004",
+   "start": 16.11,
+   "end": 19.11,
+   "text": "Your new cause was when you fly storm from the pain service.",
+   "speaker": "SPEAKER_03",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.37296976619645167,
+   "flags": []
+  },
+  {
+   "id": "s0005",
+   "start": 19.11,
+   "end": 24.11,
+   "text": "We don't have consensus on the root cause, so we record both views.",
+   "speaker": "SPEAKER_00",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.37296976619645167,
+   "flags": []
+  },
+  {
+   "id": "s0006",
+   "start": 24.11,
+   "end": 28.11,
+   "text": "Roughly 3,100 orders failed during the outage.",
+   "speaker": "SPEAKER_01",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.37296976619645167,
+   "flags": []
+  },
+  {
+   "id": "s0007",
+   "start": 28.11,
+   "end": 32.11,
+   "text": "Ravi, he's at a reduced memory alert in Grafana by Friday.",
+   "speaker": "SPEAKER_00",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.3281950366263296,
+   "flags": []
+  },
+  {
+   "id": "s0008",
+   "start": 32.11,
+   "end": 35.11,
+   "text": "Someone could add back off to the TV drive.",
+   "speaker": "SPEAKER_03",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.3281950366263296,
+   "flags": []
+  },
+  {
+   "id": "s0009",
+   "start": 35.11,
+   "end": 40.11,
+   "text": "Good idea, but we haven't assigned it. It goes on next week's agenda.",
+   "speaker": "SPEAKER_00",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.3281950366263296,
+   "flags": []
+  }
+ ],
+ "edits": [
+  {
+   "segment_id": "s0000",
+   "stage": "llm",
+   "before": "On the 12th of November, check out was down for 47 minutes, from 14.5 to 14.52.",
+   "after": "On the 12th of November, check out was down for 47 minutes, from 14:50 to 14:52.",
+   "rule": "llm",
+   "accepted": true,
+   "rejection_reason": null
+  }
+ ]
+}

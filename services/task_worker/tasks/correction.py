@@ -9,6 +9,8 @@ from core.models.task import Task, TaskStatus
 from core.models.transcript import Transcript
 from core.correction.corrector import TranscriptCorrector
 from core.correction.dictionary import CorrectionDictionary
+from core.correction.segment_corrector import SegmentCorrector
+from core.transcript.store import TranscriptStore
 from core.llm.litellm_client import LiteLLMClient
 from core.storage import get_storage
 from core.models.meeting import Meeting
@@ -71,10 +73,24 @@ def run_correction(
             for wrong, correct in terms.items():
                 dictionary.add(wrong, correct)
 
-        corrector = TranscriptCorrector(llm=llm, dictionary=dictionary)
-        corrected = corrector.correct(raw_text)
-
-        corrected_ref = raw_ref.replace("/raw.txt", "/corrected.txt")
+        with get_session() as session:
+            meeting_id = str(session.get(Transcript, _transcript_id).meeting_id)
+        store = TranscriptStore(storage)
+        base = store.latest(meeting_id, transcript_id)
+        if base is not None:
+            # Structured path: segment-level, guarded, every version kept with its edit history.
+            corrector = SegmentCorrector(dictionary, llm, guard=settings.llm_correction_guard)
+            dict_version = corrector.apply_dictionary(base)
+            store.save(meeting_id, transcript_id, dict_version)
+            llm_version = corrector.apply_llm(dict_version)
+            store.save(meeting_id, transcript_id, llm_version)
+            corrected = llm_version.render_timestamped()
+            corrected_ref = f"{TranscriptStore.prefix(meeting_id, transcript_id)}/corrected_v{llm_version.version}.txt"
+        else:
+            # Legacy plain-text transcripts (pasted text without timing).
+            corrector = TranscriptCorrector(llm=llm, dictionary=dictionary)
+            corrected = corrector.correct(raw_text)
+            corrected_ref = raw_ref.replace("/raw.txt", "/corrected.txt")
         storage.upload(corrected_ref, corrected.encode("utf-8"), "text/plain")
 
         with get_session() as session:

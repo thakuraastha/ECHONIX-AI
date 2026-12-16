@@ -18,15 +18,15 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from core.config import settings
-from core.rag.embeddings import EmbeddingService
-from core.rag.llm_service import OllamaAdapter
-from core.rag.rag_pipeline import RAGPipeline
-from core.rag.schemas import SourceDocument
-from core.rag.vector_store import ChromaVectorStore
-from evaluation.answer_quality import citation_correctness, keyword_correctness
-from evaluation.hallucination_metrics import unsupported_claim_rate
-from evaluation.resource_monitor import measure_resources
+from core.config import settings  # noqa: E402
+from core.rag.embeddings import EmbeddingService  # noqa: E402
+from core.rag.llm_service import OllamaAdapter  # noqa: E402
+from core.rag.rag_pipeline import RAGPipeline  # noqa: E402
+from core.rag.schemas import SourceDocument  # noqa: E402
+from core.rag.vector_store import ChromaVectorStore  # noqa: E402
+from evaluation.answer_quality import citation_correctness, keyword_correctness  # noqa: E402
+from evaluation.hallucination_metrics import unsupported_claim_rate  # noqa: E402
+from evaluation.resource_monitor import measure_resources  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent
 CONFIGURATIONS = [

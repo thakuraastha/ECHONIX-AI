@@ -199,16 +199,34 @@ async def action_items(payload: AskRequest, db: AsyncSession = Depends(get_db), 
     return {
         "items": items if isinstance(items, list) else items.get("items", []),
         "meta": result,
+        "deprecated": "Unverified free-form extraction. Use GET /api/meetings/{id}/action-items for "
+                      "evidence-verified items.",
     }
 
 
 @router.get("/benchmarks")
 async def benchmark_results():
-    report_path = _PROJECT_ROOT / "evaluation" / "reports" / "benchmark_results.json"
-    if not report_path.exists():
-        return {"runs": [], "generated_at": None}
-    try:
-        body = json.loads(report_path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        raise HTTPException(status_code=500, detail=f"Benchmark report is invalid: {exc}") from exc
-    return body if isinstance(body, dict) else {"runs": body, "generated_at": None}
+    """Return only measured reports; a missing report is reported as missing, never filled in."""
+    reports = _PROJECT_ROOT / "evaluation" / "reports"
+
+    def load(relative: str):
+        path = reports / relative
+        if not path.exists():
+            return None
+        try:
+            return json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise HTTPException(status_code=500, detail=f"Benchmark report {relative} is invalid: {exc}") from exc
+
+    legacy = load("benchmark_results.json") or {}
+    body = legacy if isinstance(legacy, dict) else {"runs": legacy}
+    body.setdefault("runs", [])
+    body.setdefault("generated_at", None)
+    transcription = load("transcription/transcription_report.json")
+    if transcription:
+        body["transcription"] = {k: transcription[k] for k in ("generated_at", "stt", "llm", "aggregate", "dictionary")
+                                 if k in transcription}
+    body["qa"] = load("rag/qa_results.json")
+    body["actions"] = load("intelligence/action_items_report.json")
+    body["summaries"] = load("intelligence/summary_factuality_report.json")
+    return body

@@ -133,7 +133,7 @@ All in `.env`. The most relevant for STT/LLM:
 
 | Variable | Accepted values | Notes |
 |----------|----------------|-------|
-| `LLM_MODEL` | provider/model — e.g. `gpt-4o`, `anthropic/claude-sonnet-4-6`, `ollama/llama3.2`, `gemini/gemini-2.0-flash`, `openai/Qwen/Qwen3-4B` (vLLM) | LiteLLM convention |
+| `LLM_MODEL` | provider/model — e.g. `gpt-4o`, `ollama/llama3.2`, `gemini/gemini-2.0-flash`, `openai/Qwen/Qwen3-4B` (vLLM) | LiteLLM convention |
 | `LLM_BASE_URL` | URL | Required for local servers (vLLM, Ollama). Leave empty for OpenAI / Anthropic / Gemini |
 | `LLM_API_KEY` | string | Set to `no-key` for local servers that don't require auth — must not be empty |
 | `STT_BACKEND` | `whisperx` (default) \| `faster_whisper` | Must match the active compose profile |
@@ -199,9 +199,41 @@ LLM_MODEL=ollama/llama3.2
 LLM_BASE_URL=http://host.docker.internal:11434
 
 # Anthropic
-LLM_MODEL=anthropic/claude-sonnet-4-6
+LLM_MODEL=anthropic/<model-id>
 LLM_API_KEY=sk-ant-...
 ```
+
+## Evidence and reliability
+
+ECHONIX AI is built to preserve **who said what, when, and with what certainty**:
+
+- **Traceable transcripts.** Speech-to-text output is stored as an immutable, time-aligned version (segment id, start/end, speaker label, ASR confidence). Dictionary, LLM and human edits each create a new version with a full edit history; the original is never overwritten.
+- **Guarded correction.** LLM corrections that would change a number, date, negation or name, or rewrite too much, are rejected and kept for review.
+- **Grounded answers.** Each claim in an answer is checked against the cited transcript segments. Unsupported claims are removed, and the system abstains when nothing is supported. Evidence comes with recording, version, speaker and timestamps, and can be played back in the UI.
+- **Verified action items.** Owners and deadlines are recorded only when the meeting states them. Proposals, agreements, revisions, cancellations and disagreements are kept distinct, across meetings too.
+- **Recoverable processing.** Resumable checksum-verified uploads, idempotent jobs, per-stage checkpoints, leases, retries and timeouts. A killed worker resumes without redoing finished work or duplicating outputs.
+- **Privacy controls.** Optional API key, retention purge, full deletion, and a report of which components send data to external services.
+
+Run a recording through the full pipeline locally, with no Docker:
+
+```bash
+echonix-ai process meeting.wav --title "Weekly sync" --date 2026-12-01 --term "North Wind=Northwind"
+```
+
+Research documentation, with every number generated from the measured reports in `evaluation/reports/`:
+
+| Document | Contents |
+|---|---|
+| [AUDIO_PIPELINE](docs/research/AUDIO_PIPELINE.md) | Audit of the original pipeline, updated architecture, API |
+| [TRANSCRIPTION_EVALUATION](docs/research/TRANSCRIPTION_EVALUATION.md) | Dataset, provenance, conventions, WER and critical-fact error rates |
+| [CORRECTION_ERROR_ANALYSIS](docs/research/CORRECTION_ERROR_ANALYSIS.md) | Raw vs dictionary vs LLM vs guarded LLM |
+| [RAG_BENCHMARK](docs/research/RAG_BENCHMARK.md) | 47-question benchmark: retrieval, answers, abstention, per-question results |
+| [ACTION_ITEM_EVALUATION](docs/research/ACTION_ITEM_EVALUATION.md) | Owners, deadlines, statuses, cross-meeting revisions |
+| [SUMMARY_FACTUALITY](docs/research/SUMMARY_FACTUALITY.md) | Preserved, omitted and contradicted facts; introduced content |
+| [WORKER_RECOVERY](docs/research/WORKER_RECOVERY.md) | Failure handling and the long-recording crash test |
+| [DATA_PRIVACY](docs/research/DATA_PRIVACY.md) | Auth, retention, deletion, logging, local vs external processing |
+| [REPRODUCIBILITY](docs/research/REPRODUCIBILITY.md) | Exact commands and environment |
+| [LIMITATIONS](docs/research/LIMITATIONS.md) | What the results do and do not show |
 
 ## Testing
 
@@ -209,14 +241,16 @@ All tests run without any external services (in-memory SQLite, mocked storage an
 
 ```bash
 pip install -e ".[dev]"
-pytest                           # 163 tests
+pytest                           # 255 tests
 pytest --cov=core                # with coverage report
 ```
 
 ## RAG and Ollama
 
 See [docs/rag.md](docs/rag.md) for architecture, environment configuration,
-API examples, model setup, security limitations, and the 52-question benchmark.
+API examples, model setup and security limitations. The original 52-item keyword benchmark
+(`evaluation/benchmark_models.py`) is kept for history; the evidence-grounded benchmark is in
+[docs/research/RAG_BENCHMARK.md](docs/research/RAG_BENCHMARK.md).
 
 ```bash
 ollama pull qwen2.5:1.5b

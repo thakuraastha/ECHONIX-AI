@@ -1,0 +1,114 @@
+{
+ "recording_id": "dev02",
+ "version": 2,
+ "version_id": "v2_dictionary",
+ "stage": "dictionary",
+ "parent_version": 1,
+ "language": "en",
+ "duration_seconds": 28.883,
+ "created_at": "2026-12-15T18:17:00.263917+00:00",
+ "producer": {
+  "dictionary_entries": 15
+ },
+ "partial": false,
+ "content_hash": "08e5877904e6032b9355d7630b18e712353e0c3b5eb3b653ccbfca49a0519b31",
+ "segments": [
+  {
+   "id": "s0000",
+   "start": 0.11,
+   "end": 4.87,
+   "text": "We have to open platform roles and 9 candidates in the pipeline.",
+   "speaker": "SPEAKER_00",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.41151907029359236,
+   "flags": []
+  },
+  {
+   "id": "s0001",
+   "start": 4.87,
+   "end": 9.31,
+   "text": "The strongest candidate has deep Grafana and PagerDuty experience.",
+   "speaker": "SPEAKER_01",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.41151907029359236,
+   "flags": []
+  },
+  {
+   "id": "s0002",
+   "start": 9.31,
+   "end": 14.51,
+   "text": "The salary path tops out at 145,000, so we need to move quickly.",
+   "speaker": "SPEAKER_02",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.41151907029359236,
+   "flags": []
+  },
+  {
+   "id": "s0003",
+   "start": 14.51,
+   "end": 18.71,
+   "text": "Mei Lin, could you schedule the Redis design interview for Wednesday?",
+   "speaker": "SPEAKER_03",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.41151907029359236,
+   "flags": []
+  },
+  {
+   "id": "s0004",
+   "start": 18.71,
+   "end": 22.51,
+   "text": "Yes, I'll book it and send the Snowflake take home as well.",
+   "speaker": "SPEAKER_01",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.41151907029359236,
+   "flags": []
+  },
+  {
+   "id": "s0005",
+   "start": 22.51,
+   "end": 24.91,
+   "text": "I don't think we should scare the rebels checks.",
+   "speaker": "SPEAKER_02",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.41151907029359236,
+   "flags": []
+  },
+  {
+   "id": "s0006",
+   "start": 24.91,
+   "end": 28.11,
+   "text": "Agreed, Liam will run the reference checks by Friday.",
+   "speaker": "SPEAKER_03",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.41151907029359236,
+   "flags": []
+  }
+ ],
+ "edits": [
+  {
+   "segment_id": "s0001",
+   "stage": "dictionary",
+   "before": "The strongest candidate has deep Grafander and Paige a duty experience.",
+   "after": "The strongest candidate has deep Grafana and PagerDuty experience.",
+   "rule": "Grafander→Grafana; Paige a duty→PagerDuty",
+   "accepted": true,
+   "rejection_reason": null
+  },
+  {
+   "segment_id": "s0003",
+   "stage": "dictionary",
+   "before": "Madeleine, could you schedule the Redis design interview for Wednesday?",
+   "after": "Mei Lin, could you schedule the Redis design interview for Wednesday?",
+   "rule": "Madeleine→Mei Lin",
+   "accepted": true,
+   "rejection_reason": null
+  }
+ ]
+}

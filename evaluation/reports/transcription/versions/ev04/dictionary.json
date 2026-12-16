@@ -1,0 +1,106 @@
+{
+ "recording_id": "ev04",
+ "version": 2,
+ "version_id": "v2_dictionary",
+ "stage": "dictionary",
+ "parent_version": 1,
+ "language": "en",
+ "duration_seconds": 46.4135,
+ "created_at": "2026-12-15T18:19:37.115199+00:00",
+ "producer": {
+  "dictionary_entries": 15
+ },
+ "partial": false,
+ "content_hash": "e6ea58dc2b16e35c729a7b1f75ff32e14e6630913563c75ca92583f626b34e83",
+ "segments": [
+  {
+   "id": "s0000",
+   "start": 0.11,
+   "end": 13.91,
+   "text": "Turn was 3.7%, sorry, let me correct that, turn was 3.2%, 3.7 was last quarter.",
+   "speaker": "SPEAKER_00",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.308563747036625,
+   "flags": []
+  },
+  {
+   "id": "s0001",
+   "start": 13.91,
+   "end": 23.67,
+   "text": "Cloud spend on snowflake grew to $86,000, mostly from the new reports.",
+   "speaker": "SPEAKER_01",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.308563747036625,
+   "flags": []
+  },
+  {
+   "id": "s0002",
+   "start": 23.67,
+   "end": 28.39,
+   "text": "That cap would break the nightly jobs, I don't agree with $70,000.",
+   "speaker": "SPEAKER_02",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.308563747036625,
+   "flags": []
+  },
+  {
+   "id": "s0003",
+   "start": 28.47,
+   "end": 32.35,
+   "text": "Maybe $78,000 is a compromise, but we have not decided.",
+   "speaker": "SPEAKER_03",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.4308859233732347,
+   "flags": []
+  },
+  {
+   "id": "s0004",
+   "start": 32.35,
+   "end": 34.35,
+   "text": "Okay, the cap stays open.",
+   "speaker": "SPEAKER_04",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.4308859233732347,
+   "flags": []
+  },
+  {
+   "id": "s0005",
+   "start": 34.35,
+   "end": 38.15,
+   "text": "Origin, can you send a usage rate on my October 16?",
+   "speaker": "SPEAKER_04",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.4308859233732347,
+   "flags": []
+  },
+  {
+   "id": "s0006",
+   "start": 38.15,
+   "end": 41.19,
+   "text": "Sure, I'll send it by October 16.",
+   "speaker": "SPEAKER_05",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.4308859233732347,
+   "flags": []
+  },
+  {
+   "id": "s0007",
+   "start": 41.19,
+   "end": 45.67,
+   "text": "Separately, the Strypherine Egociation saved $12,000 this year.",
+   "speaker": "SPEAKER_03",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.4308859233732347,
+   "flags": []
+  }
+ ],
+ "edits": []
+}

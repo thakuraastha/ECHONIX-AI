@@ -10,7 +10,6 @@ dist/
 .coverage
 htmlcov/
 uv.lock
-.claude/
 .DS_Store
 tmp/
 *.swp

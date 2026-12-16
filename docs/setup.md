@@ -81,7 +81,7 @@ LLM_BASE_URL=https://api.openai.com/v1
 ### Anthropic through LiteLLM
 
 ```dotenv
-LLM_MODEL=anthropic/claude-sonnet-4-5
+LLM_MODEL=anthropic/<model-id>
 LLM_API_KEY=your-key
 ```
 

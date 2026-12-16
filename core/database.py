@@ -53,13 +53,13 @@ AsyncSessionLocal = async_sessionmaker(async_engine, expire_on_commit=False)
 
 def init_db() -> None:
     """Create all tables (sync). Call once at startup from Celery worker or CLI."""
-    from core.models import meeting, task, transcript, summary, prompt  # noqa: F401
+    from core.models import meeting, task, transcript, summary, prompt, job, action_item  # noqa: F401
     Base.metadata.create_all(bind=engine)
 
 
 async def init_db_async() -> None:
     """Create all tables (async). Call once at FastAPI startup."""
-    from core.models import meeting, task, transcript, summary, prompt  # noqa: F401
+    from core.models import meeting, task, transcript, summary, prompt, job, action_item  # noqa: F401
     async with async_engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
 
@@ -69,6 +69,8 @@ async def init_db_async() -> None:
 _MIGRATIONS = [
     "ALTER TABLE summaries ADD COLUMN scene VARCHAR(64)",
     "ALTER TABLE summaries ADD COLUMN model_name VARCHAR(256)",
+    "ALTER TABLE summaries ADD COLUMN factuality TEXT",
+    "ALTER TABLE summaries ADD COLUMN transcript_version VARCHAR(32)",
 ]
 
 

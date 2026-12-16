@@ -1,0 +1,1255 @@
+{
+ "generated_at": "2026-12-16T17:29:00+0530",
+ "asr_config": "dictionary",
+ "model": "qwen2.5-coder:7b",
+ "runs": {
+  "reference/rules": {
+   "summary": {
+    "gold_items": 14,
+    "matched": 7,
+    "extracted": 8,
+    "recall": 0.5,
+    "precision": 0.875,
+    "owner_accuracy": 0.8571,
+    "deadline_accuracy": 1.0,
+    "status_accuracy": 0.8571,
+    "invented_owners": 1,
+    "invented_deadlines": 0,
+    "suggestions_promoted_to_agreed": 1,
+    "disagreement_preserved": null,
+    "cross_meeting_status_correct": 0.5,
+    "extraction_seconds_mean": 0.0
+   },
+   "items": [
+    {
+     "recording_id": "ev01",
+     "gold": "A1",
+     "kind": "action",
+     "matched": true,
+     "extracted_task": "Grace, can you migrate the PostgreSQL schema by March 6",
+     "owner": "Grace",
+     "owner_source": "explicit_name",
+     "deadline": "March 6",
+     "status": "agreed",
+     "verification": "verified",
+     "segments": [
+      "s0005",
+      "s0006"
+     ],
+     "notes": [],
+     "owner_correct": true,
+     "owner_invented": false,
+     "deadline_correct": true,
+     "deadline_invented": false,
+     "status_correct": true,
+     "suggestion_promoted": false,
+     "disagreement_kept": null
+    },
+    {
+     "recording_id": "ev01",
+     "gold": "A2",
+     "kind": "action",
+     "matched": true,
+     "extracted_task": "We should also run a load test with 5,000 concurrent users",
+     "owner": "Arjun Mehta",
+     "owner_source": "speaker_label",
+     "deadline": null,
+     "status": "agreed",
+     "verification": "verified",
+     "segments": [
+      "s0007",
+      "s0009"
+     ],
+     "notes": [],
+     "owner_correct": false,
+     "owner_invented": true,
+     "deadline_correct": true,
+     "deadline_invented": false,
+     "status_correct": false,
+     "suggestion_promoted": true,
+     "disagreement_kept": null
+    },
+    {
+     "recording_id": "ev01",
+     "gold": "A3",
+     "kind": "action",
+     "matched": false
+    },
+    {
+     "recording_id": "ev01",
+     "gold": "D1",
+     "kind": "decision",
+     "matched": false
+    },
+    {
+     "recording_id": "ev02",
+     "gold": "A4",
+     "kind": "action",
+     "matched": true,
+     "extracted_task": "Tomasz, you own the load test now. Please run it with 5,000 users by March 20",
+     "owner": "Tomasz Nowak",
+     "owner_source": "speaker_label",
+     "deadline": "March 20",
+     "status": "agreed",
+     "verification": "verified",
+     "segments": [
+      "s0005",
+      "s0006"
+     ],
+     "notes": [],
+     "owner_correct": true,
+     "owner_invented": false,
+     "deadline_correct": true,
+     "deadline_invented": false,
+     "status_correct": true,
+     "suggestion_promoted": false,
+     "disagreement_kept": null
+    },
+    {
+     "recording_id": "ev02",
+     "gold": "A5",
+     "kind": "action",
+     "matched": false
+    },
+    {
+     "recording_id": "ev02",
+     "gold": "D2",
+     "kind": "decision",
+     "matched": false
+    },
+    {
+     "recording_id": "ev03",
+     "gold": "A6",
+     "kind": "action",
+     "matched": false
+    },
+    {
+     "recording_id": "ev03",
+     "gold": "A7",
+     "kind": "action",
+     "matched": true,
+     "extracted_task": "I will prepare the training slides by April 22",
+     "owner": "Ravi Iyer",
+     "owner_source": "speaker_label",
+     "deadline": "April 22",
+     "status": "agreed",
+     "verification": "verified",
+     "segments": [
+      "s0007"
+     ],
+     "notes": [],
+     "owner_correct": true,
+     "owner_invented": false,
+     "deadline_correct": true,
+     "deadline_invented": false,
+     "status_correct": true,
+     "suggestion_promoted": false,
+     "disagreement_kept": null
+    },
+    {
+     "recording_id": "ev03",
+     "gold": "D3",
+     "kind": "decision",
+     "matched": false
+    },
+    {
+     "recording_id": "ev04",
+     "gold": "A8",
+     "kind": "action",
+     "matched": true,
+     "extracted_task": "the cap stays open. Arjun, can you send a usage breakdown by October 16",
+     "owner": "Arjun",
+     "owner_source": "explicit_name",
+     "deadline": "October 16",
+     "status": "agreed",
+     "verification": "verified",
+     "segments": [
+      "s0006",
+      "s0007"
+     ],
+     "notes": [],
+     "owner_correct": true,
+     "owner_invented": false,
+     "deadline_correct": true,
+     "deadline_invented": false,
+     "status_correct": true,
+     "suggestion_promoted": false,
+     "disagreement_kept": null
+    },
+    {
+     "recording_id": "ev04",
+     "gold": "P1",
+     "kind": "decision",
+     "matched": false
+    },
+    {
+     "recording_id": "ev05",
+     "gold": "A9",
+     "kind": "action",
+     "matched": true,
+     "extracted_task": "Ravi, please add a Redis memory alert in Grafana by Friday",
+     "owner": "Ravi",
+     "owner_source": "explicit_name",
+     "deadline": "Friday",
+     "status": "agreed",
+     "verification": "verified",
+     "segments": [
+      "s0006",
+      "s0007"
+     ],
+     "notes": [],
+     "owner_correct": true,
+     "owner_invented": false,
+     "deadline_correct": true,
+     "deadline_invented": false,
+     "status_correct": true,
+     "suggestion_promoted": false,
+     "disagreement_kept": null
+    },
+    {
+     "recording_id": "ev05",
+     "gold": "A10",
+     "kind": "action",
+     "matched": true,
+     "extracted_task": "Someone should add backoff to the payment retries",
+     "owner": null,
+     "owner_source": "not_established",
+     "deadline": null,
+     "status": "proposed",
+     "verification": "verified",
+     "segments": [
+      "s0008"
+     ],
+     "notes": [],
+     "owner_correct": true,
+     "owner_invented": false,
+     "deadline_correct": true,
+     "deadline_invented": false,
+     "status_correct": true,
+     "suggestion_promoted": false,
+     "disagreement_kept": null
+    }
+   ],
+   "unmatched_extractions": [
+    {
+     "recording_id": "ev01",
+     "task": "Let's discuss the load test next week. Nobody owns it yet",
+     "owner": "Arjun Mehta",
+     "deadline": null,
+     "status": "agreed",
+     "verification": "verified",
+     "segments": [
+      "s0008",
+      "s0009"
+     ]
+    }
+   ],
+   "cross_meeting": [
+    {
+     "id": "X1",
+     "found": true,
+     "final_status": "revised",
+     "status_correct": true,
+     "history_entries": 2
+    },
+    {
+     "id": "X2",
+     "found": false,
+     "final_status": null,
+     "status_correct": false,
+     "history_entries": 0
+    }
+   ]
+  },
+  "reference/llm": {
+   "summary": {
+    "gold_items": 14,
+    "matched": 13,
+    "extracted": 18,
+    "recall": 0.9286,
+    "precision": 0.7222,
+    "owner_accuracy": 0.9231,
+    "deadline_accuracy": 0.7692,
+    "status_accuracy": 0.7692,
+    "invented_owners": 0,
+    "invented_deadlines": 0,
+    "suggestions_promoted_to_agreed": 0,
+    "disagreement_preserved": 1.0,
+    "cross_meeting_status_correct": 0.5,
+    "extraction_seconds_mean": 15.71
+   },
+   "items": [
+    {
+     "recording_id": "ev01",
+     "gold": "A1",
+     "kind": "action",
+     "matched": true,
+     "extracted_task": "Migrate the PostgreSQL schema",
+     "owner": "Grace Okonkwo",
+     "owner_source": "explicit_name",
+     "deadline": "March 6",
+     "status": "agreed",
+     "verification": "verified",
+     "segments": [
+      "s0005",
+      "s0006"
+     ],
+     "notes": [],
+     "owner_correct": true,
+     "owner_invented": false,
+     "deadline_correct": true,
+     "deadline_invented": false,
+     "status_correct": true,
+     "suggestion_promoted": false,
+     "disagreement_kept": null
+    },
+    {
+     "recording_id": "ev01",
+     "gold": "A2",
+     "kind": "action",
+     "matched": true,
+     "extracted_task": "Run a load test with 5,000 concurrent users",
+     "owner": null,
+     "owner_source": "not_established",
+     "deadline": null,
+     "status": "proposed",
+     "verification": "verified",
+     "segments": [
+      "s0007"
+     ],
+     "notes": [],
+     "owner_correct": true,
+     "owner_invented": false,
+     "deadline_correct": true,
+     "deadline_invented": false,
+     "status_correct": true,
+     "suggestion_promoted": false,
+     "disagreement_kept": null
+    },
+    {
+     "recording_id": "ev01",
+     "gold": "A3",
+     "kind": "action",
+     "matched": true,
+     "extracted_task": "Set up the Grafana dashboards",
+     "owner": "Arjun Mehta",
+     "owner_source": "speaker_label",
+     "deadline": null,
+     "status": "agreed",
+     "verification": "verified",
+     "segments": [
+      "s0009"
+     ],
+     "notes": [],
+     "owner_correct": true,
+     "owner_invented": false,
+     "deadline_correct": false,
+     "deadline_invented": false,
+     "status_correct": true,
+     "suggestion_promoted": false,
+     "disagreement_kept": null
+    },
+    {
+     "recording_id": "ev01",
+     "gold": "D1",
+     "kind": "decision",
+     "matched": false
+    },
+    {
+     "recording_id": "ev02",
+     "gold": "A4",
+     "kind": "action",
+     "matched": true,
+     "extracted_task": "Run the load test with 5,000 users by March 20",
+     "owner": "Tomasz Nowak",
+     "owner_source": "explicit_name",
+     "deadline": "March 20",
+     "status": "agreed",
+     "verification": "verified",
+     "segments": [
+      "s0005",
+      "s0006"
+     ],
+     "notes": [
+      "deadline '2023-03-20' is not stated in the evidence; removed"
+     ],
+     "owner_correct": true,
+     "owner_invented": false,
+     "deadline_correct": true,
+     "deadline_invented": false,
+     "status_correct": true,
+     "suggestion_promoted": false,
+     "disagreement_kept": null
+    },
+    {
+     "recording_id": "ev02",
+     "gold": "A5",
+     "kind": "action",
+     "matched": true,
+     "extracted_task": "Cancel the Grafana dashboards",
+     "owner": null,
+     "owner_source": "not_established",
+     "deadline": null,
+     "status": "cancelled",
+     "verification": "verified",
+     "segments": [
+      "s0007"
+     ],
+     "notes": [
+      "no explicit agreement in the evidence; status set to proposed"
+     ],
+     "owner_correct": true,
+     "owner_invented": false,
+     "deadline_correct": true,
+     "deadline_invented": false,
+     "status_correct": true,
+     "suggestion_promoted": false,
+     "disagreement_kept": null
+    },
+    {
+     "recording_id": "ev02",
+     "gold": "D2",
+     "kind": "decision",
+     "matched": true,
+     "extracted_task": "Move the launch date from March 14 to March 28",
+     "owner": null,
+     "owner_source": "not_established",
+     "deadline": null,
+     "status": "proposed",
+     "verification": "verified",
+     "segments": [
+      "s0003"
+     ],
+     "notes": [
+      "deadline '2023-03-28' is not stated in the evidence; removed",
+      "no explicit agreement in the evidence; status set to proposed"
+     ],
+     "owner_correct": true,
+     "owner_invented": false,
+     "deadline_correct": false,
+     "deadline_invented": false,
+     "status_correct": false,
+     "suggestion_promoted": false,
+     "disagreement_kept": null
+    },
+    {
+     "recording_id": "ev03",
+     "gold": "A6",
+     "kind": "action",
+     "matched": true,
+     "extracted_task": "Move paper consent form into Epic",
+     "owner": null,
+     "owner_source": "not_established",
+     "deadline": null,
+     "status": "proposed",
+     "verification": "verified",
+     "segments": [
+      "s0002",
+      "s0003"
+     ],
+     "notes": [
+      "owner 'Dana Brooks' is not stated in the evidence; removed",
+      "deadline 'April 20' is not stated in the evidence; removed"
+     ],
+     "owner_correct": false,
+     "owner_invented": false,
+     "deadline_correct": false,
+     "deadline_invented": false,
+     "status_correct": false,
+     "suggestion_promoted": false,
+     "disagreement_kept": null
+    },
+    {
+     "recording_id": "ev03",
+     "gold": "A7",
+     "kind": "action",
+     "matched": true,
+     "extracted_task": "Prepare training slides for paper consent form",
+     "owner": "Ravi Iyer",
+     "owner_source": "speaker_label",
+     "deadline": "April 22",
+     "status": "agreed",
+     "verification": "verified",
+     "segments": [
+      "s0007"
+     ],
+     "notes": [],
+     "owner_correct": true,
+     "owner_invented": false,
+     "deadline_correct": true,
+     "deadline_invented": false,
+     "status_correct": true,
+     "suggestion_promoted": false,
+     "disagreement_kept": null
+    },
+    {
+     "recording_id": "ev03",
+     "gold": "D3",
+     "kind": "decision",
+     "matched": true,
+     "extracted_task": "Hire extra nurses this quarter",
+     "owner": null,
+     "owner_source": "not_established",
+     "deadline": null,
+     "status": "rejected",
+     "verification": "verified",
+     "segments": [
+      "s0008"
+     ],
+     "notes": [],
+     "owner_correct": true,
+     "owner_invented": false,
+     "deadline_correct": true,
+     "deadline_invented": false,
+     "status_correct": false,
+     "suggestion_promoted": false,
+     "disagreement_kept": null
+    },
+    {
+     "recording_id": "ev04",
+     "gold": "A8",
+     "kind": "action",
+     "matched": true,
+     "extracted_task": "Send usage breakdown",
+     "owner": "Arjun Mehta",
+     "owner_source": "speaker_label",
+     "deadline": "October 16",
+     "status": "agreed",
+     "verification": "partially_verified",
+     "segments": [
+      "s0007"
+     ],
+     "notes": [
+      "task wording is only loosely supported by the evidence"
+     ],
+     "owner_correct": true,
+     "owner_invented": false,
+     "deadline_correct": true,
+     "deadline_invented": false,
+     "status_correct": true,
+     "suggestion_promoted": false,
+     "disagreement_kept": null
+    },
+    {
+     "recording_id": "ev04",
+     "gold": "P1",
+     "kind": "decision",
+     "matched": true,
+     "extracted_task": "Cap Snowflake cloud spend",
+     "owner": null,
+     "owner_source": "not_established",
+     "deadline": null,
+     "status": "proposed",
+     "verification": "verified",
+     "segments": [
+      "s0003"
+     ],
+     "notes": [
+      "owner 'Liam Carter' is not stated in the evidence; removed"
+     ],
+     "owner_correct": true,
+     "owner_invented": false,
+     "deadline_correct": true,
+     "deadline_invented": false,
+     "status_correct": true,
+     "suggestion_promoted": false,
+     "disagreement_kept": true
+    },
+    {
+     "recording_id": "ev05",
+     "gold": "A9",
+     "kind": "action",
+     "matched": true,
+     "extracted_task": "Add a Redis memory alert in Grafana",
+     "owner": "Ravi Iyer",
+     "owner_source": "explicit_name",
+     "deadline": "Friday",
+     "status": "agreed",
+     "verification": "verified",
+     "segments": [
+      "s0006",
+      "s0007"
+     ],
+     "notes": [],
+     "owner_correct": true,
+     "owner_invented": false,
+     "deadline_correct": true,
+     "deadline_invented": false,
+     "status_correct": true,
+     "suggestion_promoted": false,
+     "disagreement_kept": null
+    },
+    {
+     "recording_id": "ev05",
+     "gold": "A10",
+     "kind": "action",
+     "matched": true,
+     "extracted_task": "Add backoff to the payment retries",
+     "owner": null,
+     "owner_source": "not_established",
+     "deadline": null,
+     "status": "proposed",
+     "verification": "verified",
+     "segments": [
+      "s0008",
+      "s0009"
+     ],
+     "notes": [],
+     "owner_correct": true,
+     "owner_invented": false,
+     "deadline_correct": true,
+     "deadline_invented": false,
+     "status_correct": true,
+     "suggestion_promoted": false,
+     "disagreement_kept": null
+    }
+   ],
+   "unmatched_extractions": [
+    {
+     "recording_id": "ev01",
+     "task": "Review the budget",
+     "owner": null,
+     "deadline": null,
+     "status": "proposed",
+     "verification": "verified",
+     "segments": [
+      "s0010"
+     ]
+    },
+    {
+     "recording_id": "ev03",
+     "task": "Run pilot for paper consent form in Epic",
+     "owner": "Dana Brooks",
+     "deadline": "April 27",
+     "status": "agreed",
+     "verification": "partially_verified",
+     "segments": [
+      "s0004",
+      "s0006"
+     ]
+    },
+    {
+     "recording_id": "ev03",
+     "task": "Reduce triage time under 25 minutes",
+     "owner": null,
+     "deadline": null,
+     "status": "proposed",
+     "verification": "verified",
+     "segments": [
+      "s0009"
+     ]
+    },
+    {
+     "recording_id": "ev04",
+     "task": "Cap Snowflake cloud spend",
+     "owner": null,
+     "deadline": null,
+     "status": "rejected",
+     "verification": "partially_verified",
+     "segments": [
+      "s0004"
+     ]
+    },
+    {
+     "recording_id": "ev04",
+     "task": "Cap Snowflake cloud spend",
+     "owner": null,
+     "deadline": null,
+     "status": "proposed",
+     "verification": "partially_verified",
+     "segments": [
+      "s0005"
+     ]
+    }
+   ],
+   "cross_meeting": [
+    {
+     "id": "X1",
+     "found": true,
+     "final_status": "revised",
+     "status_correct": true,
+     "history_entries": 2
+    },
+    {
+     "id": "X2",
+     "found": true,
+     "final_status": "agreed",
+     "status_correct": false,
+     "history_entries": 1
+    }
+   ]
+  },
+  "asr/rules": {
+   "summary": {
+    "gold_items": 14,
+    "matched": 4,
+    "extracted": 6,
+    "recall": 0.2857,
+    "precision": 0.6667,
+    "owner_accuracy": 0.5,
+    "deadline_accuracy": 1.0,
+    "status_accuracy": 0.75,
+    "invented_owners": 1,
+    "invented_deadlines": 0,
+    "suggestions_promoted_to_agreed": 1,
+    "disagreement_preserved": null,
+    "cross_meeting_status_correct": 0.5,
+    "extraction_seconds_mean": 0.0
+   },
+   "items": [
+    {
+     "recording_id": "ev01",
+     "gold": "A1",
+     "kind": "action",
+     "matched": true,
+     "extracted_task": "Grace, can you migrate the post-GerSQL schema by March 6",
+     "owner": "Grace",
+     "owner_source": "explicit_name",
+     "deadline": "March 6",
+     "status": "agreed",
+     "verification": "verified",
+     "segments": [
+      "s0005",
+      "s0006"
+     ],
+     "notes": [
+      "assignment to Grace accepted by SPEAKER_02"
+     ],
+     "owner_correct": true,
+     "owner_invented": false,
+     "deadline_correct": true,
+     "deadline_invented": false,
+     "status_correct": true,
+     "suggestion_promoted": false,
+     "disagreement_kept": null
+    },
+    {
+     "recording_id": "ev01",
+     "gold": "A2",
+     "kind": "action",
+     "matched": true,
+     "extracted_task": "We should also run a load test with 5,000 concurrent users",
+     "owner": "SPEAKER_03",
+     "owner_source": "speaker_label",
+     "deadline": null,
+     "status": "agreed",
+     "verification": "verified",
+     "segments": [
+      "s0007",
+      "s0009"
+     ],
+     "notes": [
+      "owner is the unnamed diarization label SPEAKER_03"
+     ],
+     "owner_correct": false,
+     "owner_invented": true,
+     "deadline_correct": true,
+     "deadline_invented": false,
+     "status_correct": false,
+     "suggestion_promoted": true,
+     "disagreement_kept": null
+    },
+    {
+     "recording_id": "ev01",
+     "gold": "A3",
+     "kind": "action",
+     "matched": false
+    },
+    {
+     "recording_id": "ev01",
+     "gold": "D1",
+     "kind": "decision",
+     "matched": false
+    },
+    {
+     "recording_id": "ev02",
+     "gold": "A4",
+     "kind": "action",
+     "matched": true,
+     "extracted_task": "Tomasz, you own the load test now, please run it with 5,000 users by March 20",
+     "owner": "SPEAKER_02",
+     "owner_source": "speaker_label",
+     "deadline": "March 20",
+     "status": "agreed",
+     "verification": "verified",
+     "segments": [
+      "s0005",
+      "s0006"
+     ],
+     "notes": [
+      "owner is the unnamed diarization label SPEAKER_02"
+     ],
+     "owner_correct": true,
+     "owner_invented": false,
+     "deadline_correct": true,
+     "deadline_invented": false,
+     "status_correct": true,
+     "suggestion_promoted": false,
+     "disagreement_kept": null
+    },
+    {
+     "recording_id": "ev02",
+     "gold": "A5",
+     "kind": "action",
+     "matched": false
+    },
+    {
+     "recording_id": "ev02",
+     "gold": "D2",
+     "kind": "decision",
+     "matched": false
+    },
+    {
+     "recording_id": "ev03",
+     "gold": "A6",
+     "kind": "action",
+     "matched": false
+    },
+    {
+     "recording_id": "ev03",
+     "gold": "A7",
+     "kind": "action",
+     "matched": false
+    },
+    {
+     "recording_id": "ev03",
+     "gold": "D3",
+     "kind": "decision",
+     "matched": false
+    },
+    {
+     "recording_id": "ev04",
+     "gold": "A8",
+     "kind": "action",
+     "matched": true,
+     "extracted_task": "Origin, can you send a usage rate on my October 16",
+     "owner": "Origin",
+     "owner_source": "explicit_name",
+     "deadline": "October 16",
+     "status": "agreed",
+     "verification": "verified",
+     "segments": [
+      "s0005",
+      "s0006"
+     ],
+     "notes": [
+      "assignment to Origin accepted by SPEAKER_05"
+     ],
+     "owner_correct": false,
+     "owner_invented": false,
+     "deadline_correct": true,
+     "deadline_invented": false,
+     "status_correct": true,
+     "suggestion_promoted": false,
+     "disagreement_kept": null
+    },
+    {
+     "recording_id": "ev04",
+     "gold": "P1",
+     "kind": "decision",
+     "matched": false
+    },
+    {
+     "recording_id": "ev05",
+     "gold": "A9",
+     "kind": "action",
+     "matched": false
+    },
+    {
+     "recording_id": "ev05",
+     "gold": "A10",
+     "kind": "action",
+     "matched": false
+    }
+   ],
+   "unmatched_extractions": [
+    {
+     "recording_id": "ev01",
+     "task": "Let's discuss the load test next week, nobody owns it yet",
+     "owner": "SPEAKER_03",
+     "deadline": null,
+     "status": "agreed",
+     "verification": "verified",
+     "segments": [
+      "s0008",
+      "s0009"
+     ]
+    },
+    {
+     "recording_id": "ev03",
+     "task": "I will that by by April 22",
+     "owner": "SPEAKER_04",
+     "deadline": "April 22",
+     "status": "agreed",
+     "verification": "verified",
+     "segments": [
+      "s0005"
+     ]
+    }
+   ],
+   "cross_meeting": [
+    {
+     "id": "X1",
+     "found": true,
+     "final_status": "revised",
+     "status_correct": true,
+     "history_entries": 2
+    },
+    {
+     "id": "X2",
+     "found": false,
+     "final_status": null,
+     "status_correct": false,
+     "history_entries": 0
+    }
+   ]
+  },
+  "asr/llm": {
+   "summary": {
+    "gold_items": 14,
+    "matched": 7,
+    "extracted": 15,
+    "recall": 0.5,
+    "precision": 0.4667,
+    "owner_accuracy": 0.7143,
+    "deadline_accuracy": 0.8571,
+    "status_accuracy": 0.5714,
+    "invented_owners": 0,
+    "invented_deadlines": 0,
+    "suggestions_promoted_to_agreed": 0,
+    "disagreement_preserved": null,
+    "cross_meeting_status_correct": 0.0,
+    "extraction_seconds_mean": 20.01
+   },
+   "items": [
+    {
+     "recording_id": "ev01",
+     "gold": "A1",
+     "kind": "action",
+     "matched": true,
+     "extracted_task": "Migrate the post-GerSQL schema",
+     "owner": "Grace",
+     "owner_source": "explicit_name",
+     "deadline": "March 6",
+     "status": "agreed",
+     "verification": "verified",
+     "segments": [
+      "s0005",
+      "s0006"
+     ],
+     "notes": [],
+     "owner_correct": true,
+     "owner_invented": false,
+     "deadline_correct": true,
+     "deadline_invented": false,
+     "status_correct": true,
+     "suggestion_promoted": false,
+     "disagreement_kept": null
+    },
+    {
+     "recording_id": "ev01",
+     "gold": "A2",
+     "kind": "action",
+     "matched": true,
+     "extracted_task": "Run a load test with 5,000 concurrent users",
+     "owner": null,
+     "owner_source": "not_established",
+     "deadline": null,
+     "status": "proposed",
+     "verification": "verified",
+     "segments": [
+      "s0007"
+     ],
+     "notes": [],
+     "owner_correct": true,
+     "owner_invented": false,
+     "deadline_correct": true,
+     "deadline_invented": false,
+     "status_correct": true,
+     "suggestion_promoted": false,
+     "disagreement_kept": null
+    },
+    {
+     "recording_id": "ev01",
+     "gold": "A3",
+     "kind": "action",
+     "matched": true,
+     "extracted_task": "Set up the Grafana dashboards",
+     "owner": "SPEAKER_03",
+     "owner_source": "speaker_label",
+     "deadline": null,
+     "status": "agreed",
+     "verification": "verified",
+     "segments": [
+      "s0009"
+     ],
+     "notes": [],
+     "owner_correct": true,
+     "owner_invented": false,
+     "deadline_correct": false,
+     "deadline_invented": false,
+     "status_correct": true,
+     "suggestion_promoted": false,
+     "disagreement_kept": null
+    },
+    {
+     "recording_id": "ev01",
+     "gold": "D1",
+     "kind": "decision",
+     "matched": false
+    },
+    {
+     "recording_id": "ev02",
+     "gold": "A4",
+     "kind": "action",
+     "matched": false
+    },
+    {
+     "recording_id": "ev02",
+     "gold": "A5",
+     "kind": "action",
+     "matched": false
+    },
+    {
+     "recording_id": "ev02",
+     "gold": "D2",
+     "kind": "decision",
+     "matched": false
+    },
+    {
+     "recording_id": "ev03",
+     "gold": "A6",
+     "kind": "action",
+     "matched": true,
+     "extracted_task": "Pilot triage Q on the second floor starting April 27th",
+     "owner": null,
+     "owner_source": "not_established",
+     "deadline": "April 27th",
+     "status": "proposed",
+     "verification": "verified",
+     "segments": [
+      "s0002",
+      "s0003"
+     ],
+     "notes": [
+      "owner 'SPEAKER_01' is not stated in the evidence; removed"
+     ],
+     "owner_correct": false,
+     "owner_invented": false,
+     "deadline_correct": true,
+     "deadline_invented": false,
+     "status_correct": false,
+     "suggestion_promoted": false,
+     "disagreement_kept": null
+    },
+    {
+     "recording_id": "ev03",
+     "gold": "A7",
+     "kind": "action",
+     "matched": false
+    },
+    {
+     "recording_id": "ev03",
+     "gold": "D3",
+     "kind": "decision",
+     "matched": true,
+     "extracted_task": "Do not hire extra nurses this quarter",
+     "owner": null,
+     "owner_source": "not_established",
+     "deadline": null,
+     "status": "proposed",
+     "verification": "verified",
+     "segments": [
+      "s0006"
+     ],
+     "notes": [
+      "no explicit agreement in the evidence; status set to proposed"
+     ],
+     "owner_correct": true,
+     "owner_invented": false,
+     "deadline_correct": true,
+     "deadline_invented": false,
+     "status_correct": false,
+     "suggestion_promoted": false,
+     "disagreement_kept": null
+    },
+    {
+     "recording_id": "ev04",
+     "gold": "A8",
+     "kind": "action",
+     "matched": false
+    },
+    {
+     "recording_id": "ev04",
+     "gold": "P1",
+     "kind": "decision",
+     "matched": false
+    },
+    {
+     "recording_id": "ev05",
+     "gold": "A9",
+     "kind": "action",
+     "matched": true,
+     "extracted_task": "Ravi, he's at a reduced memory alert in Grafana by Friday.",
+     "owner": null,
+     "owner_source": "not_established",
+     "deadline": "Friday",
+     "status": "proposed",
+     "verification": "verified",
+     "segments": [
+      "s0007"
+     ],
+     "notes": [],
+     "owner_correct": false,
+     "owner_invented": false,
+     "deadline_correct": true,
+     "deadline_invented": false,
+     "status_correct": false,
+     "suggestion_promoted": false,
+     "disagreement_kept": null
+    },
+    {
+     "recording_id": "ev05",
+     "gold": "A10",
+     "kind": "action",
+     "matched": true,
+     "extracted_task": "Someone could add back off to the TV drive.",
+     "owner": null,
+     "owner_source": "not_established",
+     "deadline": null,
+     "status": "proposed",
+     "verification": "verified",
+     "segments": [
+      "s0008"
+     ],
+     "notes": [],
+     "owner_correct": true,
+     "owner_invented": false,
+     "deadline_correct": true,
+     "deadline_invented": false,
+     "status_correct": true,
+     "suggestion_promoted": false,
+     "disagreement_kept": null
+    }
+   ],
+   "unmatched_extractions": [
+    {
+     "recording_id": "ev01",
+     "task": "Correct the budget",
+     "owner": null,
+     "deadline": null,
+     "status": "proposed",
+     "verification": "verified",
+     "segments": [
+      "s0010"
+     ]
+    },
+    {
+     "recording_id": "ev02",
+     "extraction_errors": [
+      "segments 0-80: Expecting value: line 8 column 34 (char 182)"
+     ]
+    },
+    {
+     "recording_id": "ev03",
+     "task": "Ensure Dana owns the triage Q pilot",
+     "owner": null,
+     "deadline": null,
+     "status": "proposed",
+     "verification": "verified",
+     "segments": [
+      "s0004"
+     ]
+    },
+    {
+     "recording_id": "ev03",
+     "task": "Have Dana complete the triage Q pilot by April 22nd",
+     "owner": "SPEAKER_04",
+     "deadline": "April 22nd",
+     "status": "agreed",
+     "verification": "partially_verified",
+     "segments": [
+      "s0005"
+     ]
+    },
+    {
+     "recording_id": "ev04",
+     "extraction_errors": [
+      "segments 0-80: Expecting value: line 8 column 34 (char 212)"
+     ]
+    },
+    {
+     "recording_id": "ev05",
+     "task": "Check out was down for 47 minutes, from 14.5 to 14.52.",
+     "owner": null,
+     "deadline": "the 12th of November",
+     "status": "proposed",
+     "verification": "verified",
+     "segments": [
+      "s0000"
+     ]
+    },
+    {
+     "recording_id": "ev05",
+     "task": "Duty page be on call engineer after 11 minutes, which is too slow.",
+     "owner": null,
+     "deadline": null,
+     "status": "proposed",
+     "verification": "verified",
+     "segments": [
+      "s0001"
+     ]
+    },
+    {
+     "recording_id": "ev05",
+     "task": "Believe running off memory.",
+     "owner": null,
+     "deadline": null,
+     "status": "proposed",
+     "verification": "verified",
+     "segments": [
+      "s0002"
+     ]
+    },
+    {
+     "recording_id": "ev05",
+     "task": "Roughly 3,100 orders failed during the outage.",
+     "owner": null,
+     "deadline": null,
+     "status": "proposed",
+     "verification": "verified",
+     "segments": [
+      "s0006"
+     ]
+    },
+    {
+     "recording_id": "ev05",
+     "task": "Good idea, but we haven't assigned it. It goes on next week's agenda.",
+     "owner": null,
+     "deadline": null,
+     "status": "proposed",
+     "verification": "verified",
+     "segments": [
+      "s0009"
+     ]
+    }
+   ],
+   "cross_meeting": [
+    {
+     "id": "X1",
+     "found": true,
+     "final_status": "proposed",
+     "status_correct": false,
+     "history_entries": 1
+    },
+    {
+     "id": "X2",
+     "found": true,
+     "final_status": "agreed",
+     "status_correct": false,
+     "history_entries": 1
+    }
+   ]
+  }
+ }
+}

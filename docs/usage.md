@@ -82,7 +82,7 @@ CSV (`dict.csv`):
 wrong,correct
 get hub,GitHub
 Alibaba,Alibaba
-Claude,Claude
+North Wind,Northwind
 ```
 
 JSON (`dict.json`):

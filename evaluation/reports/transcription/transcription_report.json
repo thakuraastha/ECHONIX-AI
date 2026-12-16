@@ -1,0 +1,2677 @@
+{
+ "generated_at": "2026-12-15T23:50:53+0530",
+ "stt": {
+  "engine": "faster-whisper",
+  "model": "tiny",
+  "device": "cpu",
+  "compute_type": "int8"
+ },
+ "llm": {
+  "model": "qwen2.5-coder:7b",
+  "base": "local ollama",
+  "temperature": 0.0
+ },
+ "diarization": {
+  "selected_threshold": 0.5,
+  "dev_tuning": [
+   {
+    "threshold": 0.15,
+    "dev_attribution_error": 0.5635
+   },
+   {
+    "threshold": 0.2,
+    "dev_attribution_error": 0.5635
+   },
+   {
+    "threshold": 0.25,
+    "dev_attribution_error": 0.5635
+   },
+   {
+    "threshold": 0.3,
+    "dev_attribution_error": 0.5635
+   },
+   {
+    "threshold": 0.35,
+    "dev_attribution_error": 0.4206
+   },
+   {
+    "threshold": 0.4,
+    "dev_attribution_error": 0.3493
+   },
+   {
+    "threshold": 0.5,
+    "dev_attribution_error": 0.2381
+   },
+   {
+    "threshold": 0.6,
+    "dev_attribution_error": 0.2381
+   }
+  ]
+ },
+ "dictionary": {
+  "entries": 15,
+  "learned_from": [
+   "dev01",
+   "dev02"
+  ],
+  "entries_list": [
+   {
+    "wrong": "Post-Griss Ql",
+    "correct": "PostgreSQL",
+    "from": "dev01",
+    "normalised": "post griss ql"
+   },
+   {
+    "wrong": "post-griss QL",
+    "correct": "PostgreSQL",
+    "from": "dev01",
+    "normalised": "post griss ql"
+   },
+   {
+    "wrong": "post-griss ql",
+    "correct": "PostgreSQL",
+    "from": "dev01",
+    "normalised": "post griss ql"
+   },
+   {
+    "wrong": "Tomash",
+    "correct": "Tomasz",
+    "from": "dev01",
+    "normalised": "tomash"
+   },
+   {
+    "wrong": "tomash",
+    "correct": "Tomasz",
+    "from": "dev01",
+    "normalised": "tomash"
+   },
+   {
+    "wrong": "Arjen made a",
+    "correct": "Arjun Mehta",
+    "from": "dev01",
+    "normalised": "arjen made a"
+   },
+   {
+    "wrong": "arjen made a",
+    "correct": "Arjun Mehta",
+    "from": "dev01",
+    "normalised": "arjen made a"
+   },
+   {
+    "wrong": "Arjen Made A",
+    "correct": "Arjun Mehta",
+    "from": "dev01",
+    "normalised": "arjen made a"
+   },
+   {
+    "wrong": "Grafander",
+    "correct": "Grafana",
+    "from": "dev02",
+    "normalised": "grafander"
+   },
+   {
+    "wrong": "grafander",
+    "correct": "Grafana",
+    "from": "dev02",
+    "normalised": "grafander"
+   },
+   {
+    "wrong": "Paige A Duty",
+    "correct": "PagerDuty",
+    "from": "dev02",
+    "normalised": "paige a duty"
+   },
+   {
+    "wrong": "Paige a duty",
+    "correct": "PagerDuty",
+    "from": "dev02",
+    "normalised": "paige a duty"
+   },
+   {
+    "wrong": "paige a duty",
+    "correct": "PagerDuty",
+    "from": "dev02",
+    "normalised": "paige a duty"
+   },
+   {
+    "wrong": "madeleine",
+    "correct": "Mei Lin",
+    "from": "dev02",
+    "normalised": "madeleine"
+   },
+   {
+    "wrong": "Madeleine",
+    "correct": "Mei Lin",
+    "from": "dev02",
+    "normalised": "madeleine"
+   }
+  ]
+ },
+ "aggregate": {
+  "dev": {
+   "raw": {
+    "recordings": 2,
+    "ref_words": 169,
+    "wer": 0.142,
+    "cer_mean": 0.0507,
+    "number_error_rate": 0.1,
+    "number_tokens": 10,
+    "date_error_rate": 0.0,
+    "date_tokens": 5,
+    "name_error_rate": 0.3704,
+    "name_tokens": 27,
+    "negation_error_rate": 0.0,
+    "negation_tokens": 1,
+    "critical_fact_error_rate": 0.2558,
+    "meaning_changing_substitutions": 1,
+    "speaker_attribution_error": 0.2381
+   },
+   "dictionary": {
+    "recordings": 2,
+    "ref_words": 169,
+    "wer": 0.0296,
+    "cer_mean": 0.0198,
+    "number_error_rate": 0.1,
+    "number_tokens": 10,
+    "date_error_rate": 0.0,
+    "date_tokens": 5,
+    "name_error_rate": 0.0,
+    "name_tokens": 27,
+    "negation_error_rate": 0.0,
+    "negation_tokens": 1,
+    "critical_fact_error_rate": 0.0233,
+    "meaning_changing_substitutions": 1,
+    "speaker_attribution_error": 0.2381,
+    "corrected": 19,
+    "introduced": 0,
+    "corrected_critical": 10,
+    "introduced_critical": 0,
+    "introduced_insertions": 0,
+    "changed_but_still_wrong": 0
+   },
+   "llm": {
+    "recordings": 2,
+    "ref_words": 169,
+    "wer": 0.0296,
+    "cer_mean": 0.0198,
+    "number_error_rate": 0.1,
+    "number_tokens": 10,
+    "date_error_rate": 0.0,
+    "date_tokens": 5,
+    "name_error_rate": 0.0,
+    "name_tokens": 27,
+    "negation_error_rate": 0.0,
+    "negation_tokens": 1,
+    "critical_fact_error_rate": 0.0233,
+    "meaning_changing_substitutions": 1,
+    "speaker_attribution_error": 0.2381,
+    "corrected": 19,
+    "introduced": 0,
+    "corrected_critical": 10,
+    "introduced_critical": 0,
+    "introduced_insertions": 0,
+    "changed_but_still_wrong": 0,
+    "llm_edits_accepted": 2,
+    "llm_edits_rejected": 0
+   },
+   "llm_guarded": {
+    "recordings": 2,
+    "ref_words": 169,
+    "wer": 0.0296,
+    "cer_mean": 0.0198,
+    "number_error_rate": 0.1,
+    "number_tokens": 10,
+    "date_error_rate": 0.0,
+    "date_tokens": 5,
+    "name_error_rate": 0.0,
+    "name_tokens": 27,
+    "negation_error_rate": 0.0,
+    "negation_tokens": 1,
+    "critical_fact_error_rate": 0.0233,
+    "meaning_changing_substitutions": 1,
+    "speaker_attribution_error": 0.2381,
+    "corrected": 19,
+    "introduced": 0,
+    "corrected_critical": 10,
+    "introduced_critical": 0,
+    "introduced_insertions": 0,
+    "changed_but_still_wrong": 0,
+    "llm_edits_accepted": 2,
+    "llm_edits_rejected": 0
+   }
+  },
+  "eval": {
+   "raw": {
+    "recordings": 5,
+    "ref_words": 590,
+    "wer": 0.2492,
+    "cer_mean": 0.1917,
+    "number_error_rate": 0.1961,
+    "number_tokens": 51,
+    "date_error_rate": 0.1111,
+    "date_tokens": 18,
+    "name_error_rate": 0.4848,
+    "name_tokens": 33,
+    "negation_error_rate": 0.1,
+    "negation_tokens": 10,
+    "critical_fact_error_rate": 0.2589,
+    "meaning_changing_substitutions": 14,
+    "speaker_attribution_error": 0.4
+   },
+   "dictionary": {
+    "recordings": 5,
+    "ref_words": 590,
+    "wer": 0.2475,
+    "cer_mean": 0.1913,
+    "number_error_rate": 0.1961,
+    "number_tokens": 51,
+    "date_error_rate": 0.1111,
+    "date_tokens": 18,
+    "name_error_rate": 0.4545,
+    "name_tokens": 33,
+    "negation_error_rate": 0.1,
+    "negation_tokens": 10,
+    "critical_fact_error_rate": 0.25,
+    "meaning_changing_substitutions": 14,
+    "speaker_attribution_error": 0.4,
+    "corrected": 1,
+    "introduced": 0,
+    "corrected_critical": 1,
+    "introduced_critical": 0,
+    "introduced_insertions": 0,
+    "changed_but_still_wrong": 0
+   },
+   "llm": {
+    "recordings": 5,
+    "ref_words": 590,
+    "wer": 0.2678,
+    "cer_mean": 0.2019,
+    "number_error_rate": 0.1373,
+    "number_tokens": 51,
+    "date_error_rate": 0.1111,
+    "date_tokens": 18,
+    "name_error_rate": 0.4545,
+    "name_tokens": 33,
+    "negation_error_rate": 0.1,
+    "negation_tokens": 10,
+    "critical_fact_error_rate": 0.2232,
+    "meaning_changing_substitutions": 13,
+    "speaker_attribution_error": 0.4,
+    "corrected": 6,
+    "introduced": 17,
+    "corrected_critical": 4,
+    "introduced_critical": 1,
+    "introduced_insertions": 17,
+    "changed_but_still_wrong": 13,
+    "llm_edits_accepted": 9,
+    "llm_edits_rejected": 0
+   },
+   "llm_guarded": {
+    "recordings": 5,
+    "ref_words": 590,
+    "wer": 0.2475,
+    "cer_mean": 0.1913,
+    "number_error_rate": 0.1961,
+    "number_tokens": 51,
+    "date_error_rate": 0.1111,
+    "date_tokens": 18,
+    "name_error_rate": 0.4545,
+    "name_tokens": 33,
+    "negation_error_rate": 0.1,
+    "negation_tokens": 10,
+    "critical_fact_error_rate": 0.25,
+    "meaning_changing_substitutions": 14,
+    "speaker_attribution_error": 0.4,
+    "corrected": 1,
+    "introduced": 0,
+    "corrected_critical": 1,
+    "introduced_critical": 0,
+    "introduced_insertions": 0,
+    "changed_but_still_wrong": 0,
+    "llm_edits_accepted": 1,
+    "llm_edits_rejected": 8
+   }
+  }
+ },
+ "per_recording": {
+  "dev01": {
+   "split": "dev",
+   "duration_seconds": 43.405,
+   "noise": null,
+   "scores": {
+    "raw": {
+     "wer": 0.1489,
+     "ref_words": 94,
+     "sub": 7,
+     "del": 0,
+     "ins": 7,
+     "cer": 0.0368,
+     "critical": {
+      "number": {
+       "total": 7,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      },
+      "date": {
+       "total": 3,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      },
+      "name": {
+       "total": 20,
+       "errors": 6,
+       "examples": [
+        "postgresql → post",
+        "postgresql → post",
+        "postgresql → post",
+        "tomasz → tomash",
+        "arjun → arjen",
+        "mehta → made"
+       ],
+       "error_rate": 0.3
+      },
+      "negation": {
+       "total": 0,
+       "errors": 0,
+       "examples": [],
+       "error_rate": null
+      }
+     },
+     "meaning_changing": [],
+     "speaker": {
+      "utterances": 9,
+      "attribution_error_rate": 0.3333,
+      "unattributed": 0,
+      "time_weighted_error": 0.3256,
+      "hyp_speakers": 5,
+      "ref_speakers": 3,
+      "mapping": {
+       "SPEAKER_02": "Grace Okonkwo",
+       "SPEAKER_04": "Priya Raman",
+       "SPEAKER_01": "Tomasz Nowak"
+      }
+     },
+     "timestamps": {
+      "median_abs_start_offset_s": 0.15,
+      "p90_abs_start_offset_s": 0.338,
+      "max_abs_start_offset_s": 0.39
+     }
+    },
+    "dictionary": {
+     "wer": 0.0106,
+     "ref_words": 94,
+     "sub": 1,
+     "del": 0,
+     "ins": 0,
+     "cer": 0.0037,
+     "critical": {
+      "number": {
+       "total": 7,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      },
+      "date": {
+       "total": 3,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      },
+      "name": {
+       "total": 20,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      },
+      "negation": {
+       "total": 0,
+       "errors": 0,
+       "examples": [],
+       "error_rate": null
+      }
+     },
+     "meaning_changing": [],
+     "speaker": {
+      "utterances": 9,
+      "attribution_error_rate": 0.3333,
+      "unattributed": 0,
+      "time_weighted_error": 0.3256,
+      "hyp_speakers": 5,
+      "ref_speakers": 3,
+      "mapping": {
+       "SPEAKER_02": "Grace Okonkwo",
+       "SPEAKER_04": "Priya Raman",
+       "SPEAKER_01": "Tomasz Nowak"
+      }
+     },
+     "timestamps": {
+      "median_abs_start_offset_s": 0.15,
+      "p90_abs_start_offset_s": 0.338,
+      "max_abs_start_offset_s": 0.39
+     },
+     "delta_vs_raw": {
+      "raw_errors": 14,
+      "new_errors": 1,
+      "corrected": 13,
+      "introduced": 0,
+      "changed_but_still_wrong": 0,
+      "introduced_insertions": 0,
+      "corrected_critical": 6,
+      "introduced_critical": 0,
+      "examples_corrected": [
+       "∅ → griss (ref#28)",
+       "postgresql → post (ref#28)",
+       "∅ → ql (ref#28)",
+       "∅ → griss (ref#33)",
+       "postgresql → post (ref#33)",
+       "∅ → ql (ref#33)",
+       "postgresql → post (ref#54)",
+       "∅ → ql (ref#54)",
+       "∅ → griss (ref#54)",
+       "tomasz → tomash (ref#67)",
+       "arjun → arjen (ref#83)",
+       "∅ → a (ref#84)"
+      ],
+      "examples_introduced": []
+     }
+    },
+    "llm": {
+     "wer": 0.0106,
+     "ref_words": 94,
+     "sub": 1,
+     "del": 0,
+     "ins": 0,
+     "cer": 0.0037,
+     "critical": {
+      "number": {
+       "total": 7,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      },
+      "date": {
+       "total": 3,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      },
+      "name": {
+       "total": 20,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      },
+      "negation": {
+       "total": 0,
+       "errors": 0,
+       "examples": [],
+       "error_rate": null
+      }
+     },
+     "meaning_changing": [],
+     "speaker": {
+      "utterances": 9,
+      "attribution_error_rate": 0.3333,
+      "unattributed": 0,
+      "time_weighted_error": 0.3256,
+      "hyp_speakers": 5,
+      "ref_speakers": 3,
+      "mapping": {
+       "SPEAKER_02": "Grace Okonkwo",
+       "SPEAKER_04": "Priya Raman",
+       "SPEAKER_01": "Tomasz Nowak"
+      }
+     },
+     "timestamps": {
+      "median_abs_start_offset_s": 0.15,
+      "p90_abs_start_offset_s": 0.338,
+      "max_abs_start_offset_s": 0.39
+     },
+     "delta_vs_raw": {
+      "raw_errors": 14,
+      "new_errors": 1,
+      "corrected": 13,
+      "introduced": 0,
+      "changed_but_still_wrong": 0,
+      "introduced_insertions": 0,
+      "corrected_critical": 6,
+      "introduced_critical": 0,
+      "examples_corrected": [
+       "∅ → griss (ref#28)",
+       "postgresql → post (ref#28)",
+       "∅ → ql (ref#28)",
+       "∅ → griss (ref#33)",
+       "postgresql → post (ref#33)",
+       "∅ → ql (ref#33)",
+       "postgresql → post (ref#54)",
+       "∅ → ql (ref#54)",
+       "∅ → griss (ref#54)",
+       "tomasz → tomash (ref#67)",
+       "arjun → arjen (ref#83)",
+       "∅ → a (ref#84)"
+      ],
+      "examples_introduced": []
+     },
+     "llm_edits": {
+      "accepted": 0,
+      "rejected": 0,
+      "rejected_examples": [],
+      "failed_batches": []
+     }
+    },
+    "llm_guarded": {
+     "wer": 0.0106,
+     "ref_words": 94,
+     "sub": 1,
+     "del": 0,
+     "ins": 0,
+     "cer": 0.0037,
+     "critical": {
+      "number": {
+       "total": 7,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      },
+      "date": {
+       "total": 3,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      },
+      "name": {
+       "total": 20,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      },
+      "negation": {
+       "total": 0,
+       "errors": 0,
+       "examples": [],
+       "error_rate": null
+      }
+     },
+     "meaning_changing": [],
+     "speaker": {
+      "utterances": 9,
+      "attribution_error_rate": 0.3333,
+      "unattributed": 0,
+      "time_weighted_error": 0.3256,
+      "hyp_speakers": 5,
+      "ref_speakers": 3,
+      "mapping": {
+       "SPEAKER_02": "Grace Okonkwo",
+       "SPEAKER_04": "Priya Raman",
+       "SPEAKER_01": "Tomasz Nowak"
+      }
+     },
+     "timestamps": {
+      "median_abs_start_offset_s": 0.15,
+      "p90_abs_start_offset_s": 0.338,
+      "max_abs_start_offset_s": 0.39
+     },
+     "delta_vs_raw": {
+      "raw_errors": 14,
+      "new_errors": 1,
+      "corrected": 13,
+      "introduced": 0,
+      "changed_but_still_wrong": 0,
+      "introduced_insertions": 0,
+      "corrected_critical": 6,
+      "introduced_critical": 0,
+      "examples_corrected": [
+       "∅ → griss (ref#28)",
+       "postgresql → post (ref#28)",
+       "∅ → ql (ref#28)",
+       "∅ → griss (ref#33)",
+       "postgresql → post (ref#33)",
+       "∅ → ql (ref#33)",
+       "postgresql → post (ref#54)",
+       "∅ → ql (ref#54)",
+       "∅ → griss (ref#54)",
+       "tomasz → tomash (ref#67)",
+       "arjun → arjen (ref#83)",
+       "∅ → a (ref#84)"
+      ],
+      "examples_introduced": []
+     },
+     "llm_edits": {
+      "accepted": 0,
+      "rejected": 0,
+      "rejected_examples": [],
+      "failed_batches": []
+     }
+    }
+   }
+  },
+  "dev02": {
+   "split": "dev",
+   "duration_seconds": 28.883,
+   "noise": {
+    "type": "pink",
+    "snr_db": 18
+   },
+   "scores": {
+    "raw": {
+     "wer": 0.1333,
+     "ref_words": 75,
+     "sub": 7,
+     "del": 1,
+     "ins": 2,
+     "cer": 0.0646,
+     "critical": {
+      "number": {
+       "total": 3,
+       "errors": 1,
+       "examples": [
+        "2 → to"
+       ],
+       "error_rate": 0.3333
+      },
+      "date": {
+       "total": 2,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      },
+      "name": {
+       "total": 7,
+       "errors": 4,
+       "examples": [
+        "grafana → grafander",
+        "pagerduty → duty",
+        "mei → ∅",
+        "lin → madeleine"
+       ],
+       "error_rate": 0.5714
+      },
+      "negation": {
+       "total": 1,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      }
+     },
+     "meaning_changing": [
+      "2 → to"
+     ],
+     "speaker": {
+      "utterances": 7,
+      "attribution_error_rate": 0.1429,
+      "unattributed": 0,
+      "time_weighted_error": 0.164,
+      "hyp_speakers": 4,
+      "ref_speakers": 3,
+      "mapping": {
+       "SPEAKER_03": "Arjun Mehta",
+       "SPEAKER_02": "Liam Carter",
+       "SPEAKER_01": "Mei Lin"
+      }
+     },
+     "timestamps": {
+      "median_abs_start_offset_s": 0.048,
+      "p90_abs_start_offset_s": 0.191,
+      "max_abs_start_offset_s": 0.39
+     }
+    },
+    "dictionary": {
+     "wer": 0.0533,
+     "ref_words": 75,
+     "sub": 4,
+     "del": 0,
+     "ins": 0,
+     "cer": 0.0359,
+     "critical": {
+      "number": {
+       "total": 3,
+       "errors": 1,
+       "examples": [
+        "2 → to"
+       ],
+       "error_rate": 0.3333
+      },
+      "date": {
+       "total": 2,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      },
+      "name": {
+       "total": 7,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      },
+      "negation": {
+       "total": 1,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      }
+     },
+     "meaning_changing": [
+      "2 → to"
+     ],
+     "speaker": {
+      "utterances": 7,
+      "attribution_error_rate": 0.1429,
+      "unattributed": 0,
+      "time_weighted_error": 0.164,
+      "hyp_speakers": 4,
+      "ref_speakers": 3,
+      "mapping": {
+       "SPEAKER_03": "Arjun Mehta",
+       "SPEAKER_02": "Liam Carter",
+       "SPEAKER_01": "Mei Lin"
+      }
+     },
+     "timestamps": {
+      "median_abs_start_offset_s": 0.048,
+      "p90_abs_start_offset_s": 0.191,
+      "max_abs_start_offset_s": 0.39
+     },
+     "delta_vs_raw": {
+      "raw_errors": 10,
+      "new_errors": 4,
+      "corrected": 6,
+      "introduced": 0,
+      "changed_but_still_wrong": 0,
+      "introduced_insertions": 0,
+      "corrected_critical": 4,
+      "introduced_critical": 0,
+      "examples_corrected": [
+       "grafana → grafander (ref#17)",
+       "∅ → paige (ref#18)",
+       "∅ → a (ref#18)",
+       "pagerduty → duty (ref#19)",
+       "mei → ∅ (ref#34)",
+       "lin → madeleine (ref#35)"
+      ],
+      "examples_introduced": []
+     }
+    },
+    "llm": {
+     "wer": 0.0533,
+     "ref_words": 75,
+     "sub": 4,
+     "del": 0,
+     "ins": 0,
+     "cer": 0.0359,
+     "critical": {
+      "number": {
+       "total": 3,
+       "errors": 1,
+       "examples": [
+        "2 → to"
+       ],
+       "error_rate": 0.3333
+      },
+      "date": {
+       "total": 2,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      },
+      "name": {
+       "total": 7,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      },
+      "negation": {
+       "total": 1,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      }
+     },
+     "meaning_changing": [
+      "2 → to"
+     ],
+     "speaker": {
+      "utterances": 7,
+      "attribution_error_rate": 0.1429,
+      "unattributed": 0,
+      "time_weighted_error": 0.164,
+      "hyp_speakers": 4,
+      "ref_speakers": 3,
+      "mapping": {
+       "SPEAKER_03": "Arjun Mehta",
+       "SPEAKER_02": "Liam Carter",
+       "SPEAKER_01": "Mei Lin"
+      }
+     },
+     "timestamps": {
+      "median_abs_start_offset_s": 0.048,
+      "p90_abs_start_offset_s": 0.191,
+      "max_abs_start_offset_s": 0.39
+     },
+     "delta_vs_raw": {
+      "raw_errors": 10,
+      "new_errors": 4,
+      "corrected": 6,
+      "introduced": 0,
+      "changed_but_still_wrong": 0,
+      "introduced_insertions": 0,
+      "corrected_critical": 4,
+      "introduced_critical": 0,
+      "examples_corrected": [
+       "grafana → grafander (ref#17)",
+       "∅ → paige (ref#18)",
+       "∅ → a (ref#18)",
+       "pagerduty → duty (ref#19)",
+       "mei → ∅ (ref#34)",
+       "lin → madeleine (ref#35)"
+      ],
+      "examples_introduced": []
+     },
+     "llm_edits": {
+      "accepted": 2,
+      "rejected": 0,
+      "rejected_examples": [],
+      "failed_batches": []
+     }
+    },
+    "llm_guarded": {
+     "wer": 0.0533,
+     "ref_words": 75,
+     "sub": 4,
+     "del": 0,
+     "ins": 0,
+     "cer": 0.0359,
+     "critical": {
+      "number": {
+       "total": 3,
+       "errors": 1,
+       "examples": [
+        "2 → to"
+       ],
+       "error_rate": 0.3333
+      },
+      "date": {
+       "total": 2,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      },
+      "name": {
+       "total": 7,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      },
+      "negation": {
+       "total": 1,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      }
+     },
+     "meaning_changing": [
+      "2 → to"
+     ],
+     "speaker": {
+      "utterances": 7,
+      "attribution_error_rate": 0.1429,
+      "unattributed": 0,
+      "time_weighted_error": 0.164,
+      "hyp_speakers": 4,
+      "ref_speakers": 3,
+      "mapping": {
+       "SPEAKER_03": "Arjun Mehta",
+       "SPEAKER_02": "Liam Carter",
+       "SPEAKER_01": "Mei Lin"
+      }
+     },
+     "timestamps": {
+      "median_abs_start_offset_s": 0.048,
+      "p90_abs_start_offset_s": 0.191,
+      "max_abs_start_offset_s": 0.39
+     },
+     "delta_vs_raw": {
+      "raw_errors": 10,
+      "new_errors": 4,
+      "corrected": 6,
+      "introduced": 0,
+      "changed_but_still_wrong": 0,
+      "introduced_insertions": 0,
+      "corrected_critical": 4,
+      "introduced_critical": 0,
+      "examples_corrected": [
+       "grafana → grafander (ref#17)",
+       "∅ → paige (ref#18)",
+       "∅ → a (ref#18)",
+       "pagerduty → duty (ref#19)",
+       "mei → ∅ (ref#34)",
+       "lin → madeleine (ref#35)"
+      ],
+      "examples_introduced": []
+     },
+     "llm_edits": {
+      "accepted": 2,
+      "rejected": 0,
+      "rejected_examples": [],
+      "failed_batches": []
+     }
+    }
+   }
+  },
+  "ev01": {
+   "split": "eval",
+   "duration_seconds": 57.434,
+   "noise": null,
+   "scores": {
+    "raw": {
+     "wer": 0.0915,
+     "ref_words": 142,
+     "sub": 6,
+     "del": 0,
+     "ins": 7,
+     "cer": 0.0289,
+     "critical": {
+      "number": {
+       "total": 10,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      },
+      "date": {
+       "total": 4,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      },
+      "name": {
+       "total": 13,
+       "errors": 5,
+       "examples": [
+        "northwind → north",
+        "northwind → north",
+        "kubernetes → needs",
+        "northwind → north",
+        "postgresql → gersql"
+       ],
+       "error_rate": 0.3846
+      },
+      "negation": {
+       "total": 2,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      }
+     },
+     "meaning_changing": [],
+     "speaker": {
+      "utterances": 12,
+      "attribution_error_rate": 0.3333,
+      "unattributed": 0,
+      "time_weighted_error": 0.2875,
+      "hyp_speakers": 8,
+      "ref_speakers": 4,
+      "mapping": {
+       "SPEAKER_01": "Tomasz Nowak",
+       "SPEAKER_02": "Grace Okonkwo",
+       "SPEAKER_03": "Arjun Mehta",
+       "SPEAKER_00": "Priya Raman"
+      }
+     },
+     "timestamps": {
+      "median_abs_start_offset_s": 0.067,
+      "p90_abs_start_offset_s": 0.177,
+      "max_abs_start_offset_s": 0.39
+     }
+    },
+    "dictionary": {
+     "wer": 0.0915,
+     "ref_words": 142,
+     "sub": 6,
+     "del": 0,
+     "ins": 7,
+     "cer": 0.0289,
+     "critical": {
+      "number": {
+       "total": 10,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      },
+      "date": {
+       "total": 4,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      },
+      "name": {
+       "total": 13,
+       "errors": 5,
+       "examples": [
+        "northwind → north",
+        "northwind → north",
+        "kubernetes → needs",
+        "northwind → north",
+        "postgresql → gersql"
+       ],
+       "error_rate": 0.3846
+      },
+      "negation": {
+       "total": 2,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      }
+     },
+     "meaning_changing": [],
+     "speaker": {
+      "utterances": 12,
+      "attribution_error_rate": 0.3333,
+      "unattributed": 0,
+      "time_weighted_error": 0.2875,
+      "hyp_speakers": 8,
+      "ref_speakers": 4,
+      "mapping": {
+       "SPEAKER_01": "Tomasz Nowak",
+       "SPEAKER_02": "Grace Okonkwo",
+       "SPEAKER_03": "Arjun Mehta",
+       "SPEAKER_00": "Priya Raman"
+      }
+     },
+     "timestamps": {
+      "median_abs_start_offset_s": 0.067,
+      "p90_abs_start_offset_s": 0.177,
+      "max_abs_start_offset_s": 0.39
+     },
+     "delta_vs_raw": {
+      "raw_errors": 13,
+      "new_errors": 13,
+      "corrected": 0,
+      "introduced": 0,
+      "changed_but_still_wrong": 0,
+      "introduced_insertions": 0,
+      "corrected_critical": 0,
+      "introduced_critical": 0,
+      "examples_corrected": [],
+      "examples_introduced": []
+     }
+    },
+    "llm": {
+     "wer": 0.0986,
+     "ref_words": 142,
+     "sub": 6,
+     "del": 0,
+     "ins": 8,
+     "cer": 0.0301,
+     "critical": {
+      "number": {
+       "total": 10,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      },
+      "date": {
+       "total": 4,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      },
+      "name": {
+       "total": 13,
+       "errors": 5,
+       "examples": [
+        "northwind → north",
+        "northwind → north",
+        "kubernetes → needs",
+        "northwind → north",
+        "postgresql → post"
+       ],
+       "error_rate": 0.3846
+      },
+      "negation": {
+       "total": 2,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      }
+     },
+     "meaning_changing": [],
+     "speaker": {
+      "utterances": 12,
+      "attribution_error_rate": 0.3333,
+      "unattributed": 0,
+      "time_weighted_error": 0.2875,
+      "hyp_speakers": 8,
+      "ref_speakers": 4,
+      "mapping": {
+       "SPEAKER_01": "Tomasz Nowak",
+       "SPEAKER_02": "Grace Okonkwo",
+       "SPEAKER_03": "Arjun Mehta",
+       "SPEAKER_00": "Priya Raman"
+      }
+     },
+     "timestamps": {
+      "median_abs_start_offset_s": 0.067,
+      "p90_abs_start_offset_s": 0.177,
+      "max_abs_start_offset_s": 0.39
+     },
+     "delta_vs_raw": {
+      "raw_errors": 13,
+      "new_errors": 14,
+      "corrected": 1,
+      "introduced": 2,
+      "changed_but_still_wrong": 1,
+      "introduced_insertions": 2,
+      "corrected_critical": 0,
+      "introduced_critical": 0,
+      "examples_corrected": [
+       "∅ → post (ref#73)"
+      ],
+      "examples_introduced": [
+       "∅ → ql (ref#74)",
+       "∅ → griss (ref#74)"
+      ]
+     },
+     "llm_edits": {
+      "accepted": 1,
+      "rejected": 0,
+      "rejected_examples": [],
+      "failed_batches": []
+     }
+    },
+    "llm_guarded": {
+     "wer": 0.0915,
+     "ref_words": 142,
+     "sub": 6,
+     "del": 0,
+     "ins": 7,
+     "cer": 0.0289,
+     "critical": {
+      "number": {
+       "total": 10,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      },
+      "date": {
+       "total": 4,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      },
+      "name": {
+       "total": 13,
+       "errors": 5,
+       "examples": [
+        "northwind → north",
+        "northwind → north",
+        "kubernetes → needs",
+        "northwind → north",
+        "postgresql → gersql"
+       ],
+       "error_rate": 0.3846
+      },
+      "negation": {
+       "total": 2,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      }
+     },
+     "meaning_changing": [],
+     "speaker": {
+      "utterances": 12,
+      "attribution_error_rate": 0.3333,
+      "unattributed": 0,
+      "time_weighted_error": 0.2875,
+      "hyp_speakers": 8,
+      "ref_speakers": 4,
+      "mapping": {
+       "SPEAKER_01": "Tomasz Nowak",
+       "SPEAKER_02": "Grace Okonkwo",
+       "SPEAKER_03": "Arjun Mehta",
+       "SPEAKER_00": "Priya Raman"
+      }
+     },
+     "timestamps": {
+      "median_abs_start_offset_s": 0.067,
+      "p90_abs_start_offset_s": 0.177,
+      "max_abs_start_offset_s": 0.39
+     },
+     "delta_vs_raw": {
+      "raw_errors": 13,
+      "new_errors": 13,
+      "corrected": 0,
+      "introduced": 0,
+      "changed_but_still_wrong": 0,
+      "introduced_insertions": 0,
+      "corrected_critical": 0,
+      "introduced_critical": 0,
+      "examples_corrected": [],
+      "examples_introduced": []
+     },
+     "llm_edits": {
+      "accepted": 0,
+      "rejected": 1,
+      "rejected_examples": [
+       {
+        "segment": "s0005",
+        "before": "Grace, can you migrate the post-GerSQL schema by March 6?",
+        "after": "Grace, can you migrate the post-Griss QL schema by March 6?",
+        "reason": "meaning_change:names:{\"removed\": [\"gersql\"], \"added\": [\"griss\", \"ql\"]}"
+       }
+      ],
+      "failed_batches": []
+     }
+    }
+   }
+  },
+  "ev02": {
+   "split": "eval",
+   "duration_seconds": 46.114,
+   "noise": null,
+   "scores": {
+    "raw": {
+     "wer": 0.0862,
+     "ref_words": 116,
+     "sub": 5,
+     "del": 1,
+     "ins": 4,
+     "cer": 0.0273,
+     "critical": {
+      "number": {
+       "total": 10,
+       "errors": 1,
+       "examples": [
+        "5 → ∅"
+       ],
+       "error_rate": 0.1
+      },
+      "date": {
+       "total": 5,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      },
+      "name": {
+       "total": 8,
+       "errors": 3,
+       "examples": [
+        "northwind → north",
+        "tomasz → tomash",
+        "pagerduty → duty"
+       ],
+       "error_rate": 0.375
+      },
+      "negation": {
+       "total": 2,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      }
+     },
+     "meaning_changing": [
+      "∅ → 5",
+      "5 → ∅"
+     ],
+     "speaker": {
+      "utterances": 10,
+      "attribution_error_rate": 0.3,
+      "unattributed": 0,
+      "time_weighted_error": 0.3139,
+      "hyp_speakers": 7,
+      "ref_speakers": 3,
+      "mapping": {
+       "SPEAKER_01": "Grace Okonkwo",
+       "SPEAKER_00": "Priya Raman",
+       "SPEAKER_02": "Tomasz Nowak"
+      }
+     },
+     "timestamps": {
+      "median_abs_start_offset_s": 0.096,
+      "p90_abs_start_offset_s": 0.268,
+      "max_abs_start_offset_s": 0.36
+     }
+    },
+    "dictionary": {
+     "wer": 0.0776,
+     "ref_words": 116,
+     "sub": 4,
+     "del": 1,
+     "ins": 4,
+     "cer": 0.0256,
+     "critical": {
+      "number": {
+       "total": 10,
+       "errors": 1,
+       "examples": [
+        "5 → ∅"
+       ],
+       "error_rate": 0.1
+      },
+      "date": {
+       "total": 5,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      },
+      "name": {
+       "total": 8,
+       "errors": 2,
+       "examples": [
+        "northwind → north",
+        "pagerduty → duty"
+       ],
+       "error_rate": 0.25
+      },
+      "negation": {
+       "total": 2,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      }
+     },
+     "meaning_changing": [
+      "∅ → 5",
+      "5 → ∅"
+     ],
+     "speaker": {
+      "utterances": 10,
+      "attribution_error_rate": 0.3,
+      "unattributed": 0,
+      "time_weighted_error": 0.3139,
+      "hyp_speakers": 7,
+      "ref_speakers": 3,
+      "mapping": {
+       "SPEAKER_01": "Grace Okonkwo",
+       "SPEAKER_00": "Priya Raman",
+       "SPEAKER_02": "Tomasz Nowak"
+      }
+     },
+     "timestamps": {
+      "median_abs_start_offset_s": 0.096,
+      "p90_abs_start_offset_s": 0.268,
+      "max_abs_start_offset_s": 0.36
+     },
+     "delta_vs_raw": {
+      "raw_errors": 10,
+      "new_errors": 9,
+      "corrected": 1,
+      "introduced": 0,
+      "changed_but_still_wrong": 0,
+      "introduced_insertions": 0,
+      "corrected_critical": 1,
+      "introduced_critical": 0,
+      "examples_corrected": [
+       "tomasz → tomash (ref#63)"
+      ],
+      "examples_introduced": []
+     }
+    },
+    "llm": {
+     "wer": 0.0776,
+     "ref_words": 116,
+     "sub": 4,
+     "del": 1,
+     "ins": 4,
+     "cer": 0.0256,
+     "critical": {
+      "number": {
+       "total": 10,
+       "errors": 1,
+       "examples": [
+        "5 → ∅"
+       ],
+       "error_rate": 0.1
+      },
+      "date": {
+       "total": 5,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      },
+      "name": {
+       "total": 8,
+       "errors": 2,
+       "examples": [
+        "northwind → north",
+        "pagerduty → duty"
+       ],
+       "error_rate": 0.25
+      },
+      "negation": {
+       "total": 2,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      }
+     },
+     "meaning_changing": [
+      "∅ → 5",
+      "5 → ∅"
+     ],
+     "speaker": {
+      "utterances": 10,
+      "attribution_error_rate": 0.3,
+      "unattributed": 0,
+      "time_weighted_error": 0.3139,
+      "hyp_speakers": 7,
+      "ref_speakers": 3,
+      "mapping": {
+       "SPEAKER_01": "Grace Okonkwo",
+       "SPEAKER_00": "Priya Raman",
+       "SPEAKER_02": "Tomasz Nowak"
+      }
+     },
+     "timestamps": {
+      "median_abs_start_offset_s": 0.096,
+      "p90_abs_start_offset_s": 0.268,
+      "max_abs_start_offset_s": 0.36
+     },
+     "delta_vs_raw": {
+      "raw_errors": 10,
+      "new_errors": 9,
+      "corrected": 1,
+      "introduced": 0,
+      "changed_but_still_wrong": 0,
+      "introduced_insertions": 0,
+      "corrected_critical": 1,
+      "introduced_critical": 0,
+      "examples_corrected": [
+       "tomasz → tomash (ref#63)"
+      ],
+      "examples_introduced": []
+     },
+     "llm_edits": {
+      "accepted": 0,
+      "rejected": 0,
+      "rejected_examples": [],
+      "failed_batches": []
+     }
+    },
+    "llm_guarded": {
+     "wer": 0.0776,
+     "ref_words": 116,
+     "sub": 4,
+     "del": 1,
+     "ins": 4,
+     "cer": 0.0256,
+     "critical": {
+      "number": {
+       "total": 10,
+       "errors": 1,
+       "examples": [
+        "5 → ∅"
+       ],
+       "error_rate": 0.1
+      },
+      "date": {
+       "total": 5,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      },
+      "name": {
+       "total": 8,
+       "errors": 2,
+       "examples": [
+        "northwind → north",
+        "pagerduty → duty"
+       ],
+       "error_rate": 0.25
+      },
+      "negation": {
+       "total": 2,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      }
+     },
+     "meaning_changing": [
+      "∅ → 5",
+      "5 → ∅"
+     ],
+     "speaker": {
+      "utterances": 10,
+      "attribution_error_rate": 0.3,
+      "unattributed": 0,
+      "time_weighted_error": 0.3139,
+      "hyp_speakers": 7,
+      "ref_speakers": 3,
+      "mapping": {
+       "SPEAKER_01": "Grace Okonkwo",
+       "SPEAKER_00": "Priya Raman",
+       "SPEAKER_02": "Tomasz Nowak"
+      }
+     },
+     "timestamps": {
+      "median_abs_start_offset_s": 0.096,
+      "p90_abs_start_offset_s": 0.268,
+      "max_abs_start_offset_s": 0.36
+     },
+     "delta_vs_raw": {
+      "raw_errors": 10,
+      "new_errors": 9,
+      "corrected": 1,
+      "introduced": 0,
+      "changed_but_still_wrong": 0,
+      "introduced_insertions": 0,
+      "corrected_critical": 1,
+      "introduced_critical": 0,
+      "examples_corrected": [
+       "tomasz → tomash (ref#63)"
+      ],
+      "examples_introduced": []
+     },
+     "llm_edits": {
+      "accepted": 0,
+      "rejected": 0,
+      "rejected_examples": [],
+      "failed_batches": []
+     }
+    }
+   }
+  },
+  "ev03": {
+   "split": "eval",
+   "duration_seconds": 40.881,
+   "noise": {
+    "type": "brown",
+    "snr_db": 15
+   },
+   "scores": {
+    "raw": {
+     "wer": 0.422,
+     "ref_words": 109,
+     "sub": 7,
+     "del": 38,
+     "ins": 1,
+     "cer": 0.3812,
+     "critical": {
+      "number": {
+       "total": 11,
+       "errors": 2,
+       "examples": [
+        "20 → ∅",
+        "25 → ∅"
+       ],
+       "error_rate": 0.1818
+      },
+      "date": {
+       "total": 4,
+       "errors": 1,
+       "examples": [
+        "april → ∅"
+       ],
+       "error_rate": 0.25
+      },
+      "name": {
+       "total": 2,
+       "errors": 1,
+       "examples": [
+        "epic → ∅"
+       ],
+       "error_rate": 0.5
+      },
+      "negation": {
+       "total": 2,
+       "errors": 1,
+       "examples": [
+        "not → ∅"
+       ],
+       "error_rate": 0.5
+      }
+     },
+     "meaning_changing": [
+      "april → ∅",
+      "20 → ∅",
+      "not → ∅",
+      "25 → ∅"
+     ],
+     "speaker": {
+      "utterances": 10,
+      "attribution_error_rate": 0.6,
+      "unattributed": 1,
+      "time_weighted_error": 0.5713,
+      "hyp_speakers": 6,
+      "ref_speakers": 3,
+      "mapping": {
+       "SPEAKER_01": "Dana Brooks",
+       "SPEAKER_04": "Ravi Iyer",
+       "SPEAKER_00": "Siobhan Kelly"
+      }
+     },
+     "timestamps": {
+      "median_abs_start_offset_s": 0.984,
+      "p90_abs_start_offset_s": 4.447,
+      "max_abs_start_offset_s": 4.584
+     }
+    },
+    "dictionary": {
+     "wer": 0.422,
+     "ref_words": 109,
+     "sub": 7,
+     "del": 38,
+     "ins": 1,
+     "cer": 0.3812,
+     "critical": {
+      "number": {
+       "total": 11,
+       "errors": 2,
+       "examples": [
+        "20 → ∅",
+        "25 → ∅"
+       ],
+       "error_rate": 0.1818
+      },
+      "date": {
+       "total": 4,
+       "errors": 1,
+       "examples": [
+        "april → ∅"
+       ],
+       "error_rate": 0.25
+      },
+      "name": {
+       "total": 2,
+       "errors": 1,
+       "examples": [
+        "epic → ∅"
+       ],
+       "error_rate": 0.5
+      },
+      "negation": {
+       "total": 2,
+       "errors": 1,
+       "examples": [
+        "not → ∅"
+       ],
+       "error_rate": 0.5
+      }
+     },
+     "meaning_changing": [
+      "april → ∅",
+      "20 → ∅",
+      "not → ∅",
+      "25 → ∅"
+     ],
+     "speaker": {
+      "utterances": 10,
+      "attribution_error_rate": 0.6,
+      "unattributed": 1,
+      "time_weighted_error": 0.5713,
+      "hyp_speakers": 6,
+      "ref_speakers": 3,
+      "mapping": {
+       "SPEAKER_01": "Dana Brooks",
+       "SPEAKER_04": "Ravi Iyer",
+       "SPEAKER_00": "Siobhan Kelly"
+      }
+     },
+     "timestamps": {
+      "median_abs_start_offset_s": 0.984,
+      "p90_abs_start_offset_s": 4.447,
+      "max_abs_start_offset_s": 4.584
+     },
+     "delta_vs_raw": {
+      "raw_errors": 46,
+      "new_errors": 46,
+      "corrected": 0,
+      "introduced": 0,
+      "changed_but_still_wrong": 0,
+      "introduced_insertions": 0,
+      "corrected_critical": 0,
+      "introduced_critical": 0,
+      "examples_corrected": [],
+      "examples_introduced": []
+     }
+    },
+    "llm": {
+     "wer": 0.5413,
+     "ref_words": 109,
+     "sub": 16,
+     "del": 29,
+     "ins": 14,
+     "cer": 0.4344,
+     "critical": {
+      "number": {
+       "total": 11,
+       "errors": 2,
+       "examples": [
+        "20 → ∅",
+        "25 → this"
+       ],
+       "error_rate": 0.1818
+      },
+      "date": {
+       "total": 4,
+       "errors": 1,
+       "examples": [
+        "april → ∅"
+       ],
+       "error_rate": 0.25
+      },
+      "name": {
+       "total": 2,
+       "errors": 1,
+       "examples": [
+        "epic → ∅"
+       ],
+       "error_rate": 0.5
+      },
+      "negation": {
+       "total": 2,
+       "errors": 1,
+       "examples": [
+        "not → ∅"
+       ],
+       "error_rate": 0.5
+      }
+     },
+     "meaning_changing": [
+      "april → ∅",
+      "20 → ∅",
+      "not → ∅",
+      "∅ → not",
+      "target → not",
+      "25 → this"
+     ],
+     "speaker": {
+      "utterances": 10,
+      "attribution_error_rate": 0.6,
+      "unattributed": 1,
+      "time_weighted_error": 0.5713,
+      "hyp_speakers": 6,
+      "ref_speakers": 3,
+      "mapping": {
+       "SPEAKER_01": "Dana Brooks",
+       "SPEAKER_04": "Ravi Iyer",
+       "SPEAKER_00": "Siobhan Kelly"
+      }
+     },
+     "timestamps": {
+      "median_abs_start_offset_s": 0.984,
+      "p90_abs_start_offset_s": 4.447,
+      "max_abs_start_offset_s": 4.584
+     },
+     "delta_vs_raw": {
+      "raw_errors": 46,
+      "new_errors": 59,
+      "corrected": 0,
+      "introduced": 13,
+      "changed_but_still_wrong": 10,
+      "introduced_insertions": 13,
+      "corrected_critical": 0,
+      "introduced_critical": 1,
+      "examples_corrected": [],
+      "examples_introduced": [
+       "∅ → stands (ref#75)",
+       "∅ → this (ref#75)",
+       "∅ → quarter (ref#75)",
+       "∅ → decision (ref#75)",
+       "∅ → not (ref#75)",
+       "∅ → are (ref#75)",
+       "∅ → that (ref#75)",
+       "∅ → we (ref#75)",
+       "∅ → hiring (ref#75)",
+       "∅ → nurses (ref#75)",
+       "∅ → extra (ref#75)",
+       "∅ → nurses (ref#104)"
+      ]
+     },
+     "llm_edits": {
+      "accepted": 5,
+      "rejected": 0,
+      "rejected_examples": [],
+      "failed_batches": []
+     }
+    },
+    "llm_guarded": {
+     "wer": 0.422,
+     "ref_words": 109,
+     "sub": 7,
+     "del": 38,
+     "ins": 1,
+     "cer": 0.3812,
+     "critical": {
+      "number": {
+       "total": 11,
+       "errors": 2,
+       "examples": [
+        "20 → ∅",
+        "25 → ∅"
+       ],
+       "error_rate": 0.1818
+      },
+      "date": {
+       "total": 4,
+       "errors": 1,
+       "examples": [
+        "april → ∅"
+       ],
+       "error_rate": 0.25
+      },
+      "name": {
+       "total": 2,
+       "errors": 1,
+       "examples": [
+        "epic → ∅"
+       ],
+       "error_rate": 0.5
+      },
+      "negation": {
+       "total": 2,
+       "errors": 1,
+       "examples": [
+        "not → ∅"
+       ],
+       "error_rate": 0.5
+      }
+     },
+     "meaning_changing": [
+      "april → ∅",
+      "20 → ∅",
+      "not → ∅",
+      "25 → ∅"
+     ],
+     "speaker": {
+      "utterances": 10,
+      "attribution_error_rate": 0.6,
+      "unattributed": 1,
+      "time_weighted_error": 0.5713,
+      "hyp_speakers": 6,
+      "ref_speakers": 3,
+      "mapping": {
+       "SPEAKER_01": "Dana Brooks",
+       "SPEAKER_04": "Ravi Iyer",
+       "SPEAKER_00": "Siobhan Kelly"
+      }
+     },
+     "timestamps": {
+      "median_abs_start_offset_s": 0.984,
+      "p90_abs_start_offset_s": 4.447,
+      "max_abs_start_offset_s": 4.584
+     },
+     "delta_vs_raw": {
+      "raw_errors": 46,
+      "new_errors": 46,
+      "corrected": 0,
+      "introduced": 0,
+      "changed_but_still_wrong": 0,
+      "introduced_insertions": 0,
+      "corrected_critical": 0,
+      "introduced_critical": 0,
+      "examples_corrected": [],
+      "examples_introduced": []
+     },
+     "llm_edits": {
+      "accepted": 0,
+      "rejected": 5,
+      "rejected_examples": [
+       {
+        "segment": "s0001",
+        "before": "The triage Q average is 42 minutes which is too long, but we pilot that on the second",
+        "after": "The triage Q average is 42 minutes which is too long, but we pilot that on the second floor first, the second are about April, training takes at least 10 days, then the pilot starts the 27th of April instead.",
+        "reason": "meaning_change:numbers:{\"removed\": [], \"added\": [\"1\", \"10\", \"2\", \"27\", \"27\"]}"
+       },
+       {
+        "segment": "s0002",
+        "before": "floor first, the second are about April, training takes at least 10 days, then the pilot",
+        "after": "We are not hiring extra nurses this quarter, that decision stands.",
+        "reason": "meaning_change:numbers:{\"removed\": [\"1\", \"10\", \"2\"], \"added\": []}"
+       },
+       {
+        "segment": "s0003",
+        "before": "starts the 27th of April instead.",
+        "after": "Dana still owns this.",
+        "reason": "meaning_change:numbers:{\"removed\": [\"27\", \"27\"], \"added\": []}"
+       },
+       {
+        "segment": "s0004",
+        "before": "Dana still owns this.",
+        "after": "I will do that by April 22.",
+        "reason": "meaning_change:numbers:{\"removed\": [], \"added\": [\"22\"]}"
+       },
+       {
+        "segment": "s0005",
+        "before": "I will that by by April 22.",
+        "after": "We are not hiring extra nurses this quarter, that decision stands.",
+        "reason": "meaning_change:numbers:{\"removed\": [\"22\"], \"added\": []}"
+       }
+      ],
+      "failed_batches": []
+     }
+    }
+   }
+  },
+  "ev04": {
+   "split": "eval",
+   "duration_seconds": 46.413,
+   "noise": null,
+   "scores": {
+    "raw": {
+     "wer": 0.3113,
+     "ref_words": 106,
+     "sub": 7,
+     "del": 23,
+     "ins": 3,
+     "cer": 0.284,
+     "critical": {
+      "number": {
+       "total": 12,
+       "errors": 3,
+       "examples": [
+        "3 → ∅",
+        "2.4 → ∅",
+        "70000 → ∅"
+       ],
+       "error_rate": 0.25
+      },
+      "date": {
+       "total": 2,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      },
+      "name": {
+       "total": 4,
+       "errors": 3,
+       "examples": [
+        "snowflake → ∅",
+        "arjun → origin",
+        "stripe → strypherine"
+       ],
+       "error_rate": 0.75
+      },
+      "negation": {
+       "total": 2,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      }
+     },
+     "meaning_changing": [
+      "3 → ∅",
+      "2.4 → ∅",
+      "70000 → ∅"
+     ],
+     "speaker": {
+      "utterances": 9,
+      "attribution_error_rate": 0.6667,
+      "unattributed": 0,
+      "time_weighted_error": 0.552,
+      "hyp_speakers": 6,
+      "ref_speakers": 3,
+      "mapping": {
+       "SPEAKER_01": "Arjun Mehta",
+       "SPEAKER_04": "Liam Carter",
+       "SPEAKER_00": "Mei Lin"
+      }
+     },
+     "timestamps": {
+      "median_abs_start_offset_s": 0.203,
+      "p90_abs_start_offset_s": 4.4,
+      "max_abs_start_offset_s": 5.156
+     }
+    },
+    "dictionary": {
+     "wer": 0.3113,
+     "ref_words": 106,
+     "sub": 7,
+     "del": 23,
+     "ins": 3,
+     "cer": 0.284,
+     "critical": {
+      "number": {
+       "total": 12,
+       "errors": 3,
+       "examples": [
+        "3 → ∅",
+        "2.4 → ∅",
+        "70000 → ∅"
+       ],
+       "error_rate": 0.25
+      },
+      "date": {
+       "total": 2,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      },
+      "name": {
+       "total": 4,
+       "errors": 3,
+       "examples": [
+        "snowflake → ∅",
+        "arjun → origin",
+        "stripe → strypherine"
+       ],
+       "error_rate": 0.75
+      },
+      "negation": {
+       "total": 2,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      }
+     },
+     "meaning_changing": [
+      "3 → ∅",
+      "2.4 → ∅",
+      "70000 → ∅"
+     ],
+     "speaker": {
+      "utterances": 9,
+      "attribution_error_rate": 0.6667,
+      "unattributed": 0,
+      "time_weighted_error": 0.552,
+      "hyp_speakers": 6,
+      "ref_speakers": 3,
+      "mapping": {
+       "SPEAKER_01": "Arjun Mehta",
+       "SPEAKER_04": "Liam Carter",
+       "SPEAKER_00": "Mei Lin"
+      }
+     },
+     "timestamps": {
+      "median_abs_start_offset_s": 0.203,
+      "p90_abs_start_offset_s": 4.4,
+      "max_abs_start_offset_s": 5.156
+     },
+     "delta_vs_raw": {
+      "raw_errors": 33,
+      "new_errors": 33,
+      "corrected": 0,
+      "introduced": 0,
+      "changed_but_still_wrong": 0,
+      "introduced_insertions": 0,
+      "corrected_critical": 0,
+      "introduced_critical": 0,
+      "examples_corrected": [],
+      "examples_introduced": []
+     }
+    },
+    "llm": {
+     "wer": 0.3113,
+     "ref_words": 106,
+     "sub": 7,
+     "del": 23,
+     "ins": 3,
+     "cer": 0.284,
+     "critical": {
+      "number": {
+       "total": 12,
+       "errors": 3,
+       "examples": [
+        "3 → ∅",
+        "2.4 → ∅",
+        "70000 → ∅"
+       ],
+       "error_rate": 0.25
+      },
+      "date": {
+       "total": 2,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      },
+      "name": {
+       "total": 4,
+       "errors": 3,
+       "examples": [
+        "snowflake → ∅",
+        "arjun → origin",
+        "stripe → stryfferine"
+       ],
+       "error_rate": 0.75
+      },
+      "negation": {
+       "total": 2,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      }
+     },
+     "meaning_changing": [
+      "3 → ∅",
+      "2.4 → ∅",
+      "70000 → ∅"
+     ],
+     "speaker": {
+      "utterances": 9,
+      "attribution_error_rate": 0.6667,
+      "unattributed": 0,
+      "time_weighted_error": 0.552,
+      "hyp_speakers": 6,
+      "ref_speakers": 3,
+      "mapping": {
+       "SPEAKER_01": "Arjun Mehta",
+       "SPEAKER_04": "Liam Carter",
+       "SPEAKER_00": "Mei Lin"
+      }
+     },
+     "timestamps": {
+      "median_abs_start_offset_s": 0.203,
+      "p90_abs_start_offset_s": 4.4,
+      "max_abs_start_offset_s": 5.156
+     },
+     "delta_vs_raw": {
+      "raw_errors": 33,
+      "new_errors": 33,
+      "corrected": 0,
+      "introduced": 0,
+      "changed_but_still_wrong": 1,
+      "introduced_insertions": 0,
+      "corrected_critical": 0,
+      "introduced_critical": 0,
+      "examples_corrected": [],
+      "examples_introduced": []
+     },
+     "llm_edits": {
+      "accepted": 2,
+      "rejected": 0,
+      "rejected_examples": [],
+      "failed_batches": []
+     }
+    },
+    "llm_guarded": {
+     "wer": 0.3113,
+     "ref_words": 106,
+     "sub": 7,
+     "del": 23,
+     "ins": 3,
+     "cer": 0.284,
+     "critical": {
+      "number": {
+       "total": 12,
+       "errors": 3,
+       "examples": [
+        "3 → ∅",
+        "2.4 → ∅",
+        "70000 → ∅"
+       ],
+       "error_rate": 0.25
+      },
+      "date": {
+       "total": 2,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      },
+      "name": {
+       "total": 4,
+       "errors": 3,
+       "examples": [
+        "snowflake → ∅",
+        "arjun → origin",
+        "stripe → strypherine"
+       ],
+       "error_rate": 0.75
+      },
+      "negation": {
+       "total": 2,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      }
+     },
+     "meaning_changing": [
+      "3 → ∅",
+      "2.4 → ∅",
+      "70000 → ∅"
+     ],
+     "speaker": {
+      "utterances": 9,
+      "attribution_error_rate": 0.6667,
+      "unattributed": 0,
+      "time_weighted_error": 0.552,
+      "hyp_speakers": 6,
+      "ref_speakers": 3,
+      "mapping": {
+       "SPEAKER_01": "Arjun Mehta",
+       "SPEAKER_04": "Liam Carter",
+       "SPEAKER_00": "Mei Lin"
+      }
+     },
+     "timestamps": {
+      "median_abs_start_offset_s": 0.203,
+      "p90_abs_start_offset_s": 4.4,
+      "max_abs_start_offset_s": 5.156
+     },
+     "delta_vs_raw": {
+      "raw_errors": 33,
+      "new_errors": 33,
+      "corrected": 0,
+      "introduced": 0,
+      "changed_but_still_wrong": 0,
+      "introduced_insertions": 0,
+      "corrected_critical": 0,
+      "introduced_critical": 0,
+      "examples_corrected": [],
+      "examples_introduced": []
+     },
+     "llm_edits": {
+      "accepted": 1,
+      "rejected": 1,
+      "rejected_examples": [
+       {
+        "segment": "s0007",
+        "before": "Separately, the Strypherine Egociation saved $12,000 this year.",
+        "after": "Separately, the Stryfferine Egociation saved $12,000 this year.",
+        "reason": "meaning_change:names:{\"removed\": [\"strypherine\"], \"added\": [\"stryfferine\"]}"
+       }
+      ],
+      "failed_batches": []
+     }
+    }
+   }
+  },
+  "ev05": {
+   "split": "eval",
+   "duration_seconds": 40.795,
+   "noise": {
+    "type": "white",
+    "snr_db": 12
+   },
+   "scores": {
+    "raw": {
+     "wer": 0.3846,
+     "ref_words": 117,
+     "sub": 26,
+     "del": 15,
+     "ins": 4,
+     "cer": 0.237,
+     "critical": {
+      "number": {
+       "total": 8,
+       "errors": 4,
+       "examples": [
+        "14 → 14.5",
+        "05 → ∅",
+        "14 → 14.52",
+        "52 → your"
+       ],
+       "error_rate": 0.5
+      },
+      "date": {
+       "total": 3,
+       "errors": 1,
+       "examples": [
+        "friday → ∅"
+       ],
+       "error_rate": 0.3333
+      },
+      "name": {
+       "total": 6,
+       "errors": 4,
+       "examples": [
+        "pagerduty → duty",
+        "redis → i",
+        "redis → it",
+        "redis → reduced"
+       ],
+       "error_rate": 0.6667
+      },
+      "negation": {
+       "total": 2,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      }
+     },
+     "meaning_changing": [
+      "14 → 14.5",
+      "05 → ∅",
+      "14 → 14.52",
+      "52 → your",
+      "friday → ∅"
+     ],
+     "speaker": {
+      "utterances": 10,
+      "attribution_error_rate": 0.1,
+      "unattributed": 0,
+      "time_weighted_error": 0.0377,
+      "hyp_speakers": 4,
+      "ref_speakers": 4,
+      "mapping": {
+       "SPEAKER_03": "Dana Brooks",
+       "SPEAKER_01": "Mei Lin",
+       "SPEAKER_02": "Ravi Iyer",
+       "SPEAKER_00": "Tomasz Nowak"
+      }
+     },
+     "timestamps": {
+      "median_abs_start_offset_s": 0.435,
+      "p90_abs_start_offset_s": 0.73,
+      "max_abs_start_offset_s": 0.779
+     }
+    },
+    "dictionary": {
+     "wer": 0.3846,
+     "ref_words": 117,
+     "sub": 26,
+     "del": 15,
+     "ins": 4,
+     "cer": 0.237,
+     "critical": {
+      "number": {
+       "total": 8,
+       "errors": 4,
+       "examples": [
+        "14 → 14.5",
+        "05 → ∅",
+        "14 → 14.52",
+        "52 → your"
+       ],
+       "error_rate": 0.5
+      },
+      "date": {
+       "total": 3,
+       "errors": 1,
+       "examples": [
+        "friday → ∅"
+       ],
+       "error_rate": 0.3333
+      },
+      "name": {
+       "total": 6,
+       "errors": 4,
+       "examples": [
+        "pagerduty → duty",
+        "redis → i",
+        "redis → it",
+        "redis → reduced"
+       ],
+       "error_rate": 0.6667
+      },
+      "negation": {
+       "total": 2,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      }
+     },
+     "meaning_changing": [
+      "14 → 14.5",
+      "05 → ∅",
+      "14 → 14.52",
+      "52 → your",
+      "friday → ∅"
+     ],
+     "speaker": {
+      "utterances": 10,
+      "attribution_error_rate": 0.1,
+      "unattributed": 0,
+      "time_weighted_error": 0.0377,
+      "hyp_speakers": 4,
+      "ref_speakers": 4,
+      "mapping": {
+       "SPEAKER_03": "Dana Brooks",
+       "SPEAKER_01": "Mei Lin",
+       "SPEAKER_02": "Ravi Iyer",
+       "SPEAKER_00": "Tomasz Nowak"
+      }
+     },
+     "timestamps": {
+      "median_abs_start_offset_s": 0.435,
+      "p90_abs_start_offset_s": 0.73,
+      "max_abs_start_offset_s": 0.779
+     },
+     "delta_vs_raw": {
+      "raw_errors": 45,
+      "new_errors": 45,
+      "corrected": 0,
+      "introduced": 0,
+      "changed_but_still_wrong": 0,
+      "introduced_insertions": 0,
+      "corrected_critical": 0,
+      "introduced_critical": 0,
+      "examples_corrected": [],
+      "examples_introduced": []
+     }
+    },
+    "llm": {
+     "wer": 0.3675,
+     "ref_words": 117,
+     "sub": 24,
+     "del": 14,
+     "ins": 5,
+     "cer": 0.2354,
+     "critical": {
+      "number": {
+       "total": 8,
+       "errors": 1,
+       "examples": [
+        "05 → 50"
+       ],
+       "error_rate": 0.125
+      },
+      "date": {
+       "total": 3,
+       "errors": 1,
+       "examples": [
+        "friday → ∅"
+       ],
+       "error_rate": 0.3333
+      },
+      "name": {
+       "total": 6,
+       "errors": 4,
+       "examples": [
+        "pagerduty → duty",
+        "redis → i",
+        "redis → it",
+        "redis → reduced"
+       ],
+       "error_rate": 0.6667
+      },
+      "negation": {
+       "total": 2,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      }
+     },
+     "meaning_changing": [
+      "05 → 50",
+      "friday → ∅"
+     ],
+     "speaker": {
+      "utterances": 10,
+      "attribution_error_rate": 0.1,
+      "unattributed": 0,
+      "time_weighted_error": 0.0377,
+      "hyp_speakers": 4,
+      "ref_speakers": 4,
+      "mapping": {
+       "SPEAKER_03": "Dana Brooks",
+       "SPEAKER_01": "Mei Lin",
+       "SPEAKER_02": "Ravi Iyer",
+       "SPEAKER_00": "Tomasz Nowak"
+      }
+     },
+     "timestamps": {
+      "median_abs_start_offset_s": 0.435,
+      "p90_abs_start_offset_s": 0.73,
+      "max_abs_start_offset_s": 0.779
+     },
+     "delta_vs_raw": {
+      "raw_errors": 45,
+      "new_errors": 43,
+      "corrected": 4,
+      "introduced": 2,
+      "changed_but_still_wrong": 1,
+      "introduced_insertions": 2,
+      "corrected_critical": 3,
+      "introduced_critical": 0,
+      "examples_corrected": [
+       "14 → 14.5 (ref#10)",
+       "∅ → hey (ref#13)",
+       "14 → 14.52 (ref#13)",
+       "52 → your (ref#14)"
+      ],
+      "examples_introduced": [
+       "∅ → your (ref#14)",
+       "∅ → hey (ref#14)"
+      ]
+     },
+     "llm_edits": {
+      "accepted": 1,
+      "rejected": 0,
+      "rejected_examples": [],
+      "failed_batches": []
+     }
+    },
+    "llm_guarded": {
+     "wer": 0.3846,
+     "ref_words": 117,
+     "sub": 26,
+     "del": 15,
+     "ins": 4,
+     "cer": 0.237,
+     "critical": {
+      "number": {
+       "total": 8,
+       "errors": 4,
+       "examples": [
+        "14 → 14.5",
+        "05 → ∅",
+        "14 → 14.52",
+        "52 → your"
+       ],
+       "error_rate": 0.5
+      },
+      "date": {
+       "total": 3,
+       "errors": 1,
+       "examples": [
+        "friday → ∅"
+       ],
+       "error_rate": 0.3333
+      },
+      "name": {
+       "total": 6,
+       "errors": 4,
+       "examples": [
+        "pagerduty → duty",
+        "redis → i",
+        "redis → it",
+        "redis → reduced"
+       ],
+       "error_rate": 0.6667
+      },
+      "negation": {
+       "total": 2,
+       "errors": 0,
+       "examples": [],
+       "error_rate": 0.0
+      }
+     },
+     "meaning_changing": [
+      "14 → 14.5",
+      "05 → ∅",
+      "14 → 14.52",
+      "52 → your",
+      "friday → ∅"
+     ],
+     "speaker": {
+      "utterances": 10,
+      "attribution_error_rate": 0.1,
+      "unattributed": 0,
+      "time_weighted_error": 0.0377,
+      "hyp_speakers": 4,
+      "ref_speakers": 4,
+      "mapping": {
+       "SPEAKER_03": "Dana Brooks",
+       "SPEAKER_01": "Mei Lin",
+       "SPEAKER_02": "Ravi Iyer",
+       "SPEAKER_00": "Tomasz Nowak"
+      }
+     },
+     "timestamps": {
+      "median_abs_start_offset_s": 0.435,
+      "p90_abs_start_offset_s": 0.73,
+      "max_abs_start_offset_s": 0.779
+     },
+     "delta_vs_raw": {
+      "raw_errors": 45,
+      "new_errors": 45,
+      "corrected": 0,
+      "introduced": 0,
+      "changed_but_still_wrong": 0,
+      "introduced_insertions": 0,
+      "corrected_critical": 0,
+      "introduced_critical": 0,
+      "examples_corrected": [],
+      "examples_introduced": []
+     },
+     "llm_edits": {
+      "accepted": 0,
+      "rejected": 1,
+      "rejected_examples": [
+       {
+        "segment": "s0000",
+        "before": "On the 12th of November, check out was down for 47 minutes, from 14.5 to 14.52.",
+        "after": "On the 12th of November, check out was down for 47 minutes, from 14:50 to 14:52.",
+        "reason": "meaning_change:numbers:{\"removed\": [\"14.5\", \"14.52\"], \"added\": [\"14\", \"14\", \"50\", \"52\"]}"
+       }
+      ],
+      "failed_batches": []
+     }
+    }
+   }
+  }
+ },
+ "timings": {
+  "dev01": {
+   "dictionary_s": 0.0009,
+   "llm_s": 28.83,
+   "llm_guarded_s": 19.13,
+   "stt_s": 5.72,
+   "stt_rtf": 0.1317
+  },
+  "dev02": {
+   "dictionary_s": 0.0145,
+   "llm_s": 16.42,
+   "llm_guarded_s": 14.32,
+   "stt_s": 6.86,
+   "stt_rtf": 0.2374
+  },
+  "ev01": {
+   "dictionary_s": 0.0049,
+   "llm_s": 31.07,
+   "llm_guarded_s": 23.82,
+   "stt_s": 4.67,
+   "stt_rtf": 0.0813
+  },
+  "ev02": {
+   "dictionary_s": 0.0016,
+   "llm_s": 20.71,
+   "llm_guarded_s": 20.31,
+   "stt_s": 7.93,
+   "stt_rtf": 0.1719
+  },
+  "ev03": {
+   "dictionary_s": 0.0103,
+   "llm_s": 13.6,
+   "llm_guarded_s": 12.93,
+   "stt_s": 3.97,
+   "stt_rtf": 0.0971
+  },
+  "ev04": {
+   "dictionary_s": 0.0069,
+   "llm_s": 17.52,
+   "llm_guarded_s": 18.72,
+   "stt_s": 8.74,
+   "stt_rtf": 0.1883
+  },
+  "ev05": {
+   "dictionary_s": 0.028,
+   "llm_s": 19.78,
+   "llm_guarded_s": 18.68,
+   "stt_s": 11.72,
+   "stt_rtf": 0.2873
+  }
+ },
+ "wall_clock_s": 343.9
+}

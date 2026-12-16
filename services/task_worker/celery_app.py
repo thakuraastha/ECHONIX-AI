@@ -11,6 +11,7 @@ celery_app = Celery(
         "services.task_worker.tasks.correction",
         "services.task_worker.tasks.summary",
         "services.task_worker.tasks.aggregation",
+        "services.task_worker.tasks.pipeline",
     ],
 )
 
@@ -34,9 +35,14 @@ celery_app.conf.update(
     ),
     task_routes={
         "services.task_worker.tasks.stt.*":         {"queue": "stt"},
+        "services.task_worker.tasks.pipeline.*":    {"queue": "stt"},
         "services.task_worker.tasks.correction.*":  {"queue": "llm"},
         "services.task_worker.tasks.summary.*":     {"queue": "llm"},
         "services.task_worker.tasks.aggregation.*": {"queue": "llm"},
     },
     task_default_queue="llm",
+    # Redelivery after a worker crash: unacked messages return to the queue
+    # once the visibility timeout passes; job state itself is in the database.
+    task_reject_on_worker_lost=True,
+    broker_transport_options={"visibility_timeout": 4 * 3600},
 )

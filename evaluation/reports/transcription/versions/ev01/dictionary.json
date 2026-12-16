@@ -1,0 +1,150 @@
+{
+ "recording_id": "ev01",
+ "version": 2,
+ "version_id": "v2_dictionary",
+ "stage": "dictionary",
+ "parent_version": 1,
+ "language": "en",
+ "duration_seconds": 57.4335625,
+ "created_at": "2026-12-15T18:17:31.472543+00:00",
+ "producer": {
+  "dictionary_entries": 15
+ },
+ "partial": false,
+ "content_hash": "2c9220e2adb4c56079819595d181e6c8ecf580d1bf73a3b1545faa8e6d1ecadc",
+ "segments": [
+  {
+   "id": "s0000",
+   "start": 0.11,
+   "end": 5.91,
+   "text": "Welcome to the Atlas Kickoff, the goal is to launch the customer portal on March 14.",
+   "speaker": "SPEAKER_00",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.22851781050364176,
+   "flags": []
+  },
+  {
+   "id": "s0001",
+   "start": 5.91,
+   "end": 10.99,
+   "text": "The approved budget is $42,000, including the North Wind license.",
+   "speaker": "SPEAKER_01",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.22851781050364176,
+   "flags": []
+  },
+  {
+   "id": "s0002",
+   "start": 10.99,
+   "end": 16.23,
+   "text": "We chose North Wind because their terraform modules work with our Cuban Needs cluster.",
+   "speaker": "SPEAKER_02",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.22851781050364176,
+   "flags": []
+  },
+  {
+   "id": "s0003",
+   "start": 16.23,
+   "end": 22.51,
+   "text": "I still think Helix Labs is cheaper over three years, I disagree with dropping them completely.",
+   "speaker": "SPEAKER_03",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.22851781050364176,
+   "flags": []
+  },
+  {
+   "id": "s0004",
+   "start": 22.51,
+   "end": 27.23,
+   "text": "Note it, we keep North Wind for the launch and revisit Helix Labs in the third quarter.",
+   "speaker": "SPEAKER_04",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.22851781050364176,
+   "flags": []
+  },
+  {
+   "id": "s0005",
+   "start": 27.23,
+   "end": 31.63,
+   "text": "Grace, can you migrate the post-GerSQL schema by March 6?",
+   "speaker": "SPEAKER_05",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.2710492293769067,
+   "flags": []
+  },
+  {
+   "id": "s0006",
+   "start": 31.63,
+   "end": 35.99,
+   "text": "Yes, I will finish the schema migration by the 6 of March.",
+   "speaker": "SPEAKER_02",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.2710492293769067,
+   "flags": []
+  },
+  {
+   "id": "s0007",
+   "start": 35.99,
+   "end": 40.11,
+   "text": "We should also run a load test with 5,000 concurrent users.",
+   "speaker": "SPEAKER_01",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.2710492293769067,
+   "flags": []
+  },
+  {
+   "id": "s0008",
+   "start": 40.11,
+   "end": 43.91,
+   "text": "Let's discuss the load test next week, nobody owns it yet.",
+   "speaker": "SPEAKER_06",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.2710492293769067,
+   "flags": []
+  },
+  {
+   "id": "s0009",
+   "start": 43.91,
+   "end": 47.43,
+   "text": "I'll set up the Grafana dashboards before the launch.",
+   "speaker": "SPEAKER_03",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.2710492293769067,
+   "flags": []
+  },
+  {
+   "id": "s0010",
+   "start": 47.43,
+   "end": 54.03,
+   "text": "One correction, the budget is $42,000, not $44,000 as written in the old plan.",
+   "speaker": "SPEAKER_01",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.2710492293769067,
+   "flags": []
+  },
+  {
+   "id": "s0011",
+   "start": 54.03,
+   "end": 56.51,
+   "text": "Thanks everyone, we meet again next Monday.",
+   "speaker": "SPEAKER_07",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.4386361539363861,
+   "flags": []
+  }
+ ],
+ "edits": []
+}

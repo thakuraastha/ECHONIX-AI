@@ -1,0 +1,101 @@
+{
+ "recording_id": "ev04",
+ "title": "Q3 finance review",
+ "date": "2026-10-06",
+ "split": "eval",
+ "audio_path": "data/eval_audio/ev04.wav",
+ "audio_sha256": "88f4f4c4f35f809cb117050492a618785f8d92b3da13d233d91d2f7cac10dce3",
+ "duration_seconds": 46.413,
+ "noise": null,
+ "speech_rate_wpm": 185,
+ "generator": {
+  "tool": "macOS say",
+  "os": "27.2.1",
+  "sample_rate": 16000,
+  "gap_s": 0.35
+ },
+ "verification": "script-derived: text is the TTS input script; timings measured from rendered audio; not yet human-listened",
+ "utterances": [
+  {
+   "id": "u01",
+   "speaker": "Liam Carter",
+   "voice": "Fred",
+   "text": "Third quarter revenue came in at 2.4 million dollars, slightly above plan.",
+   "start": 0.5,
+   "end": 4.916,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u02",
+   "speaker": "Mei Lin",
+   "voice": "Karen",
+   "text": "Churn was 3.7 percent. Sorry, let me correct that. Churn was 3.2 percent; 3.7 was last quarter.",
+   "start": 5.266,
+   "end": 13.387,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u03",
+   "speaker": "Arjun Mehta",
+   "voice": "Rishi (English (India))",
+   "text": "Cloud spend on Snowflake grew to 86,000 dollars, mostly from the new reports.",
+   "start": 13.737,
+   "end": 19.108,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u04",
+   "speaker": "Liam Carter",
+   "voice": "Fred",
+   "text": "I propose we cap Snowflake at 70,000 dollars next quarter.",
+   "start": 19.459,
+   "end": 23.117,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u05",
+   "speaker": "Arjun Mehta",
+   "voice": "Rishi (English (India))",
+   "text": "That cap would break the nightly jobs. I don't agree with 70,000.",
+   "start": 23.467,
+   "end": 27.826,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u06",
+   "speaker": "Mei Lin",
+   "voice": "Karen",
+   "text": "Maybe 78,000 is a compromise, but we have not decided.",
+   "start": 28.176,
+   "end": 31.999,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u07",
+   "speaker": "Liam Carter",
+   "voice": "Fred",
+   "text": "Okay, the cap stays open. Arjun, can you send a usage breakdown by October 16?",
+   "start": 32.349,
+   "end": 37.76,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u08",
+   "speaker": "Arjun Mehta",
+   "voice": "Rishi (English (India))",
+   "text": "Sure, I'll send it by October 16.",
+   "start": 38.11,
+   "end": 40.807,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u09",
+   "speaker": "Mei Lin",
+   "voice": "Karen",
+   "text": "Separately, the Stripe fee renegotiation saved 12,000 dollars this year.",
+   "start": 41.157,
+   "end": 45.564,
+   "overlap_s": 0.0
+  }
+ ]
+}

@@ -15,7 +15,12 @@ jobs:
           cache: pip
       - run: pip install -e ".[dev]"
       # The upstream repository has legacy lint debt; enforce the new integration.
-      - run: flake8 core/rag services/gateway/routers/rag.py evaluation tests/test_rag.py tests/test_api_rag.py
+      - run: >-
+          flake8 core/rag core/transcript core/factcheck core/intelligence core/jobs core/stt/diarization.py
+          core/correction/segment_corrector.py core/correction/dictionary.py core/models/job.py core/models/action_item.py
+          services/gateway/routers/rag.py services/gateway/routers/pipeline.py services/task_worker/tasks/pipeline.py
+          evaluation tests/test_rag.py tests/test_api_rag.py tests/test_provenance.py tests/test_grounding.py
+          tests/test_job_recovery.py tests/test_pipeline_stages.py tests/test_api_pipeline.py tests/test_retention.py
       - run: pytest --cov=core --cov-report=term-missing --cov-report=xml
       - uses: actions/upload-artifact@v4
         with:

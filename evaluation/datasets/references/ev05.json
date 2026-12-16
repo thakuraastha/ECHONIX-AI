@@ -1,0 +1,113 @@
+{
+ "recording_id": "ev05",
+ "title": "Checkout outage postmortem",
+ "date": "2026-11-18",
+ "split": "eval",
+ "audio_path": "data/eval_audio/ev05.wav",
+ "audio_sha256": "6e5d4238eca7d0e75ff81a87b85233a654813fd8195560bb2cfaf480bc5353d3",
+ "duration_seconds": 40.795,
+ "noise": {
+  "type": "white",
+  "snr_db": 12
+ },
+ "speech_rate_wpm": 180,
+ "generator": {
+  "tool": "macOS say",
+  "os": "27.2.1",
+  "sample_rate": 16000,
+  "gap_s": 0.35
+ },
+ "verification": "script-derived: text is the TTS input script; timings measured from rendered audio; not yet human-listened",
+ "utterances": [
+  {
+   "id": "u01",
+   "speaker": "Tomasz Nowak",
+   "voice": "Daniel",
+   "text": "On November 12, checkout was down for 47 minutes, from 14:05 to 14:52.",
+   "start": 0.5,
+   "end": 7.45,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u02",
+   "speaker": "Mei Lin",
+   "voice": "Karen",
+   "text": "PagerDuty paged the on-call engineer after eleven minutes, which is too slow.",
+   "start": 7.8,
+   "end": 12.485,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u03",
+   "speaker": "Ravi Iyer",
+   "voice": "Aman",
+   "text": "I believe the root cause was Redis running out of memory.",
+   "start": 12.835,
+   "end": 14.127,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u04",
+   "speaker": "Dana Brooks",
+   "voice": "Kathy",
+   "text": "I disagree. Redis was a symptom. The real cause was the retry storm from the payment service.",
+   "start": 13.977,
+   "end": 19.422,
+   "overlap_s": 0.5
+  },
+  {
+   "id": "u05",
+   "speaker": "Tomasz Nowak",
+   "voice": "Daniel",
+   "text": "We don't have consensus on the root cause, so we record both views.",
+   "start": 19.772,
+   "end": 24.091,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u06",
+   "speaker": "Mei Lin",
+   "voice": "Karen",
+   "text": "Roughly 3,100 orders failed during the outage.",
+   "start": 24.441,
+   "end": 27.859,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u07",
+   "speaker": "Tomasz Nowak",
+   "voice": "Daniel",
+   "text": "Ravi, please add a Redis memory alert in Grafana by Friday.",
+   "start": 28.209,
+   "end": 32.122,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u08",
+   "speaker": "Ravi Iyer",
+   "voice": "Aman",
+   "text": "Will do. I'll have the alert live by Friday.",
+   "start": 32.472,
+   "end": 32.539,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u09",
+   "speaker": "Dana Brooks",
+   "voice": "Kathy",
+   "text": "Someone should add backoff to the payment retries.",
+   "start": 32.889,
+   "end": 35.24,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u10",
+   "speaker": "Tomasz Nowak",
+   "voice": "Daniel",
+   "text": "Good idea, but we haven't assigned it. It goes on next week's agenda.",
+   "start": 35.59,
+   "end": 39.945,
+   "overlap_s": 0.0
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "recording_id": "dev02",
+ "title": "Platform hiring sync",
+ "date": "2026-03-04",
+ "split": "dev",
+ "audio_path": "data/eval_audio/dev02.wav",
+ "audio_sha256": "9782d9df5fcbf815e0e7812b177afe463f575128bc377357c99fb7d9dfa240ca",
+ "duration_seconds": 28.883,
+ "noise": {
+  "type": "pink",
+  "snr_db": 18
+ },
+ "speech_rate_wpm": 180,
+ "generator": {
+  "tool": "macOS say",
+  "os": "27.2.1",
+  "sample_rate": 16000,
+  "gap_s": 0.35
+ },
+ "verification": "script-derived: text is the TTS input script; timings measured from rendered audio; not yet human-listened",
+ "utterances": [
+  {
+   "id": "u01",
+   "speaker": "Arjun Mehta",
+   "voice": "Rishi (English (India))",
+   "text": "We have two open platform roles and nine candidates in the pipeline.",
+   "start": 0.5,
+   "end": 4.57,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u02",
+   "speaker": "Mei Lin",
+   "voice": "Karen",
+   "text": "The strongest candidate has deep Grafana and PagerDuty experience.",
+   "start": 4.92,
+   "end": 8.916,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u03",
+   "speaker": "Liam Carter",
+   "voice": "Fred",
+   "text": "The salary band tops out at 145,000, so we need to move quickly.",
+   "start": 9.266,
+   "end": 14.102,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u04",
+   "speaker": "Arjun Mehta",
+   "voice": "Rishi (English (India))",
+   "text": "Mei Lin, could you schedule the Redis design interview for Wednesday?",
+   "start": 14.452,
+   "end": 18.382,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u05",
+   "speaker": "Mei Lin",
+   "voice": "Karen",
+   "text": "Yes, I'll book it and send the Snowflake take-home as well.",
+   "start": 18.732,
+   "end": 22.208,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u06",
+   "speaker": "Liam Carter",
+   "voice": "Fred",
+   "text": "I don't think we should skip the reference checks.",
+   "start": 22.558,
+   "end": 24.603,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u07",
+   "speaker": "Arjun Mehta",
+   "voice": "Rishi (English (India))",
+   "text": "Agreed. Liam will run the reference checks by Friday.",
+   "start": 24.953,
+   "end": 28.033,
+   "overlap_s": 0.0
+  }
+ ]
+}

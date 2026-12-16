@@ -1,0 +1,144 @@
+{
+ "recording_id": "ev03",
+ "version": 3,
+ "version_id": "v3_llm",
+ "stage": "llm",
+ "parent_version": 2,
+ "language": "en",
+ "duration_seconds": 40.8811875,
+ "created_at": "2026-12-15T18:19:23.870165+00:00",
+ "producer": {
+  "model": "qwen2.5-coder:7b",
+  "guard": false,
+  "batch_size": 12,
+  "failed_batches": []
+ },
+ "partial": false,
+ "content_hash": "f836a6d7df848b8614db4fd173d8bc2f213c0df488e57305477d2e5d35836146",
+ "segments": [
+  {
+   "id": "s0000",
+   "start": 0.11,
+   "end": 7.63,
+   "text": "morning, intake volume rose to 1,250 patients last month, up 15%.",
+   "speaker": "SPEAKER_00",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.3359539962950207,
+   "flags": []
+  },
+  {
+   "id": "s0001",
+   "start": 7.63,
+   "end": 16.03,
+   "text": "The triage Q average is 42 minutes which is too long, but we pilot that on the second floor first, the second are about April, training takes at least 10 days, then the pilot starts the 27th of April instead.",
+   "speaker": "SPEAKER_01",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.3359539962950207,
+   "flags": []
+  },
+  {
+   "id": "s0002",
+   "start": 16.03,
+   "end": 25.75,
+   "text": "We are not hiring extra nurses this quarter, that decision stands.",
+   "speaker": "SPEAKER_01",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.3359539962950207,
+   "flags": []
+  },
+  {
+   "id": "s0003",
+   "start": 25.75,
+   "end": 28.75,
+   "text": "Dana still owns this.",
+   "speaker": "SPEAKER_02",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.4349650116853936,
+   "flags": []
+  },
+  {
+   "id": "s0004",
+   "start": 28.75,
+   "end": 29.75,
+   "text": "I will do that by April 22.",
+   "speaker": "SPEAKER_03",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.4349650116853936,
+   "flags": []
+  },
+  {
+   "id": "s0005",
+   "start": 29.75,
+   "end": 31.87,
+   "text": "We are not hiring extra nurses this quarter, that decision stands.",
+   "speaker": "SPEAKER_04",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.4349650116853936,
+   "flags": []
+  },
+  {
+   "id": "s0006",
+   "start": 31.87,
+   "end": 36.31,
+   "text": "We are not hiring extra nurses this quarter, that decision stands.",
+   "speaker": "SPEAKER_05",
+   "speaker_name": null,
+   "speaker_source": "diarization",
+   "confidence": -0.4349650116853936,
+   "flags": []
+  }
+ ],
+ "edits": [
+  {
+   "segment_id": "s0001",
+   "stage": "llm",
+   "before": "The triage Q average is 42 minutes which is too long, but we pilot that on the second",
+   "after": "The triage Q average is 42 minutes which is too long, but we pilot that on the second floor first, the second are about April, training takes at least 10 days, then the pilot starts the 27th of April instead.",
+   "rule": "llm",
+   "accepted": true,
+   "rejection_reason": null
+  },
+  {
+   "segment_id": "s0002",
+   "stage": "llm",
+   "before": "floor first, the second are about April, training takes at least 10 days, then the pilot",
+   "after": "We are not hiring extra nurses this quarter, that decision stands.",
+   "rule": "llm",
+   "accepted": true,
+   "rejection_reason": null
+  },
+  {
+   "segment_id": "s0003",
+   "stage": "llm",
+   "before": "starts the 27th of April instead.",
+   "after": "Dana still owns this.",
+   "rule": "llm",
+   "accepted": true,
+   "rejection_reason": null
+  },
+  {
+   "segment_id": "s0004",
+   "stage": "llm",
+   "before": "Dana still owns this.",
+   "after": "I will do that by April 22.",
+   "rule": "llm",
+   "accepted": true,
+   "rejection_reason": null
+  },
+  {
+   "segment_id": "s0005",
+   "stage": "llm",
+   "before": "I will that by by April 22.",
+   "after": "We are not hiring extra nurses this quarter, that decision stands.",
+   "rule": "llm",
+   "accepted": true,
+   "rejection_reason": null
+  }
+ ]
+}

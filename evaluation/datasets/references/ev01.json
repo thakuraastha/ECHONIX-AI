@@ -1,0 +1,128 @@
+{
+ "recording_id": "ev01",
+ "title": "Atlas kickoff",
+ "date": "2026-03-02",
+ "split": "eval",
+ "audio_path": "data/eval_audio/ev01.wav",
+ "audio_sha256": "14de8a82b44527a3d3cac62d652513902947def26b8b8c0fdd4905868df3f359",
+ "duration_seconds": 57.434,
+ "noise": null,
+ "speech_rate_wpm": 175,
+ "generator": {
+  "tool": "macOS say",
+  "os": "27.2.1",
+  "sample_rate": 16000,
+  "gap_s": 0.35
+ },
+ "verification": "script-derived: text is the TTS input script; timings measured from rendered audio; not yet human-listened",
+ "utterances": [
+  {
+   "id": "u01",
+   "speaker": "Priya Raman",
+   "voice": "Samantha (English (US))",
+   "text": "Welcome to the Atlas kickoff. The goal is to launch the customer portal on March 14.",
+   "start": 0.5,
+   "end": 5.454,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u02",
+   "speaker": "Tomasz Nowak",
+   "voice": "Daniel",
+   "text": "The approved budget is 42,000 dollars, including the Northwind licence.",
+   "start": 5.804,
+   "end": 10.599,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u03",
+   "speaker": "Grace Okonkwo",
+   "voice": "Tessa",
+   "text": "We chose Northwind because their Terraform modules work with our Kubernetes cluster.",
+   "start": 10.949,
+   "end": 15.936,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u04",
+   "speaker": "Arjun Mehta",
+   "voice": "Rishi (English (India))",
+   "text": "I still think Helix Labs is cheaper over three years. I disagree with dropping them completely.",
+   "start": 16.286,
+   "end": 22.171,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u05",
+   "speaker": "Priya Raman",
+   "voice": "Samantha (English (US))",
+   "text": "Noted. We keep Northwind for the launch and revisit Helix Labs in the third quarter.",
+   "start": 22.521,
+   "end": 26.867,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u06",
+   "speaker": "Priya Raman",
+   "voice": "Samantha (English (US))",
+   "text": "Grace, can you migrate the PostgreSQL schema by March 6?",
+   "start": 27.217,
+   "end": 31.202,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u07",
+   "speaker": "Grace Okonkwo",
+   "voice": "Tessa",
+   "text": "Yes, I will finish the schema migration by March 6.",
+   "start": 31.552,
+   "end": 35.562,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u08",
+   "speaker": "Tomasz Nowak",
+   "voice": "Daniel",
+   "text": "We should also run a load test with 5,000 concurrent users.",
+   "start": 35.912,
+   "end": 39.633,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u09",
+   "speaker": "Priya Raman",
+   "voice": "Samantha (English (US))",
+   "text": "Let's discuss the load test next week. Nobody owns it yet.",
+   "start": 39.983,
+   "end": 43.585,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u10",
+   "speaker": "Arjun Mehta",
+   "voice": "Rishi (English (India))",
+   "text": "I'll set up the Grafana dashboards before the launch.",
+   "start": 43.935,
+   "end": 46.898,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u11",
+   "speaker": "Tomasz Nowak",
+   "voice": "Daniel",
+   "text": "One correction. The budget is 42,000 dollars, not 44,000 as written in the old plan.",
+   "start": 47.248,
+   "end": 53.634,
+   "overlap_s": 0.0
+  },
+  {
+   "id": "u12",
+   "speaker": "Priya Raman",
+   "voice": "Samantha (English (US))",
+   "text": "Thanks everyone. We meet again next Monday.",
+   "start": 53.984,
+   "end": 56.584,
+   "overlap_s": 0.0
+  }
+ ]
+}

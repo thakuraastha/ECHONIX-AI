@@ -10,7 +10,11 @@ from fastapi.responses import FileResponse
 
 from core.config import settings
 from core.database import init_db_async, run_migrations_async
-from services.gateway.routers import meetings, tasks, prompts, documents, rag
+import hmac
+
+from fastapi.responses import JSONResponse
+
+from services.gateway.routers import meetings, tasks, prompts, documents, rag, pipeline
 
 
 @asynccontextmanager
@@ -35,10 +39,30 @@ app.mount("/static", StaticFiles(directory=str(Path(__file__).parent / "static")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=[o.strip() for o in settings.cors_origins.split(",") if o.strip()],
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+_PUBLIC_PATHS = ("/health",)
+_PUBLIC_PREFIXES = ("/static/",)
+
+
+@app.middleware("http")
+async def require_api_key(request, call_next):
+    """Optional shared-secret auth.  When API_KEY is set, every API call and every
+    stored file (recordings, transcripts) requires it; only the UI shell is public."""
+    path = request.url.path
+    if settings.api_key and request.method != "OPTIONS" and path != "/" and path not in _PUBLIC_PATHS \
+            and not path.startswith(_PUBLIC_PREFIXES):
+        supplied = request.headers.get("x-api-key") or ""
+        auth = request.headers.get("authorization") or ""
+        if auth.lower().startswith("bearer "):
+            supplied = supplied or auth[7:]
+        if not hmac.compare_digest(supplied.encode(), settings.api_key.encode()):
+            return JSONResponse({"detail": "Missing or invalid API key"}, status_code=401)
+    return await call_next(request)
 
 
 @app.middleware("http")
@@ -48,6 +72,8 @@ async def disable_frontend_cache(request, call_next):
     if request.url.path == "/" or request.url.path.startswith("/static/"):
         response.headers["Cache-Control"] = "no-store, max-age=0"
         response.headers["Pragma"] = "no-cache"
+    elif request.url.path.startswith(("/storage/", "/api/meetings/")):
+        response.headers["Cache-Control"] = "private, no-store"
     return response
 
 app.include_router(meetings.router, prefix="/meetings", tags=["meetings"])
@@ -55,6 +81,7 @@ app.include_router(tasks.router, prefix="/tasks", tags=["tasks"])
 app.include_router(prompts.router, prefix="/prompts", tags=["prompts"])
 app.include_router(documents.router, prefix="/documents", tags=["documents"])
 app.include_router(rag.router, prefix="/api/rag", tags=["rag"])
+app.include_router(pipeline.router, prefix="/api", tags=["pipeline"])
 
 
 @app.get("/health")
@@ -72,6 +99,7 @@ def info():
         "stt_hotwords": settings.stt_hotwords,
         "llm_model": settings.llm_model,
         "llm_base_url": settings.llm_base_url,
+        "auth_required": bool(settings.api_key),
         "rag": {
             "embedding_model": settings.embedding_model,
             "models": [settings.model_simple, settings.model_medium, settings.model_complex],
